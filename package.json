@@ -4,9 +4,9 @@
   "private": true,
   "description": "Sheikh Noor Abdullah's portfolio — React + Vite frontend with an Express backend that serves it in production.",
   "scripts": {
-    "install:all": "npm install && npm install --prefix backend && npm install --prefix frontend",
+    "install:all": "npm install && npm install --prefix backend && npm install --prefix frontend --include=dev",
     "dev": "concurrently -n backend,frontend -c blue,magenta \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
-    "build": "npm install --prefix backend && npm install --prefix frontend && npm run build --prefix frontend",
+    "build": "npm install --prefix backend && npm install --prefix frontend --include=dev && npm run build --prefix frontend",
     "start": "npm run start --prefix backend",
     "serve": "npm run start --prefix backend"
   },

@@ -234,21 +234,57 @@ export default function Hero() {
             </div>
           </div>
 
-          <FloatingCard
-            icon={<FiBookOpen size={16} />}
-            title="IEEE CSDE 2026"
-            subtitle="3 papers accepted"
-            className="-left-2 top-8 sm:-left-14"
-            delay={0.9}
-          />
-          <FloatingCard
-            icon={<FiAward size={16} />}
-            title="RoboSpark"
-            subtitle="Champion"
-            className="-right-2 bottom-10 sm:-right-10"
-            delay={1.05}
-            floatDelay={1.5}
-          />
+          {/* Floating badges on desktop/tablet */}
+          <div className="hidden sm:block">
+            <FloatingCard
+              icon={<FiBookOpen size={16} />}
+              title="IEEE CSDE 2026"
+              subtitle="3 papers accepted"
+              className="-left-14 top-8"
+              delay={0.9}
+            />
+            <FloatingCard
+              icon={<FiAward size={16} />}
+              title="RoboSpark"
+              subtitle="Champion"
+              className="-right-10 bottom-10"
+              delay={1.05}
+              floatDelay={1.5}
+            />
+          </div>
+
+          {/* Clean achievement badge row below the photo on phone screens */}
+          <div className="mt-4 grid grid-cols-2 gap-2.5 sm:hidden">
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.9, duration: 0.6 }}
+              className="glass-solid flex items-center gap-2.5 rounded-2xl p-2.5 shadow-md shadow-primary/5"
+            >
+              <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary-2 text-white">
+                <FiBookOpen size={14} />
+              </span>
+              <span className="min-w-0 text-left leading-tight">
+                <span className="block truncate text-xs font-bold text-text">IEEE CSDE '26</span>
+                <span className="block truncate text-[10px] text-muted">3 Papers Accepted</span>
+              </span>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.05, duration: 0.6 }}
+              className="glass-solid flex items-center gap-2.5 rounded-2xl p-2.5 shadow-md shadow-primary/5"
+            >
+              <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary-2 text-white">
+                <FiAward size={14} />
+              </span>
+              <span className="min-w-0 text-left leading-tight">
+                <span className="block truncate text-xs font-bold text-text">RoboSpark</span>
+                <span className="block truncate text-[10px] text-muted">Champion</span>
+              </span>
+            </motion.div>
+          </div>
         </motion.div>
       </div>
 

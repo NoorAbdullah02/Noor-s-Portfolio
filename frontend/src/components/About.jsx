@@ -32,7 +32,7 @@ function Lead() {
 function Portrait() {
   const current = education[0];
   return (
-    <motion.div {...fadeUp(0)} className="relative mx-auto w-full max-w-sm pb-8 lg:max-w-none">
+    <motion.div {...fadeUp(0)} className="relative mx-auto w-full max-w-sm pb-10 sm:pb-8 lg:max-w-none">
       <div className="absolute -inset-6 rounded-[3rem] bg-gradient-to-br from-primary/20 via-primary-2/15 to-accent/15 blur-2xl" />
       <div className="relative rounded-[2rem] bg-gradient-to-br from-primary via-primary-2 to-accent p-[1.5px] shadow-2xl shadow-primary/15">
         <div className="overflow-hidden rounded-[calc(2rem-1.5px)] bg-white p-2.5">
@@ -51,7 +51,7 @@ function Portrait() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.7, delay: 0.3, ease: EASE }}
-        className="glass-solid absolute inset-x-5 bottom-0 flex items-center gap-3 rounded-2xl p-3.5 shadow-xl shadow-primary/10 sm:inset-x-8"
+        className="glass-solid absolute inset-x-4 -bottom-2 sm:inset-x-8 sm:bottom-0 flex items-center gap-3 rounded-2xl p-3 sm:p-3.5 shadow-xl shadow-primary/10"
       >
         <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary-2 text-white">
           <FiBookOpen size={17} />

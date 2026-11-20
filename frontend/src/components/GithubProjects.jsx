@@ -39,8 +39,21 @@ export default function GithubProjects() {
   }, []);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    let ignore = false;
+    fetchGithubRepos(profile.githubUsername)
+      .then((data) => {
+        if (!ignore) {
+          setRepos(data);
+          setStatus("ready");
+        }
+      })
+      .catch(() => {
+        if (!ignore) setStatus("error");
+      });
+    return () => {
+      ignore = true;
+    };
+  }, []);
 
   return (
     <Section id="github" className="bg-surface/30">

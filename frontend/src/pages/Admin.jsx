@@ -496,10 +496,30 @@ export default function Admin() {
   }, [token, handleError]);
 
   useEffect(() => {
-    load();
+    let ignore = false;
+    if (token) {
+      Promise.all([fetchVisits(token), fetchMessages(token), fetchChats(token)])
+        .then(([v, m, c]) => {
+          if (!ignore) {
+            setVisitData(v);
+            setInbox(m);
+            setChats(c);
+            setLoading(false);
+          }
+        })
+        .catch((err) => {
+          if (!ignore) {
+            handleError(err, "Couldn't load dashboard data.");
+            setLoading(false);
+          }
+        });
+    }
     const id = setInterval(() => load(true), POLL_MS);
-    return () => clearInterval(id);
-  }, [load]);
+    return () => {
+      ignore = true;
+      clearInterval(id);
+    };
+  }, [token, load, handleError]);
 
   const handleLogin = async (password) => {
     setLoading(true);

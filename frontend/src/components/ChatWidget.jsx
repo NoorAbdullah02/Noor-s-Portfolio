@@ -200,7 +200,7 @@ export default function ChatWidget() {
     setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, typing: false } : m)));
   }, []);
 
-  const send = async (text) => {
+  const send = useCallback(async (text) => {
     const content = text.trim().slice(0, MAX_LEN);
     if (!content || loading) return;
     setInput("");
@@ -222,7 +222,7 @@ export default function ChatWidget() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [loading, messages]);
 
   const reset = () => {
     setMessages([greeting()]);

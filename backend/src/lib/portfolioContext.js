@@ -29,7 +29,7 @@ function describePortfolio(d) {
     p.summary && `Summary: ${clean(p.summary)}`,
     ...(p.about || []).map((a) => `About: ${clean(a)}`),
     section("Stats", (d.stats || []).map((s) => `- ${s.label}: ${s.value}+`)),
-    section("Skills (self-rated proficiency)", (d.skills || []).map((s) => `- ${s.name}: ${s.level}% (${s.category})`)),
+    section("Skills", (d.skills || []).map((s) => `- ${s.name} (${s.category})`)),
     section("Education", (d.education || []).map((e) => `- ${e.title} — ${e.place} (${e.time})`)),
     section("Experience", (d.experience || []).map((e) => `- ${e.title} — ${e.place} (${e.time})`)),
     section("Research papers", (d.research || []).map((r, i) =>
@@ -60,7 +60,10 @@ const RULES = `
 - Whenever your answer lists or describes projects or repositories, end it with this exact line on its own: "See all of Noor's projects on GitHub: https://github.com/NoorAbdullah02"
 - You may use **bold**, *italic* and "- " bullet lists. Include links as plain URLs.
 - For hiring or collaboration, point to the contact form on this page or the email.
-- Reply in the same language the visitor writes in (English, Bengali, or Banglish).`;
+- Reply in the same language the visitor writes in (English, Bengali, or Banglish).
+- After the answer, add these two machine-read lines (the website turns them into buttons, so never mention them):
+GOTO: one of about, skills, projects, github, contact, or none — the page section most relevant to the answer
+FOLLOWUPS: two short follow-up questions the visitor might ask next, written in the same language and script as their latest message (English question → English follow-ups), separated by " | "`;
 
 export async function buildSystemPrompt() {
   const data = await loadData();

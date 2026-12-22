@@ -1,6 +1,6 @@
 import express from "express";
 import { buildSystemPrompt } from "../lib/portfolioContext.js";
-import { groqChat } from "../lib/groq.js";
+import { groqChat, groqStream } from "../lib/groq.js";
 import { addChatLog } from "../lib/chatLogStore.js";
 import { cleanVisitorId } from "../lib/visitStore.js";
 import { isLoopback } from "./visit.js";
@@ -18,17 +18,31 @@ router.post("/", async (req, res) => {
     content: String(m.content ?? "").slice(0, 1500),
   }));
 
+  const stream = req.body?.stream === true;
   let reply;
   try {
-    reply = await groqChat({
-      messages: [{ role: "system", content: await buildSystemPrompt() }, ...history],
-      maxTokens: 900,
-    });
+    const request = { messages: [{ role: "system", content: await buildSystemPrompt() }, ...history], maxTokens: 900 };
+    if (stream) {
+      reply = await groqStream({
+        ...request,
+        onText: (piece) => {
+          if (!res.headersSent) {
+            // no-transform stops the compression middleware buffering the stream
+            res.set({ "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-cache, no-transform", "X-Accel-Buffering": "no" });
+          }
+          res.write(piece);
+        },
+      });
+      res.end();
+    } else {
+      reply = await groqChat(request);
+      res.json({ reply });
+    }
   } catch (err) {
+    // Part of the answer is already on the wire: cut the connection so the client reports it.
+    if (res.headersSent) return res.destroy();
     return res.status(err.status || 502).json({ message: err.message || "AI service temporarily unavailable" });
   }
-
-  res.json({ reply });
 
   const question = [...history].reverse().find((m) => m.role === "user")?.content;
   const ip = (req.headers["x-forwarded-for"]?.split(",")[0] || req.ip || "unknown").trim();
@@ -37,7 +51,7 @@ router.post("/", async (req, res) => {
       visitorId: cleanVisitorId(req.body?.visitorId),
       ip,
       question,
-      answer: reply,
+      answer: reply.replace(/\n\s*(GOTO|FOLLOWUPS):.*$/s, "").trim(),
     }).catch((err) => console.error("Failed to log chat:", err.message));
   }
 });

@@ -1,12 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { FiCopy, FiCheck, FiRotateCcw, FiX, FiArrowUp, FiCpu, FiCode, FiBriefcase, FiBookOpen, FiMessageCircle } from "react-icons/fi";
-import { sendChatMessage } from "../lib/api";
+import { FiCopy, FiCheck, FiRotateCcw, FiX, FiArrowUp, FiCpu, FiCode, FiBriefcase, FiBookOpen, FiMessageCircle, FiSquare, FiArrowRight } from "react-icons/fi";
+import { streamChatMessage } from "../lib/api";
+import { parseReply } from "../lib/chatReply";
+import { onChatOpen } from "../lib/chatOpen";
+import { scrollToSection } from "../lib/scrollToSection";
 import useMediaQuery from "../hooks/useMediaQuery";
 import RichText from "./RichText";
 import { profile } from "../data/portfolioData";
 
 const TIP_KEY = "chat-tip-seen";
+const HISTORY_KEY = "chat-history";
 const MAX_LEN = 1000;
 
 const SUGGESTIONS = [
@@ -19,32 +23,6 @@ const SUGGESTIONS = [
 const newId = () => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 const timeLabel = (ts) => new Date(ts).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
 
-
-function Typewriter({ text, onDone, onTick }) {
-  const [count, setCount] = useState(0);
-  const callbacks = useRef({ onDone, onTick });
-
-  useEffect(() => {
-    callbacks.current = { onDone, onTick };
-  }, [onDone, onTick]);
-
-  useEffect(() => {
-    const step = Math.max(2, Math.ceil(text.length / 90));
-    let shown = 0;
-    const id = setInterval(() => {
-      shown = Math.min(text.length, shown + step);
-      setCount(shown);
-      callbacks.current.onTick?.();
-      if (shown >= text.length) {
-        clearInterval(id);
-        callbacks.current.onDone?.();
-      }
-    }, 18);
-    return () => clearInterval(id);
-  }, [text]);
-
-  return <RichText text={text.slice(0, count)} />;
-}
 
 function BotAvatar({ size = 32, online = false }) {
   return (
@@ -96,7 +74,7 @@ function CopyButton({ text }) {
   );
 }
 
-function Message({ msg, onTyped, onTick, reducedMotion }) {
+function Message({ msg }) {
   const isUser = msg.role === "user";
   if (isUser) {
     return (
@@ -117,17 +95,23 @@ function Message({ msg, onTyped, onTick, reducedMotion }) {
         <div className={`break-words rounded-2xl rounded-bl-md border px-4 py-3 text-[14px] leading-relaxed shadow-sm ${
           msg.error ? "border-red-200 bg-red-50 text-red-600" : "border-border bg-white text-text/85"
         }`}>
-          {msg.typing && !reducedMotion
-            ? <Typewriter text={msg.content} onDone={() => onTyped(msg.id)} onTick={onTick} />
-            : <RichText text={msg.content} />}
+          <RichText text={msg.content} />
         </div>
         <div className="mt-1 flex items-center gap-1 pl-1 text-[10px] text-muted">
           {timeLabel(msg.ts)}
-          {!msg.error && !msg.typing && <span className="opacity-0 transition-opacity group-hover:opacity-100 max-sm:opacity-100"><CopyButton text={msg.content} /></span>}
+          {!msg.error && !msg.streaming && <span className="opacity-0 transition-opacity group-hover:opacity-100 max-sm:opacity-100"><CopyButton text={msg.content} /></span>}
         </div>
       </div>
     </motion.div>
   );
+}
+
+function loadHistory() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(HISTORY_KEY));
+    if (Array.isArray(saved) && saved.length) return saved;
+  } catch { /* storage unavailable or corrupt */ }
+  return [greeting()];
 }
 
 const greeting = () => ({
@@ -139,14 +123,14 @@ const greeting = () => ({
 
 export default function ChatWidget() {
   const isMobile = useMediaQuery("(max-width: 639px)");
-  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState(() => [greeting()]);
+  const [messages, setMessages] = useState(loadHistory);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [showTip, setShowTip] = useState(false);
   const scrollRef = useRef(null);
   const inputRef = useRef(null);
+  const abortRef = useRef(null);
 
   const started = messages.some((m) => m.role === "user");
 
@@ -157,7 +141,15 @@ export default function ChatWidget() {
 
   useEffect(() => {
     scrollToBottom();
-  }, [messages, loading, scrollToBottom]);
+  }, [messages, loading, open, scrollToBottom]);
+
+  // Keep the conversation across reloads (this tab only).
+  useEffect(() => {
+    if (loading) return;
+    try { sessionStorage.setItem(HISTORY_KEY, JSON.stringify(messages)); } catch { /* storage unavailable */ }
+  }, [messages, loading]);
+
+  useEffect(() => onChatOpen(() => { setOpen(true); setShowTip(false); }), []);
 
   // Show the teaser only once the visitor is past the hero, so it never covers it.
   useEffect(() => {
@@ -203,38 +195,69 @@ export default function ChatWidget() {
     try { sessionStorage.setItem(TIP_KEY, "1"); } catch { /* storage unavailable */ }
   };
 
-  const markTyped = useCallback((id) => {
-    setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, typing: false } : m)));
-  }, []);
-
   const send = useCallback(async (text) => {
     const content = text.trim().slice(0, MAX_LEN);
     if (!content || loading) return;
     setInput("");
     const userMsg = { id: newId(), role: "user", content, ts: Date.now() };
     const history = [...messages.filter((m) => !m.error), userMsg];
+    const replyId = newId();
+    const controller = new AbortController();
+    abortRef.current = controller;
     setMessages((prev) => [...prev, userMsg]);
     setLoading(true);
+
+    const show = (patch) => setMessages((prev) => {
+      const next = { id: replyId, role: "assistant", ts: Date.now(), ...patch };
+      return prev.some((m) => m.id === replyId)
+        ? prev.map((m) => (m.id === replyId ? { ...m, ...next, ts: m.ts } : m))
+        : [...prev, next];
+    });
+
     try {
-      const { reply } = await sendChatMessage(
-        history.slice(1).slice(-10).map(({ role, content: c }) => ({ role, content: c }))
+      const raw = await streamChatMessage(
+        history.slice(1).slice(-10).map(({ role, content: c }) => ({ role, content: c })),
+        {
+          signal: controller.signal,
+          onText: (partial) => {
+            const { text: visible } = parseReply(partial);
+            if (visible) show({ content: visible, streaming: true });
+          },
+        }
       );
-      setMessages((prev) => [...prev, { id: newId(), role: "assistant", content: reply, ts: Date.now(), typing: true }]);
+      const { text: visible, goto, followups } = parseReply(raw);
+      show({ content: visible, goto, followups, streaming: false });
     } catch (err) {
-      const status = err?.response?.status;
-      setMessages((prev) => [...prev, {
-        id: newId(), role: "assistant", ts: Date.now(), error: true,
-        content: status === 429 ? "You're sending messages a bit fast — please wait a moment and try again." : "I couldn't reach the server just now. Please try again in a moment.",
-      }]);
+      if (controller.signal.aborted) {
+        setMessages((prev) => prev.map((m) => (m.id === replyId ? { ...m, streaming: false } : m)));
+      } else {
+        show({
+          error: true,
+          streaming: false,
+          content: err?.status === 429 ? "You're sending messages a bit fast — please wait a moment and try again." : "I couldn't reach the server just now. Please try again in a moment.",
+        });
+      }
     } finally {
-      setLoading(false);
+      // A reset may already have started a newer request.
+      if (abortRef.current === controller) setLoading(false);
     }
   }, [loading, messages]);
 
   const reset = () => {
+    abortRef.current?.abort();
+    setLoading(false);
     setMessages([greeting()]);
     setInput("");
   };
+
+  const goTo = (section) => {
+    if (isMobile) setOpen(false);
+    // Wait for the full-screen panel to release the page scroll.
+    setTimeout(() => scrollToSection(section), isMobile ? 350 : 0);
+  };
+
+  const last = messages[messages.length - 1];
+  const extras = !loading && last.role === "assistant" && !last.error ? last : null;
 
   const onKeyDown = (e) => {
     if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
@@ -369,9 +392,25 @@ export default function ChatWidget() {
               ) : (
                 <div className="flex flex-col gap-4">
                   {messages.map((m) => (
-                    <Message key={m.id} msg={m} onTyped={markTyped} onTick={scrollToBottom} reducedMotion={reducedMotion} />
+                    <Message key={m.id} msg={m} />
                   ))}
-                  {loading && <TypingIndicator />}
+                  {loading && last.role === "user" && <TypingIndicator />}
+                  {extras && (extras.goto || extras.followups?.length > 0) && (
+                    <div className="flex flex-wrap gap-2 pl-10">
+                      {extras.goto && (
+                        <button type="button" onClick={() => goTo(extras.goto)}
+                          className="inline-flex items-center gap-1.5 rounded-full bg-text px-3.5 py-1.5 text-xs font-semibold text-white">
+                          Show {extras.goto === "github" ? "GitHub" : extras.goto} section <FiArrowRight size={12} />
+                        </button>
+                      )}
+                      {extras.followups?.map((q) => (
+                        <button type="button" key={q} onClick={() => send(q)}
+                          className="rounded-full border border-border bg-white px-3.5 py-1.5 text-left text-xs text-text transition-colors hover:border-primary hover:text-primary">
+                          {q}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
             </div>
@@ -391,12 +430,20 @@ export default function ChatWidget() {
                   aria-label="Message"
                   className="max-h-[120px] min-w-0 flex-1 resize-none bg-transparent py-2 text-base leading-6 text-text outline-none placeholder:text-muted/70 sm:text-sm"
                 />
-                <motion.button type="submit" disabled={!input.trim() || loading}
+                {loading ? (
+                  <button type="button" onClick={() => abortRef.current?.abort()}
+                    className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-text text-white"
+                    aria-label="Stop answering">
+                    <FiSquare size={14} fill="currentColor" />
+                  </button>
+                ) : (
+                <motion.button type="submit" disabled={!input.trim()}
                   whileTap={{ scale: 0.9 }}
                   className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-text text-white shadow-md shadow-text/20 transition-opacity disabled:opacity-30 disabled:shadow-none"
                   aria-label="Send">
                   <FiArrowUp size={18} strokeWidth={2.5} />
                 </motion.button>
+                )}
               </form>
               <p className="mt-2 text-center text-[10px] text-muted">Answers can be imperfect — for anything important, use the contact form.</p>
             </div>

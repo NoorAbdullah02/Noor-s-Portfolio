@@ -4,6 +4,8 @@ import { FiMenu, FiX, FiDownload, FiFileText } from "react-icons/fi";
 import { profile } from "../data/portfolioData";
 import { openCvPreview } from "../lib/cvPreview";
 import useScrollSpy from "../hooks/useScrollSpy";
+import { scrollToSection } from "../lib/scrollToSection";
+import { openCommandMenu } from "../lib/commandMenu";
 
 const links = [
   { id: "home", label: "Home" },
@@ -13,11 +15,12 @@ const links = [
   { id: "github", label: "GitHub" },
   { id: "contact", label: "Contact" },
 ];
+const ids = links.map((l) => l.id);
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const activeId = useScrollSpy(links.map((l) => l.id));
+  const activeId = useScrollSpy(ids);
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 20);
@@ -25,20 +28,44 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handler);
   }, []);
 
+  // Honour links such as /#contact: the target section may still be loading.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!ids.includes(id)) return;
+    let tries = 0;
+    const timer = setInterval(() => {
+      if (scrollToSection(id) || ++tries > 40) clearInterval(timer);
+    }, 100);
+    return () => clearInterval(timer);
+  }, []);
+
+  // Close the mobile menu with Escape or a tap outside the header.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    const onPointer = (e) => !e.target.closest("header") && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointer);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointer);
+    };
+  }, [open]);
+
   const handleClick = (id) => {
     setOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    scrollToSection(id);
   };
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div className="mx-auto mt-4 max-w-6xl px-6">
         <motion.nav
-          className="flex items-center justify-between rounded-2xl px-5 py-3 transition-all duration-300"
+          className="flex items-center justify-between rounded-2xl px-5 py-3 transition-[background-color,box-shadow] duration-200"
           style={{
             background: scrolled ? "rgba(255,255,255,0.85)" : "rgba(255,255,255,0.65)",
-            backdropFilter: "blur(20px)",
-            WebkitBackdropFilter: "blur(20px)",
+            backdropFilter: "blur(12px)",
+            WebkitBackdropFilter: "blur(12px)",
             border: "1px solid rgba(255,255,255,0.7)",
             boxShadow: scrolled
               ? "0 4px 24px -8px rgba(79,70,229,0.15), 0 1px 0 rgba(255,255,255,0.9) inset"
@@ -66,7 +93,7 @@ export default function Navbar() {
                     <motion.span
                       layoutId="nav-pill"
                       className="absolute inset-0 -z-10 rounded-full bg-text"
-                      transition={{ type: "spring", bounce: 0.25, duration: 0.5 }}
+                      transition={{ type: "spring", bounce: 0.15, duration: 0.3 }}
                     />
                   )}
                   {link.label}
@@ -76,6 +103,15 @@ export default function Navbar() {
           </ul>
 
           <div className="hidden items-center gap-2 lg:flex">
+            <button
+              type="button"
+              onClick={openCommandMenu}
+              className="rounded-lg border border-border px-2 py-1 font-mono text-[11px] text-muted transition-colors hover:border-primary hover:text-primary"
+              title="Command menu (Ctrl+K)"
+              aria-label="Open command menu"
+            >
+              Ctrl K
+            </button>
             <button
               type="button"
               onClick={openCvPreview}
@@ -96,6 +132,7 @@ export default function Navbar() {
             className="rounded-lg p-1.5 text-text lg:hidden hover:bg-surface transition-colors"
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle menu"
+            aria-expanded={open}
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span

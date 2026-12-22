@@ -85,9 +85,25 @@ export const deleteMessage = async (token, id) => {
   await api.delete(`/admin/messages/${id}`, auth(token));
 };
 
-export const sendChatMessage = async (messages) => {
-  const { data } = await api.post("/chat", { messages, visitorId: getVisitorId() }, { timeout: 40000 });
-  return data;
+// Streams the reply, calling onText with everything received so far.
+export const streamChatMessage = async (messages, { onText, signal }) => {
+  const res = await fetch("/api/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ messages, visitorId: getVisitorId(), stream: true }),
+    signal,
+  });
+  if (!res.ok || !res.body) throw Object.assign(new Error("Chat failed"), { status: res.status });
+
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let text = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return text;
+    text += decoder.decode(value, { stream: true });
+    onText(text);
+  }
 };
 
 export default api;

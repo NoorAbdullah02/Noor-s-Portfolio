@@ -37,7 +37,7 @@ function BotAvatar({ size = 32, online = false }) {
         decoding="async"
       />
       {online && (
-        <span className="absolute bottom-0 right-0 h-[28%] w-[28%] rounded-full bg-emerald-400 ring-2 ring-[#11112a]" />
+        <span className="absolute bottom-0 right-0 h-[28%] w-[28%] rounded-full bg-emerald-400 ring-2 ring-white" />
       )}
     </span>
   );
@@ -80,7 +80,7 @@ function Message({ msg }) {
     return (
       <motion.div initial={{ opacity: 0, y: 10, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.22 }}
         className="flex flex-col items-end">
-        <div className="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-br-md bg-text px-4 py-2.5 text-[14px] leading-relaxed text-white shadow-lg shadow-text/15">
+        <div className="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-br-md bg-primary px-4 py-2.5 text-[14px] leading-relaxed text-white shadow-lg shadow-text/15">
           {msg.content}
         </div>
         <span className="mt-1 pr-1 text-[10px] text-muted">{timeLabel(msg.ts)}</span>
@@ -296,7 +296,7 @@ export default function ChatWidget() {
             onClick={toggleOpen}
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.95 }}
-            className={`fixed bottom-4 right-4 z-50 flex h-14 items-center justify-center gap-3 rounded-full bg-[#0f1020] text-white shadow-[0_18px_40px_-14px_rgba(15,16,32,0.7)] ring-1 ring-white/30 sm:bottom-6 sm:right-6 ${
+            className={`fixed bottom-4 right-4 z-50 flex h-14 items-center justify-center gap-3 rounded-full bg-gradient-to-r from-primary to-primary-2 text-white shadow-[0_14px_36px_-8px_rgba(99,70,229,0.75)] ring-2 ring-white sm:bottom-6 sm:right-6 ${
               open ? "w-14" : "w-14 sm:w-auto sm:pl-1.5 sm:pr-5"
             }`}
             aria-label={open ? "Close assistant" : "Ask about Noor"}
@@ -312,7 +312,7 @@ export default function ChatWidget() {
                   <span className="hidden sm:block"><BotAvatar size={44} online /></span>
                   <span className="hidden whitespace-nowrap text-left leading-tight sm:block">
                     <span className="block text-sm font-semibold">Ask about me</span>
-                    <span className="block text-[11px] text-white/55">Replies instantly</span>
+                    <span className="block text-[11px] text-white/85">Replies instantly</span>
                   </span>
                 </motion.span>
               )}
@@ -337,15 +337,15 @@ export default function ChatWidget() {
             }}
           >
             <div className="relative flex-shrink-0 overflow-hidden px-5 pb-5 pt-4" style={{ paddingTop: isMobile ? "max(1rem, env(safe-area-inset-top))" : undefined }}>
-              <div className="absolute inset-0 bg-[#0f1020]" />
-              <div className="absolute -right-16 -top-24 h-56 w-56 rounded-full bg-primary/40 blur-3xl" />
+              <div className="absolute inset-0 bg-gradient-to-br from-primary to-primary-2" />
+              <div className="absolute -right-16 -top-24 h-56 w-56 rounded-full bg-white/20 blur-3xl" />
               <div className="absolute -bottom-24 -left-10 h-48 w-48 rounded-full bg-primary-2/25 blur-3xl" />
 
               <div className="relative flex items-center gap-3">
                 <BotAvatar size={42} online />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[15px] font-semibold leading-tight text-white">Ask about Noor</p>
-                  <p className="mt-0.5 text-xs text-white/55">Assistant trained on my portfolio · replies instantly</p>
+                  <p className="mt-0.5 text-xs text-white/85">Assistant trained on my portfolio · replies instantly</p>
                 </div>
                 {started && (
                   <button onClick={reset} title="New chat" aria-label="Start a new chat"
@@ -380,7 +380,7 @@ export default function ChatWidget() {
                         onClick={() => send(s.prompt)}
                         className="group rounded-2xl border border-border bg-white p-3.5 text-left shadow-sm transition-[box-shadow,border-color] hover:border-text/20 hover:shadow-lg hover:shadow-text/5"
                       >
-                        <span className="mb-2.5 inline-flex rounded-xl bg-surface p-2 text-text/70 transition-colors group-hover:bg-text group-hover:text-white">
+                        <span className="mb-2.5 inline-flex rounded-xl bg-surface p-2 text-text/70 transition-colors group-hover:bg-primary group-hover:text-white">
                           <s.icon size={14} />
                         </span>
                         <span className="block text-[13px] font-semibold text-text">{s.title}</span>
@@ -399,7 +399,7 @@ export default function ChatWidget() {
                     <div className="flex flex-wrap gap-2 pl-10">
                       {extras.goto && (
                         <button type="button" onClick={() => goTo(extras.goto)}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-text px-3.5 py-1.5 text-xs font-semibold text-white">
+                          className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold text-white">
                           Show {extras.goto === "github" ? "GitHub" : extras.goto} section <FiArrowRight size={12} />
                         </button>
                       )}
@@ -432,14 +432,14 @@ export default function ChatWidget() {
                 />
                 {loading ? (
                   <button type="button" onClick={() => abortRef.current?.abort()}
-                    className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-text text-white"
+                    className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary text-white"
                     aria-label="Stop answering">
                     <FiSquare size={14} fill="currentColor" />
                   </button>
                 ) : (
                 <motion.button type="submit" disabled={!input.trim()}
                   whileTap={{ scale: 0.9 }}
-                  className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-text text-white shadow-md shadow-text/20 transition-opacity disabled:opacity-30 disabled:shadow-none"
+                  className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary text-white shadow-md shadow-text/20 transition-opacity disabled:opacity-30 disabled:shadow-none"
                   aria-label="Send">
                   <FiArrowUp size={18} strokeWidth={2.5} />
                 </motion.button>

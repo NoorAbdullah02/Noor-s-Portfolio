@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
-import { FiGithub, FiExternalLink, FiArrowUpRight, FiActivity, FiBarChart2, FiShield } from "react-icons/fi";
+import { FiGithub, FiExternalLink, FiArrowUpRight, FiActivity, FiBarChart2, FiShield, FiCloud, FiLayers } from "react-icons/fi";
 import Section, { SectionHeading } from "./Section";
 import { featuredProjects, profile } from "../data/portfolioData";
 import { trackSpotlight } from "../lib/spotlight";
 
-const PROJECT_ICONS = { activity: FiActivity, chart: FiBarChart2, shield: FiShield };
+const PROJECT_ICONS = { activity: FiActivity, chart: FiBarChart2, shield: FiShield, cloud: FiCloud, layers: FiLayers };
 
 function ProjectCover({ project }) {
   if (project.image) {

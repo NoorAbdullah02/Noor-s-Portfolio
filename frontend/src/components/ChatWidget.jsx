@@ -159,13 +159,20 @@ export default function ChatWidget() {
     scrollToBottom();
   }, [messages, loading, scrollToBottom]);
 
+  // Show the teaser only once the visitor is past the hero, so it never covers it.
   useEffect(() => {
     let seen = false;
     try { seen = !!sessionStorage.getItem(TIP_KEY); } catch { /* storage unavailable */ }
     if (seen) return;
-    const show = setTimeout(() => setShowTip(true), 5000);
-    const hide = setTimeout(() => setShowTip(false), 14000);
-    return () => { clearTimeout(show); clearTimeout(hide); };
+    let hide;
+    const onScroll = () => {
+      if (window.scrollY < window.innerHeight * 0.8) return;
+      window.removeEventListener("scroll", onScroll);
+      setShowTip(true);
+      hide = setTimeout(() => setShowTip(false), 9000);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); clearTimeout(hide); };
   }, []);
 
   useEffect(() => {

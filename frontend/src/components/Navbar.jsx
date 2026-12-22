@@ -86,7 +86,7 @@ export default function Navbar() {
             </button>
             <button
               onClick={() => handleClick("contact")}
-              className="btn-shine rounded-full bg-text px-5 py-2 text-sm font-semibold text-white shadow-md shadow-text/15 transition-shadow hover:shadow-primary/30"
+              className="btn-shine whitespace-nowrap rounded-full bg-text px-5 py-2 text-sm font-semibold text-white shadow-md shadow-text/15 transition-shadow hover:shadow-primary/30"
             >
               Hire Me
             </button>

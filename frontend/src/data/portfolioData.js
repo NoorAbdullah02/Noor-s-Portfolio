@@ -1,14 +1,14 @@
 export const profile = {
   name: "Sheikh Noor Abdullah",
   roles: [
+    "ML Researcher",
+    "Full-Stack Developer",
     "Competitive Programmer",
-    "ICPC Participant",
-    "Software Engineer",
-    "IoT & Embedded Systems Tinkerer",
+    "ICPC Dhaka Regional Contestant",
   ],
   tagline: "Bringing Ideas to Life with Code",
   headline:
-    "ICE undergraduate at BAUET, ICPC Dhaka Regional contestant and machine-learning researcher — I build fast, reliable software and the hardware it runs on.",
+    "Final-year ICE student at BAUET and machine-learning researcher with four accepted papers — I build explainable ML systems and ship full-stack products people can actually use.",
   aboutLead: "I turn hard problems into working software — from contest algorithms to machine-learning research and embedded hardware.",
   aboutHighlight: "working software",
   focus: ["Competitive programming", "Machine-learning research", "Embedded systems & IoT", "Software development"],
@@ -27,8 +27,8 @@ export const profile = {
   email: "sheikhnoorabdullah02@gmail.com",
   altEmail: "noor50abdullah@gmail.com",
   phones: ["01748269350", "01518750221"],
-  avatar: "/images/MainPhoto.jpg",
-  aboutImage: "/images/main.jpg",
+  avatar: "/images/MainPhoto.webp",
+  aboutImage: "/images/main.webp",
   resumeUrl: "/Sheikh-Noor-Abdullah-CV.pdf",
   social: {
     github: "https://github.com/NoorAbdullah02",
@@ -40,23 +40,38 @@ export const profile = {
 };
 
 export const stats = [
-  { label: "Programming Languages", value: 4 },
-  { label: "Projects Built", value: 6 },
-  { label: "ICPC Contests", value: 1 },
+  { label: "Research Papers", value: 4 },
+  { label: "Projects Shipped", value: 6 },
   { label: "Years of Learning", value: 4 },
+  { label: "Core Technologies", value: 12 },
 ];
 
+// No percentage bars — a skill is either something I use to ship, or it isn't.
 export const skills = [
-  { name: "C++", level: 98, category: "language" },
-  { name: "C", level: 90, category: "language" },
-  { name: "Python", level: 55, category: "language" },
-  { name: "Java", level: 20, category: "language" },
-  { name: "Linux", level: 60, category: "tool" },
-  { name: "Cyber Security", level: 45, category: "field" },
-  { name: "Networking", level: 40, category: "field" },
-  { name: "Embedded Systems (IoT)", level: 65, category: "field" },
-  { name: "Git & GitHub", level: 80, category: "tool" },
-  { name: "React", level: 60, category: "language" },
+  { name: "C++", category: "language" },
+  { name: "Python", category: "language" },
+  { name: "C", category: "language" },
+  { name: "Java", category: "language" },
+  { name: "JavaScript", category: "language" },
+  { name: "SQL", category: "language" },
+
+  { name: "PyTorch", category: "tool" },
+  { name: "FastAPI", category: "tool" },
+  { name: "React", category: "tool" },
+  { name: "Node.js & Express", category: "tool" },
+  { name: "PostgreSQL", category: "tool" },
+  { name: "Three.js", category: "tool" },
+  { name: "Flutter", category: "tool" },
+  { name: "Git & GitHub", category: "tool" },
+  { name: "Linux", category: "tool" },
+
+  { name: "Machine Learning", category: "field" },
+  { name: "Computer Vision", category: "field" },
+  { name: "Explainable AI", category: "field" },
+  { name: "Medical Imaging", category: "field" },
+  { name: "Embedded Systems & IoT", category: "field" },
+  { name: "Cyber Security", category: "field" },
+  { name: "Competitive Programming", category: "field" },
 ];
 
 export const education = [
@@ -89,7 +104,7 @@ export const achievements = [
     title: "ICPC Dhaka Regional Contest",
     description:
       "Participated in the International Collegiate Programming Contest (ICPC) Dhaka Regional, competing against top university teams in algorithmic problem solving.",
-    image: "/images/ICPC1.jpg",
+    image: "/images/ICPC1.webp",
     cv: "ICPC Dhaka Regional — contestant",
   },
   {
@@ -181,6 +196,57 @@ export const research = [
 
 export const featuredProjects = [
   {
+    title: "Noor Drive — Personal Cloud Vault",
+    description:
+      "Cross-platform cloud storage with zero server disk usage: a Next.js 15 web app, a Flutter Android client and desktop builds, all storing files through Telegram MTProto. Live in production on a custom domain with 70+ releases.",
+    tags: ["Next.js 15", "Flutter", "Telegram MTProto", "PostgreSQL"],
+    image: null,
+    icon: "cloud",
+    color: ["#4f46e5", "#0ea5e9"],
+    github: "https://github.com/NoorAbdullah02/open-cloud-vault",
+    demo: "https://drive.noor.is-a.dev",
+    cv: {
+      title: "Noor Drive — Personal Cloud Vault",
+      tech: "Next.js 15 · Flutter · Telegram MTProto",
+      summary: "Cross-platform personal cloud storage with zero server disk usage — Next.js 15 web app, Flutter Android client and desktop builds backed by Telegram MTProto.",
+      order: 0,
+    },
+  },
+  {
+    title: "AISMS — AI Student Management System",
+    description:
+      "Full-stack university management monorepo with role-based portals for admins, faculty and students — attendance and grade automation, fee accounting in BDT, and dual-AI predictive analytics over WebSockets.",
+    tags: ["React 19", "Express", "Neon PostgreSQL", "Three.js"],
+    image: null,
+    icon: "layers",
+    color: ["#9333ea", "#4f46e5"],
+    github: "https://github.com/NoorAbdullah02/aisms",
+    demo: null,
+    cv: {
+      title: "AISMS — AI Student Management System",
+      tech: "React 19 · Express · PostgreSQL",
+      summary: "Full-stack university management monorepo — role-based portals, attendance and grade automation, BDT fee accounting and dual-AI predictive analytics.",
+      order: 0,
+    },
+  },
+  {
+    title: "BreastMNIST Ensemble Classifier",
+    description:
+      "IEEE CSDE 2026 paper, shipped as a working demo: an ensemble of deep models with test-time augmentation for breast-ultrasound classification, with a live interface for uploading a scan and reading the prediction.",
+    tags: ["PyTorch", "Medical Imaging", "Ensemble", "Research"],
+    image: null,
+    icon: "activity",
+    color: ["#ec4899", "#8b5cf6"],
+    github: "https://github.com/NoorAbdullah02/BrestMinist",
+    demo: "https://breastmnist-csde2026.vercel.app",
+    cv: {
+      title: "BreastMNIST Ensemble Classifier",
+      tech: "PyTorch · Medical Imaging",
+      summary: "Ensemble deep learning with test-time augmentation for breast-ultrasound classification (IEEE CSDE 2026), deployed as a live demo.",
+      order: 0,
+    },
+  },
+  {
     title: "XAI-MedCrossNet++ (Breast Cancer Classification)",
     description:
       "Tri-modal deep learning framework for breast cancer screening on the VinDr-Mammo dataset — fuses 512×512 mammography images, 107 PyRadiomics features and clinical metadata via a multi-head cross-attention mechanism, with Grad-CAM++ heatmaps and SHAP for explainability.",
@@ -246,7 +312,7 @@ export const featuredProjects = [
     description:
       "A DIY handheld console built around an ATmega328P microcontroller, an I2C OLED display and tactile push buttons, all assembled on a perfboard. Game logic written in C via the Arduino IDE, mimicking retro side-scrollers like Flappy Bird.",
     tags: ["C", "Arduino", "Embedded", "OLED"],
-    image: "/images/DLD1.jpg",
+    image: "/images/DLD1.webp",
     github: "https://github.com/NoorAbdullah02/DLDProject",
     demo: null,
   },
@@ -263,28 +329,28 @@ export const featuredProjects = [
 
 export const services = [
   {
-    icon: "code",
-    title: "Competitive Programming",
+    icon: "activity",
+    title: "Machine Learning & Research",
     description:
-      "Algorithmic problem solving in C/C++/Python — data structures, graph algorithms, dynamic programming and contest-style optimization.",
+      "PyTorch models for medical imaging and clinical data — leakage-aware evaluation, Grad-CAM/SHAP explainability and results that reproduce.",
   },
   {
     icon: "app",
-    title: "Software & App Development",
+    title: "Full-Stack Development",
     description:
-      "Building dynamic, efficient desktop and GUI applications with C++, Java and Python — from concept to a polished, working tool.",
+      "React frontends on Node/Express and PostgreSQL backends — auth, dashboards, APIs and deployment, built end to end.",
   },
   {
-    icon: "shield",
-    title: "Cyber Security & Networking",
+    icon: "code",
+    title: "Competitive Programming",
     description:
-      "Exploring network fundamentals, Linux systems and security practices to build safer, more resilient software.",
+      "Algorithmic problem solving in C/C++ — data structures, graph algorithms, dynamic programming and contest-style optimisation.",
   },
   {
     icon: "cpu",
-    title: "IoT & Embedded Systems",
+    title: "Embedded Systems & IoT",
     description:
-      "Designing microcontroller-based hardware projects — sensors, displays and interactive devices built from the ground up.",
+      "Microcontroller-based hardware — sensors, displays and interactive devices built from the ground up, from schematic to firmware.",
   },
 ];
 

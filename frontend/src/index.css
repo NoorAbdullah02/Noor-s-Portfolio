@@ -62,18 +62,21 @@
     max-width: 100%;
   }
 
-  .prose-justify :is(main, footer) p {
-    text-align: justify;
-    text-justify: inter-word;
-    -webkit-hyphens: auto;
-    hyphens: auto;
-    hyphenate-limit-chars: 7 3 3;
-    text-wrap: pretty;
-  }
-  .prose-justify :is(main, footer) .text-center p,
-  .prose-justify :is(main, footer) p.text-center {
-    text-align: center;
-    hyphens: manual;
+  /* Narrow columns leave wide gaps when justified, so only justify on larger screens. */
+  @media (min-width: 768px) {
+    .prose-justify :is(main, footer) p {
+      text-align: justify;
+      text-justify: inter-word;
+      -webkit-hyphens: auto;
+      hyphens: auto;
+      hyphenate-limit-chars: 7 3 3;
+      text-wrap: pretty;
+    }
+    .prose-justify :is(main, footer) .text-center p,
+    .prose-justify :is(main, footer) p.text-center {
+      text-align: center;
+      hyphens: manual;
+    }
   }
 }
 

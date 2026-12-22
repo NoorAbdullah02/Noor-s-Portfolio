@@ -21,10 +21,16 @@ export default function Home() {
 
   return (
     <div className="prose-justify min-h-screen bg-bg text-text">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-full focus:bg-text focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
+      >
+        Skip to content
+      </a>
       <Preloader />
       <ScrollProgress />
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <TechMarquee />
         <About />

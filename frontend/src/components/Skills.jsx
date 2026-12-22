@@ -1,43 +1,20 @@
 import { motion } from "framer-motion";
-import { FiCode, FiSmartphone, FiShield, FiCpu, FiTerminal, FiTool, FiLayers, FiArrowUpRight } from "react-icons/fi";
+import { FiCode, FiSmartphone, FiShield, FiCpu, FiTerminal, FiTool, FiLayers, FiArrowUpRight, FiActivity } from "react-icons/fi";
 import Section, { SectionHeading } from "./Section";
 import { skills, services } from "../data/portfolioData";
 import { trackSpotlight } from "../lib/spotlight";
 
 const EASE = [0.22, 1, 0.36, 1];
-const serviceIcons = { code: FiCode, app: FiSmartphone, shield: FiShield, cpu: FiCpu };
-const TOOLS = new Set(["React", "Linux", "Git & GitHub"]);
+const serviceIcons = { code: FiCode, app: FiSmartphone, shield: FiShield, cpu: FiCpu, activity: FiActivity };
 
 const GROUPS = [
-  { id: "language", title: "Languages", icon: FiTerminal, match: (s) => s.category === "language" && !TOOLS.has(s.name) },
-  { id: "tool", title: "Tools & Frameworks", icon: FiTool, match: (s) => s.category === "tool" || TOOLS.has(s.name) },
+  { id: "language", title: "Languages", icon: FiTerminal, match: (s) => s.category === "language" },
+  { id: "tool", title: "Tools & Frameworks", icon: FiTool, match: (s) => s.category === "tool" },
   { id: "field", title: "Fields", icon: FiLayers, match: (s) => s.category === "field" },
 ];
 
-function levelOf(value) {
-  if (value >= 85) return "Expert";
-  if (value >= 65) return "Advanced";
-  if (value >= 45) return "Proficient";
-  if (value >= 30) return "Intermediate";
-  return "Familiar";
-}
-
-function Dots({ value }) {
-  const filled = Math.max(1, Math.round(value / 20));
-  return (
-    <span className="flex gap-1" aria-hidden>
-      {Array.from({ length: 5 }).map((_, i) => (
-        <span
-          key={i}
-          className={`h-1.5 w-4 rounded-full ${i < filled ? "bg-gradient-to-r from-primary to-primary-2" : "bg-border"}`}
-        />
-      ))}
-    </span>
-  );
-}
-
 function SkillGroup({ group, index }) {
-  const items = skills.filter(group.match).sort((a, b) => b.level - a.level);
+  const items = skills.filter(group.match);
   const Icon = group.icon;
   return (
     <motion.div
@@ -48,23 +25,22 @@ function SkillGroup({ group, index }) {
       onPointerMove={trackSpotlight}
       className="spotlight flex flex-col rounded-3xl border border-border bg-white/80 p-6 shadow-sm sm:p-7"
     >
-      <div className="mb-6 flex items-center gap-3">
+      <div className="mb-5 flex items-center gap-3">
         <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-text text-white">
           <Icon size={17} />
         </span>
         <div>
           <h3 className="font-semibold text-text">{group.title}</h3>
-          <p className="text-xs text-muted">{items.length} skills</p>
+          <p className="text-xs text-muted">{items.length} in the toolbox</p>
         </div>
       </div>
-      <ul className="space-y-4">
+      <ul className="flex flex-wrap gap-2">
         {items.map((s) => (
-          <li key={s.name} className="flex items-center justify-between gap-3">
-            <span className="min-w-0">
-              <span className="block truncate text-sm font-medium text-text">{s.name}</span>
-              <span className="text-[11px] text-muted">{levelOf(s.level)}</span>
-            </span>
-            <Dots value={s.level} />
+          <li
+            key={s.name}
+            className="rounded-full border border-border bg-surface/60 px-3 py-1.5 text-sm font-medium text-text/80 transition-colors hover:border-primary/40 hover:text-primary"
+          >
+            {s.name}
           </li>
         ))}
       </ul>

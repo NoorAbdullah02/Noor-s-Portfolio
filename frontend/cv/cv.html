@@ -3,288 +3,113 @@
 <head>
 <meta charset="utf-8">
 <title>Sheikh Noor Abdullah — CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
 <style>@page { size: A4; margin: 0; }
-:root {
-  --ink: #0f1020;
-  --muted: #4f5368;
-  --soft: #8a8fa6;
-  --line: #e4e6f0;
-  --accent: #4f46e5;
-  --side-1: #1e1b4b;
-  --side-2: #312e81;
-}
 * { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
-html {
-  background: linear-gradient(to right, var(--side-2) 0 66mm, #fff 66mm);
-  -webkit-print-color-adjust: exact;
-  print-color-adjust: exact;
-}
+html, body { margin: 0; padding: 0; background: #fff; }
 body {
   width: 210mm;
-  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  color: var(--ink);
-  font-size: 8.7pt;
-  line-height: 1.38;
-  hyphens: auto;
+  font-family: "Source Serif 4", "Times New Roman", serif;
+  color: #111;
+  font-size: 9.2pt;
+  line-height: 1.3;
 }
-a { color: inherit; text-decoration: none; }
-
-.page { display: grid; grid-template-columns: 66mm 1fr; min-height: 297mm; }
-
-aside {
-  position: relative;
-  padding: 13mm 7.5mm 10mm 8mm;
-  color: #e6e7fb;
-  background: linear-gradient(170deg, var(--side-1) 0%, var(--side-2) 100%);
-  overflow: hidden;
-}
-aside::before {
-  content: "";
-  position: absolute;
-  top: -40mm;
-  right: -40mm;
-  width: 90mm;
-  height: 90mm;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.35), transparent 65%);
-}
-.photo {
-  position: relative;
-  width: 34mm;
-  height: 34mm;
-  margin: 0 auto 7mm;
-  border-radius: 50%;
-  padding: 1.2mm;
-  background: linear-gradient(135deg, #a5b4fc, #c084fc);
-}
-.photo img {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1mm solid var(--side-1);
-}
-aside h3 {
-  position: relative;
-  margin: 0 0 2.6mm;
-  padding-bottom: 1.4mm;
-  font-size: 7.6pt;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #c7d2fe;
-  border-bottom: 1px solid rgba(199, 210, 254, 0.25);
-}
-aside section { position: relative; margin-bottom: 6mm; }
-.contact-row { display: flex; align-items: flex-start; gap: 2.4mm; margin-bottom: 1.9mm; word-break: break-all; }
-.contact-row svg { flex-shrink: 0; width: 3.4mm; height: 3.4mm; margin-top: 0.4mm; stroke: #a5b4fc; }
-.contact-row span { font-size: 8pt; color: #eef0ff; }
-
-.edu { margin-bottom: 3mm; }
-.edu b { display: block; color: #fff; font-size: 8.5pt; line-height: 1.3; }
-.edu span { display: block; color: #c4c8ec; font-size: 7.9pt; }
-.edu i { font-style: normal; color: #a5b4fc; font-size: 7.6pt; font-weight: 600; }
-
-.chips { display: flex; flex-wrap: wrap; gap: 1.4mm; }
-.chip {
-  padding: 0.6mm 2.2mm;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(199, 210, 254, 0.22);
-  color: #eef0ff;
-  font-size: 7.7pt;
-}
-.skill-group { margin-bottom: 2.6mm; }
-.skill-group small { display: block; margin-bottom: 1.2mm; color: #a5b4fc; font-size: 7.3pt; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
-
-.award { display: flex; gap: 2.2mm; margin-bottom: 2.2mm; }
-.award::before { content: ""; flex-shrink: 0; width: 1.6mm; height: 1.6mm; margin-top: 1.5mm; border-radius: 50%; background: #c084fc; }
-.award b { color: #fff; font-weight: 600; }
-.award span { color: #c4c8ec; }
-
-main { padding: 13mm 11mm 9mm 10mm; background: #fff; }
-h1 { margin: 0; font-size: 27pt; line-height: 1; letter-spacing: -0.025em; font-weight: 750; }
-h1 span { color: var(--accent); }
-.role { margin-top: 2.2mm; font-size: 10pt; font-weight: 600; color: var(--muted); }
-.summary {
-  margin: 4.5mm 0 0;
-  padding-left: 3mm;
-  border-left: 2.5px solid var(--accent);
-  color: #2c2f42;
-  font-size: 8.9pt;
-  text-align: justify;
-}
-
-main section { margin-top: 5.2mm; }
+a { color: #14396b; text-decoration: none; }
+.page { height: 297mm; padding: 9mm 14mm; overflow: hidden; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 8mm; }
+h1 { margin: 0; font-size: 22pt; line-height: 1.15; }
+.role { font-size: 10.5pt; margin-bottom: 1mm; color: #333; }
+.contacts { font-size: 9.2pt; }
+.photo { width: 25mm; height: 30mm; object-fit: cover; object-position: top; border: 1px solid #999; }
+section { margin-top: 2.8mm; }
 h2 {
-  display: flex;
-  align-items: center;
-  gap: 2.5mm;
-  margin: 0 0 2.6mm;
-  font-size: 8pt;
-  letter-spacing: 0.2em;
+  margin: 0 0 1.8mm;
+  padding-bottom: 0.6mm;
+  border-bottom: 1px solid #222;
+  font-size: 10.5pt;
   text-transform: uppercase;
-  color: var(--accent);
-  font-weight: 700;
+  letter-spacing: 0.06em;
 }
-h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-
-.item { margin-bottom: 2.6mm; break-inside: avoid; }
-.item:last-child { margin-bottom: 0; }
-.row { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
-.title { font-weight: 650; font-size: 9.1pt; color: var(--ink); }
-.when { flex-shrink: 0; font-size: 7.8pt; color: var(--soft); font-weight: 600; }
-.sub { color: var(--muted); font-size: 8.2pt; }
-.desc { margin-top: 0.4mm; color: #33364a; text-align: justify; }
-.authors { margin-top: 0.3mm; font-size: 7.6pt; color: var(--soft); }
-.authors b { color: var(--ink); font-weight: 600; }
-.tag {
-  display: inline-block;
-  margin-left: 1.5mm;
-  padding: 0 1.6mm;
-  border-radius: 1mm;
-  background: #eef0ff;
-  color: var(--accent);
-  font-size: 6.9pt;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  vertical-align: 0.3mm;
-}
-.link { color: var(--accent); font-size: 7.8pt; }
-.pub { position: relative; padding-left: 5.5mm; }
-.pub .n {
-  position: absolute;
-  left: 0;
-  top: 0.3mm;
-  width: 4mm;
-  height: 4mm;
-  border-radius: 1mm;
-  background: var(--accent);
-  color: #fff;
-  font-size: 7pt;
-  font-weight: 700;
-  line-height: 4mm;
-  text-align: center;
-}
+p { margin: 0; }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 5mm; }
+.when, .links { flex: none; font-size: 9pt; }
+.item { margin-bottom: 1.6mm; }
+ol, ul { margin: 0; padding-left: 5mm; }
+ol li { margin-bottom: 1.2mm; }
+ul { columns: 2; column-gap: 9mm; }
+li { break-inside: avoid; }
 </style>
 </head>
 <body>
 <div class="page">
-  <aside>
-    <div class="photo"><img src="cv-photo.jpg" alt="Sheikh Noor Abdullah"></div>
-
-    <section>
-      <h3>Contact</h3>
-      <div class="contact-row">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        <span>Natore, Bangladesh</span>
-      </div>
-      <div class="contact-row">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        <span><a href="tel:01748269350">+880 1748-269350</a></span>
-      </div>
-      <div class="contact-row">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        <span><a href="mailto:sheikhnoorabdullah02@gmail.com">sheikhnoorabdullah02@gmail.com</a></span>
-      </div>
-      <div class="contact-row">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-        <span><a href="https://github.com/NoorAbdullah02">github.com/NoorAbdullah02</a></span>
-      </div>
-      <div class="contact-row">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-        <span><a href="https://www.linkedin.com/in/sheikhnoorabdullah/">in/sheikhnoorabdullah</a></span>
-      </div>
-    </section>
-
-    <section>
-      <h3>Education</h3>
-      <div class="edu"><b>B.Sc. in Information and Communication Engineering</b><span>Bangladesh Army University of Engineering and Technology</span><i>2022 — 2026</i></div>
-      <div class="edu"><b>H.S.C. in Science Group</b><span>M.K College, Natore</span><i>2020 — 2022</i></div>
-      <div class="edu"><b>S.S.C. in Science Group</b><span>High School, Natore</span><i>2018 — 2020</i></div>
-    </section>
-
-    <section>
-      <h3>Skills</h3>
-      <div class="skill-group"><small>Languages</small><div class="chips"><span class="chip">C++</span><span class="chip">C</span><span class="chip">Python</span><span class="chip">Java</span></div></div>
-      <div class="skill-group"><small>Tools &amp; Web</small><div class="chips"><span class="chip">Linux</span><span class="chip">Git &amp; GitHub</span><span class="chip">React</span></div></div>
-      <div class="skill-group"><small>Fields</small><div class="chips"><span class="chip">Algorithms</span><span class="chip">Machine learning</span><span class="chip">Cyber Security</span><span class="chip">Networking</span><span class="chip">Embedded Systems (IoT)</span></div></div>
-    </section>
-
-    <section>
-      <h3>Achievements</h3>
-      <div class="award"><div><b>ICPC Dhaka Regional</b> <span>— contestant</span></div></div>
-      <div class="award"><div><b>RoboSpark</b> <span>— Champion</span></div></div>
-      <div class="award"><div><b>Robot Making Hackathon 2025</b> <span>— selected, Team Glitch Weavers</span></div></div>
-      <div class="award"><div><b>Aspire Leaders Program</b> <span>— selected, Cohort 4, 2026</span></div></div>
-      <div class="award"><div><b>IT Job Quiz Competition 1</b> <span>— 3rd place, BAUET ICT Club</span></div></div>
-    </section>
-  </aside>
-
-  <main>
-    <h1>Sheikh Noor<br><span>Abdullah</span></h1>
-    <div class="role">Competitive Programmer · ML Researcher · Software Engineer</div>
-    <p class="summary">ICE undergraduate at BAUET, ICPC Dhaka Regional contestant and machine-learning researcher with four accepted conference papers on medical-data classification. Strong in C/C++ and algorithmic problem solving, with hands-on experience in Python, embedded systems and IoT hardware.</p>
-
-    <section>
-      <h2>Research &amp; Publications</h2>
-      <div class="item pub">
-        <span class="n">1</span>
-        <div class="title">Ensemble Deep Learning with Test-Time Augmentation for Breast Ultrasound Classification on BreastMNIST</div>
-        <div class="sub">IEEE CSDE 2026 · Full Research Paper <span class="tag">ACCEPTED</span></div>
-        <div class="authors"><b>Sheikh Noor Abdullah</b>, Mehejabin Tabassum Lamia, Mysha Ibnat Mourin, Farah Ulfat Urmi, A.B.M. Kabir Hossain, Md. Rashed Nizam</div>
-      </div>
-      <div class="item pub">
-        <span class="n">2</span>
-        <div class="title">An Explainable Ensemble Machine-Learning Framework for Predicting ICU Mortality in Critically Ill Patients</div>
-        <div class="sub">IEEE CSDE 2026 · Full Research Paper <span class="tag">ACCEPTED</span></div>
-        <div class="authors">Arnika Tabassum, <b>Sheikh Noor Abdullah</b>, Mst Rabeya Khatun Rikta, Md. Arafat Hossain, A.B.M. Kabir Hossain, Mursheda Nusrat Della</div>
-      </div>
-      <div class="item pub">
-        <span class="n">3</span>
-        <div class="title">Multi-Backbone Ensemble Learning for Robust Breast Cancer Classification on the Mini-DDSM Mammography Dataset</div>
-        <div class="sub">IEEE CSDE 2026 · Full Research Paper <span class="tag">ACCEPTED</span></div>
-        <div class="authors"><b>Sheikh Noor Abdullah</b>, Nafis Shahriar, Mehejabin Tabassum Lamia, Mysha Ibnat Mourin, Farah Ulfat Urmi, A.B.M. Kabir Hossain</div>
-      </div>
-      <div class="item pub">
-        <span class="n">4</span>
-        <div class="title">Predicting Gallstone Disease from Clinical and Laboratory Data: A Leakage-Aware Machine Learning Evaluation</div>
-        <div class="sub">ISRC 2026, Dhaka University Research Society · Poster Presentation <span class="tag">ACCEPTED</span></div>
-        
-      </div>
-    </section>
-
-    
-
-    <section>
-      <h2>Projects</h2>
-      <div class="item">
-        <div class="row"><span class="title">XAI-MedCrossNet++</span><span class="when">PyTorch · Deep Learning</span></div>
-        <div class="desc">Tri-modal breast cancer classifier on VinDr-Mammo — fuses mammography images, radiomics and clinical data via cross-attention, with Grad-CAM++ and SHAP explainability.</div>
-        <a class="link" href="https://github.com/NoorAbdullah02/cancer">github.com/NoorAbdullah02/cancer</a>
-      </div>
-      <div class="item">
-        <div class="row"><span class="title">Plant Disease Recognition (3 Datasets)</span><span class="when">PyTorch · Computer Vision</span></div>
-        <div class="desc">Cross-domain leaf-disease classifier (ConvNeXt-Small, 43 classes) evaluated on lab, orchard and coffee-farm images — 99.33% Macro-F1 in-domain, 91.55% on an unseen coffee dataset.</div>
-        <a class="link" href="https://github.com/NoorAbdullah02/plant-disease-three-datasets">github.com/NoorAbdullah02/plant-disease-three-datasets</a>
-      </div>
-      <div class="item">
-        <div class="row"><span class="title">AI Cyber Attack Prediction Engine</span><span class="when">Python · XGBoost · FastAPI</span></div>
-        <div class="desc">ML pipeline and dashboard for network-traffic threat analysis — an XGBoost model scores risk and classifies flows as high- or low-risk.</div>
-        <a class="link" href="https://github.com/NoorAbdullah02/AI-Cyber-Attack-Prediction">github.com/NoorAbdullah02/AI-Cyber-Attack-Prediction</a>
-      </div>
-      <div class="item">
-        <div class="row"><span class="title">City Traffic Management System</span><span class="when">Python</span></div>
-        <div class="desc">Graph-based city traffic simulation using Dijkstra's algorithm and BFS for shortest-path routing, real-time congestion analysis and dynamic incident handling.</div>
-        <a class="link" href="https://github.com/NoorAbdullah02/TrafficRoutingSystem">github.com/NoorAbdullah02/TrafficRoutingSystem</a>
-      </div>
-      <div class="item">
-        <div class="row"><span class="title">Personal Portfolio Platform</span><span class="when">React · Express · PostgreSQL</span></div>
-        <div class="desc">Full-stack portfolio with an interactive 3D interface, an AI assistant that answers questions about my work, visitor analytics and an admin inbox with email replies.</div>
-        <a class="link" href="https://github.com/NoorAbdullah02/Noor-s-Portfolio">github.com/NoorAbdullah02/Noor-s-Portfolio</a>
-      </div>
-    </section>
-  </main>
+  <header>
+    <div>
+      <h1>Sheikh Noor Abdullah</h1>
+      <div class="role">ML Researcher · Full-Stack Developer · Competitive Programmer</div>
+      <div class="contacts">Natore, Bangladesh | <a href="tel:01748269350">+880 1748-269350</a> | <a href="mailto:sheikhnoorabdullah02@gmail.com">sheikhnoorabdullah02@gmail.com</a></div>
+      <div class="contacts"><a href="https://github.com/NoorAbdullah02">github.com/NoorAbdullah02</a> | <a href="https://www.linkedin.com/in/sheikhnoorabdullah/">linkedin.com/in/sheikhnoorabdullah</a></div>
+    </div>
+    <img class="photo" src="cv-photo.jpg" alt="Sheikh Noor Abdullah">
+  </header>
+  
+  <section>
+    <h2>Summary</h2><p class="summary">Final-year Information and Communication Engineering student at BAUET with four accepted conference papers on medical-data classification. Experienced in building explainable machine-learning models with PyTorch and full-stack applications with React, Node.js and PostgreSQL. ICPC Dhaka Regional contestant.</p>
+  </section>
+  
+  <section>
+    <h2>Education</h2>
+    <div class="row"><span><b>B.Sc. in Information and Communication Engineering</b>, Bangladesh Army University of Engineering and Technology</span><span class="when">2022 — 2026</span></div>
+    <div class="row"><span><b>H.S.C. in Science Group</b>, M.K College, Natore</span><span class="when">2020 — 2022</span></div>
+    <div class="row"><span><b>S.S.C. in Science Group</b>, High School, Natore</span><span class="when">2018 — 2020</span></div>
+  </section>
+  
+  <section>
+    <h2>Publications</h2><ol>
+    <li><b>Ensemble Deep Learning with Test-Time Augmentation for Breast Ultrasound Classification on BreastMNIST.</b> <b>Sheikh Noor Abdullah</b>, Mehejabin Tabassum Lamia, Mysha Ibnat Mourin, Farah Ulfat Urmi, A.B.M. Kabir Hossain, Md. Rashed Nizam. <i>IEEE CSDE 2026</i>, Full Research Paper (accepted).</li>
+    <li><b>An Explainable Ensemble Machine-Learning Framework for Predicting ICU Mortality in Critically Ill Patients.</b> Arnika Tabassum, <b>Sheikh Noor Abdullah</b>, Mst Rabeya Khatun Rikta, Md. Arafat Hossain, A.B.M. Kabir Hossain, Mursheda Nusrat Della. <i>IEEE CSDE 2026</i>, Full Research Paper (accepted).</li>
+    <li><b>Multi-Backbone Ensemble Learning for Robust Breast Cancer Classification on the Mini-DDSM Mammography Dataset.</b> <b>Sheikh Noor Abdullah</b>, Nafis Shahriar, Mehejabin Tabassum Lamia, Mysha Ibnat Mourin, Farah Ulfat Urmi, A.B.M. Kabir Hossain. <i>IEEE CSDE 2026</i>, Full Research Paper (accepted).</li>
+    <li><b>Predicting Gallstone Disease from Clinical and Laboratory Data: A Leakage-Aware Machine Learning Evaluation.</b> <i>ISRC 2026, Dhaka University Research Society</i>, Poster Presentation (accepted).</li>
+  </ol>
+  </section>
+  
+  
+  <section>
+    <h2>Selected Projects</h2>
+    <div class="item">
+      <div class="row"><span><b>Noor Drive — Personal Cloud Vault</b> | <i>Next.js 15 · Flutter · Telegram MTProto</i></span><span class="links"><a href="https://github.com/NoorAbdullah02/open-cloud-vault">Code</a> | <a href="https://drive.noor.is-a.dev">Demo</a></span></div>
+      <div>Cross-platform personal cloud storage with zero server disk usage — Next.js 15 web app, Flutter Android client and desktop builds backed by Telegram MTProto.</div>
+    </div>
+    <div class="item">
+      <div class="row"><span><b>AISMS — AI Student Management System</b> | <i>React 19 · Express · PostgreSQL</i></span><span class="links"><a href="https://github.com/NoorAbdullah02/aisms">Code</a></span></div>
+      <div>Full-stack university management monorepo — role-based portals, attendance and grade automation, BDT fee accounting and dual-AI predictive analytics.</div>
+    </div>
+    <div class="item">
+      <div class="row"><span><b>BreastMNIST Ensemble Classifier</b> | <i>PyTorch · Medical Imaging</i></span><span class="links"><a href="https://github.com/NoorAbdullah02/BrestMinist">Code</a> | <a href="https://breastmnist-csde2026.vercel.app">Demo</a></span></div>
+      <div>Ensemble deep learning with test-time augmentation for breast-ultrasound classification (IEEE CSDE 2026), deployed as a live demo.</div>
+    </div>
+    <div class="item">
+      <div class="row"><span><b>XAI-MedCrossNet++</b> | <i>PyTorch · Deep Learning</i></span><span class="links"><a href="https://github.com/NoorAbdullah02/cancer">Code</a></span></div>
+      <div>Tri-modal breast cancer classifier on VinDr-Mammo — fuses mammography images, radiomics and clinical data via cross-attention, with Grad-CAM++ and SHAP explainability.</div>
+    </div>
+    <div class="item">
+      <div class="row"><span><b>Plant Disease Recognition (3 Datasets)</b> | <i>PyTorch · Computer Vision</i></span><span class="links"><a href="https://github.com/NoorAbdullah02/plant-disease-three-datasets">Code</a></span></div>
+      <div>Cross-domain leaf-disease classifier (ConvNeXt-Small, 43 classes) evaluated on lab, orchard and coffee-farm images — 99.33% Macro-F1 in-domain, 91.55% on an unseen coffee dataset.</div>
+    </div>
+  </section>
+  
+  <section>
+    <h2>Technical Skills</h2><div class="skill"><b>Languages:</b> C++, Python, C, Java, JavaScript, SQL</div><div class="skill"><b>Frameworks and Tools:</b> PyTorch, FastAPI, React, Node.js &amp; Express, PostgreSQL, Three.js, Flutter, Git &amp; GitHub, Linux</div><div class="skill"><b>Areas:</b> Algorithms, Machine Learning, Computer Vision, Explainable AI, Medical Imaging, Embedded Systems &amp; IoT, Cyber Security, Competitive Programming</div>
+  </section>
+  
+  <section>
+    <h2>Achievements</h2><ul>
+    <li><b>ICPC Dhaka Regional</b>, contestant</li>
+    <li><b>RoboSpark</b>, Champion</li>
+    <li><b>Robot Making Hackathon 2025</b>, selected, Team Glitch Weavers</li>
+    <li><b>Aspire Leaders Program</b>, selected, Cohort 4, 2026</li>
+    <li><b>IT Job Quiz Competition 1</b>, 3rd place, BAUET ICT Club</li>
+  </ul>
+  </section>
 </div>
 </body>
 </html>

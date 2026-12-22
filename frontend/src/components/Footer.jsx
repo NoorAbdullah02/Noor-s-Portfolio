@@ -106,7 +106,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-8 text-xs text-white/45 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-8 text-xs text-white/45 sm:flex-row sm:pr-48 2xl:pr-0">
           <span>© {year} {profile.name}. All rights reserved.</span>
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}

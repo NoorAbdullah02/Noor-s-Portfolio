@@ -53,7 +53,7 @@ export default function Navbar() {
             <span className="text-text">.dev/&gt;</span>
           </button>
 
-          <ul className="hidden items-center gap-0.5 md:flex">
+          <ul className="hidden items-center gap-0.5 lg:flex">
             {links.map((link) => (
               <li key={link.id}>
                 <button
@@ -75,7 +75,7 @@ export default function Navbar() {
             ))}
           </ul>
 
-          <div className="hidden items-center gap-2 md:flex">
+          <div className="hidden items-center gap-2 lg:flex">
             <button
               type="button"
               onClick={openCvPreview}
@@ -93,7 +93,7 @@ export default function Navbar() {
           </div>
 
           <button
-            className="rounded-lg p-1.5 text-text md:hidden hover:bg-surface transition-colors"
+            className="rounded-lg p-1.5 text-text lg:hidden hover:bg-surface transition-colors"
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle menu"
           >
@@ -118,7 +118,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.97 }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-2 rounded-2xl border border-border bg-bg/90 p-3 backdrop-blur-xl shadow-xl shadow-black/10 md:hidden"
+              className="mt-2 rounded-2xl border border-border bg-bg/90 p-3 backdrop-blur-xl shadow-xl shadow-black/10 lg:hidden"
             >
               <ul className="flex flex-col gap-1">
                 {links.map((link) => (

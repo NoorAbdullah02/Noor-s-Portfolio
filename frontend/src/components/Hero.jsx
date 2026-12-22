@@ -91,7 +91,7 @@ export default function Hero() {
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-bg" />
 
-      <Safe3D>
+      <Safe3D minWidth={1024}>
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

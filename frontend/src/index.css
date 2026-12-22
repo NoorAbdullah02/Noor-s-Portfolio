@@ -62,9 +62,9 @@
     max-width: 100%;
   }
 
-  /* Narrow columns leave wide gaps when justified, so only justify on larger screens. */
+  /* Narrow columns leave wide gaps when justified, so only the About text on larger screens is justified. */
   @media (min-width: 768px) {
-    .prose-justify :is(main, footer) p {
+    .prose-justify #about p {
       text-align: justify;
       text-justify: inter-word;
       -webkit-hyphens: auto;
@@ -72,8 +72,8 @@
       hyphenate-limit-chars: 7 3 3;
       text-wrap: pretty;
     }
-    .prose-justify :is(main, footer) .text-center p,
-    .prose-justify :is(main, footer) p.text-center {
+    .prose-justify #about .text-center p,
+    .prose-justify #about p.text-center {
       text-align: center;
       hyphens: manual;
     }

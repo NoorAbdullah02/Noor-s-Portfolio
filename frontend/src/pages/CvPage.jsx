@@ -33,7 +33,7 @@ export default function CvPage() {
           className="overflow-hidden rounded-3xl border border-border bg-white/90 shadow-xl shadow-text/5"
         >
           <div className="flex flex-wrap items-center gap-3 border-b border-border px-5 py-4">
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 basis-full sm:basis-0 sm:flex-1">
               <h1 className="truncate text-base font-semibold text-text">Curriculum Vitae</h1>
               <p className="truncate text-xs text-muted">{profile.name} · PDF, 1 page</p>
             </div>

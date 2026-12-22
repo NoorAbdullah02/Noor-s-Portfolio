@@ -355,10 +355,11 @@ export const services = [
 ];
 
 export const cv = {
-  role: "Competitive Programmer · ML Researcher · Software Engineer",
+  role: "ML Researcher · Full-Stack Developer · Competitive Programmer",
   summary:
-    "ICE undergraduate at BAUET, ICPC Dhaka Regional contestant and machine-learning researcher with four accepted conference papers on medical-data classification. Strong in C/C++ and algorithmic problem solving, with hands-on experience in Python, embedded systems and IoT hardware.",
-  extraFields: ["Algorithms", "Machine learning"],
+    "Final-year Information and Communication Engineering student at BAUET with four accepted conference papers on medical-data classification. Experienced in building explainable machine-learning models with PyTorch and full-stack applications with React, Node.js and PostgreSQL. ICPC Dhaka Regional contestant.",
+  extraFields: ["Algorithms"],
+  maxProjects: 5,
   extraProjects: [
     {
       title: "Personal Portfolio Platform",

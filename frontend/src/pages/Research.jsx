@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { FiArrowRight, FiCheck, FiCopy, FiExternalLink, FiGithub, FiMail } from "react-icons/fi";
 import PageShell from "../components/PageShell";
 import PaperVisual from "../components/PaperVisual";
+import ContactForm from "../components/ContactForm";
 import { research, profile } from "../data/portfolioData";
 import { toBibtex } from "../lib/bibtex";
 
@@ -64,7 +65,7 @@ function Paper({ paper }) {
         <PaperVisual paper={paper} className={paper.image ? "aspect-[5/3]" : "aspect-[5/3] md:aspect-auto md:min-h-52 md:flex-1"} />
         {paper.metric && (
           <p className="flex items-baseline gap-2 border-t border-border px-5 py-3">
-            <strong className="text-gradient text-2xl font-extrabold">{paper.metric.value}</strong>
+            <strong className="text-2xl font-extrabold text-teal-700">{paper.metric.value}</strong>
             <span className="text-xs text-muted">{paper.metric.label}</span>
           </p>
         )}
@@ -78,11 +79,11 @@ function Paper({ paper }) {
         <h2 className="mt-3 text-lg font-bold leading-snug">{paper.title}</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">{paper.summary}</p>
         <p className="mt-3 text-sm text-muted"><Authors names={paper.authors} /></p>
-        <p className="mt-1 text-sm font-medium text-primary">{paper.venue}</p>
+        <p className="mt-1 text-sm font-medium text-teal-700">{paper.venue}</p>
 
         <div className="mt-5 flex flex-wrap items-center gap-2">
           {paper.caseStudy && (
-            <Link to={`/projects/${paper.caseStudy}`} className="inline-flex items-center gap-1.5 rounded-full bg-text px-4 py-2 text-xs font-semibold text-white">
+            <Link to={`/projects/${paper.caseStudy}`} className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-teal-700 to-indigo-700 px-4 py-2 text-xs font-semibold text-white">
               Case study <FiArrowRight size={13} />
             </Link>
           )}
@@ -113,28 +114,44 @@ function Paper({ paper }) {
 export default function Research() {
   const [filter, setFilter] = useState("all");
   const papers = research.filter(FILTERS.find((f) => f.id === filter).match);
+  const [emailCopied, setEmailCopied] = useState(false);
+
+  // If the clipboard is unavailable the address stays visible to select by hand.
+  const copyEmail = () =>
+    navigator.clipboard?.writeText(profile.email).then(() => {
+      setEmailCopied(true);
+      setTimeout(() => setEmailCopied(false), 2000);
+    }, () => {});
 
   return (
     <PageShell title="Research" back="/#research" wide>
-      <div className="relative overflow-hidden rounded-3xl bg-[#0b0b1a] px-6 py-10 text-white sm:px-10 sm:py-14">
-        <div className="pointer-events-none absolute -right-20 -top-32 h-80 w-80 rounded-full bg-primary/40 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 left-10 h-72 w-72 rounded-full bg-primary-2/30 blur-3xl" />
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-teal-700 via-cyan-700 to-indigo-700 px-5 py-10 text-center text-white shadow-2xl shadow-cyan-900/20 sm:px-10 sm:py-14"
+      >
+        <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-emerald-300/30 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-28 -left-10 h-72 w-72 rounded-full bg-fuchsia-400/25 blur-3xl" />
+        <div className="pointer-events-none absolute inset-0 opacity-[0.12] [background-image:radial-gradient(#fff_1px,transparent_1px)] [background-size:22px_22px]" />
         <div className="relative">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-white/60">Publications</p>
-          <h1 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">Research</h1>
-          <p className="mt-4 max-w-xl leading-relaxed text-white/70">
+          <p className="inline-flex rounded-full border border-white/30 bg-white/10 px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-[0.2em]">
+            Publications
+          </p>
+          <h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-6xl">Research</h1>
+          <p className="mx-auto mt-4 max-w-xl leading-relaxed text-white/90">
             Machine learning for medical data, with the focus on explainable models and results that are evaluated honestly.
           </p>
-          <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <dl className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
             {STATS.map((stat) => (
-              <div key={stat.label} className="flex flex-col-reverse rounded-2xl border border-white/10 bg-white/5 p-4">
-                <dt className="mt-1 text-xs text-white/60">{stat.label}</dt>
-                <dd className="text-3xl font-extrabold">{stat.value}</dd>
+              <div key={stat.label} className="flex flex-col-reverse rounded-2xl bg-white p-4 shadow-lg shadow-black/10 transition-transform duration-300 hover:-translate-y-1">
+                <dt className="mt-1 text-xs font-medium text-muted">{stat.label}</dt>
+                <dd className="bg-gradient-to-r from-teal-600 to-indigo-600 bg-clip-text text-4xl font-extrabold text-transparent">{stat.value}</dd>
               </div>
             ))}
           </dl>
         </div>
-      </div>
+      </motion.div>
 
       <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter by venue">
         {FILTERS.map((f) => (
@@ -144,7 +161,7 @@ export default function Research() {
             onClick={() => setFilter(f.id)}
             aria-pressed={filter === f.id}
             className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-              filter === f.id ? "bg-text text-white" : "border border-border bg-white text-muted hover:text-text"
+              filter === f.id ? "bg-teal-700 text-white shadow-md shadow-teal-700/25" : "border border-border bg-white text-muted hover:text-text"
             }`}
           >
             {f.label} <span className="opacity-60">{research.filter(f.match).length}</span>
@@ -168,12 +185,31 @@ export default function Research() {
         ))}
       </div>
 
-      <div className="mt-10 flex flex-col items-center gap-3 rounded-3xl border border-border bg-white/90 px-6 py-8 text-center">
-        <p className="font-semibold">Questions or collaboration?</p>
-        <a href={`mailto:${profile.email}`} className="inline-flex items-center gap-2 rounded-full bg-text px-5 py-2.5 text-sm font-semibold text-white">
-          <FiMail size={15} /> Email me
-        </a>
-      </div>
+      <section id="research-contact" className="mt-14">
+        <h2 className="text-2xl font-bold">Questions or collaboration?</h2>
+        <p className="mt-2 text-sm text-muted">Send a message here, or write to me by email.</p>
+        <div className="mt-5 grid gap-5 md:grid-cols-5">
+          <div className="flex min-w-0 flex-col justify-center gap-4 rounded-3xl bg-gradient-to-br from-teal-700 to-indigo-700 p-6 text-white sm:p-8 md:col-span-2">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15">
+              <FiMail size={22} />
+            </span>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">Email</p>
+              <p className="mt-1 font-semibold [overflow-wrap:anywhere]">{profile.email}</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <a href={`mailto:${profile.email}`} className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-teal-800">
+                <FiMail size={15} /> Email me
+              </a>
+              <button type="button" onClick={copyEmail} aria-live="polite" className="inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-white/10">
+                {emailCopied ? <FiCheck size={15} /> : <FiCopy size={15} />}
+                {emailCopied ? "Copied" : "Copy"}
+              </button>
+            </div>
+          </div>
+          <ContactForm className="md:col-span-3" />
+        </div>
+      </section>
     </PageShell>
   );
 }

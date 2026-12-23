@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { FiArrowRight, FiCheck, FiCopy, FiExternalLink, FiGithub, FiMail } from "react-icons/fi";
+import { FiArrowRight, FiCheck, FiCopy, FiExternalLink, FiGithub } from "react-icons/fi";
 import PageShell from "../components/PageShell";
 import PaperVisual from "../components/PaperVisual";
-import ContactForm from "../components/ContactForm";
+import ResearchContact from "../components/ResearchContact";
 import { profile } from "../data/portfolioData";
 import { research, series, acceptedPapers, isAccepted } from "../data/research";
 import { toBibtex } from "../lib/bibtex";
@@ -113,14 +113,6 @@ function Paper({ paper }) {
 export default function Research() {
   const [filter, setFilter] = useState("all");
   const papers = research.filter(FILTERS.find((f) => f.id === filter).match);
-  const [emailCopied, setEmailCopied] = useState(false);
-
-  // If the clipboard is unavailable the address stays visible to select by hand.
-  const copyEmail = () =>
-    navigator.clipboard?.writeText(profile.email).then(() => {
-      setEmailCopied(true);
-      setTimeout(() => setEmailCopied(false), 2000);
-    }, () => {});
 
   return (
     <PageShell title="Research" back="/#research" wide>
@@ -184,31 +176,7 @@ export default function Research() {
         ))}
       </div>
 
-      <section id="research-contact" className="mt-14">
-        <h2 className="text-2xl font-bold">Questions or collaboration?</h2>
-        <p className="mt-2 text-sm text-muted">Send a message here, or write to me by email.</p>
-        <div className="mt-5 grid gap-5 md:grid-cols-5">
-          <div className="flex min-w-0 flex-col justify-center gap-4 rounded-3xl bg-gradient-to-br from-teal-700 to-indigo-700 p-6 text-white sm:p-8 md:col-span-2">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15">
-              <FiMail size={22} />
-            </span>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">Email</p>
-              <p className="mt-1 font-semibold [overflow-wrap:anywhere]">{profile.email}</p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <a href={`mailto:${profile.email}`} className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-teal-800">
-                <FiMail size={15} /> Email me
-              </a>
-              <button type="button" onClick={copyEmail} aria-live="polite" className="inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-white/10">
-                {emailCopied ? <FiCheck size={15} /> : <FiCopy size={15} />}
-                {emailCopied ? "Copied" : "Copy"}
-              </button>
-            </div>
-          </div>
-          <ContactForm className="md:col-span-3" />
-        </div>
-      </section>
+      <ResearchContact />
     </PageShell>
   );
 }

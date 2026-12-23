@@ -5,23 +5,22 @@ import { FiArrowRight, FiCheck, FiCopy, FiExternalLink, FiGithub, FiMail } from 
 import PageShell from "../components/PageShell";
 import PaperVisual from "../components/PaperVisual";
 import ContactForm from "../components/ContactForm";
-import { research, profile } from "../data/portfolioData";
+import { profile } from "../data/portfolioData";
+import { research, series, acceptedPapers, isAccepted } from "../data/research";
 import { toBibtex } from "../lib/bibtex";
 
 const linkClass = "inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3.5 py-2 text-xs font-semibold text-text transition-colors hover:border-primary hover:text-primary";
 
-const isCsde = (paper) => paper.venue.includes("CSDE");
 const FILTERS = [
   { id: "all", label: "All", match: () => true },
-  { id: "csde", label: "IEEE CSDE 2026", match: isCsde },
-  { id: "isrc", label: "ISRC 2026", match: (paper) => !isCsde(paper) },
+  ...series.map(({ name }) => ({ id: name, label: name, match: (paper) => paper.series === name })),
 ];
 
 const STATS = [
-  { value: research.length, label: "accepted papers" },
-  { value: research.filter(isCsde).length, label: "at IEEE CSDE 2026" },
+  { value: acceptedPapers.length, label: "accepted papers" },
+  { value: series[0].count, label: `at ${series[0].name}` },
   { value: research.filter((p) => p.demo).length, label: "with a live demo" },
-  { value: research.filter((p) => p.authors.startsWith(profile.name)).length, label: "as first author" },
+  { value: acceptedPapers.filter((p) => p.authors.startsWith(profile.name)).length, label: "as first author" },
 ];
 
 const PRACTICES = [
@@ -73,7 +72,7 @@ function Paper({ paper }) {
 
       <div className="p-5 sm:p-7">
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-          <span className="rounded-full bg-emerald-50 px-3 py-1 text-emerald-700">{paper.status}</span>
+          <span className={`rounded-full px-3 py-1 ${isAccepted(paper) ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}`}>{paper.status}</span>
           <span className="text-muted">{paper.type}</span>
         </div>
         <h2 className="mt-3 text-lg font-bold leading-snug">{paper.title}</h2>

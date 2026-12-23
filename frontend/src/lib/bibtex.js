@@ -5,8 +5,8 @@ export function toBibtex(paper) {
     `  title     = {${paper.title}},`,
     `  author    = {${authors}},`,
     `  booktitle = {${paper.booktitle}},`,
-    `  year      = {2026},`,
-    `  note      = {Accepted}`,
+    `  year      = {${paper.year}},`,
+    `  note      = {${paper.status.replace(/\s*\(.*\)$/, "")}}`,
     `}`,
   ].join("\n");
 }

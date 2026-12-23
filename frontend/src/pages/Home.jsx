@@ -7,6 +7,7 @@ import TechMarquee from "../components/TechMarquee";
 import About from "../components/About";
 const Skills = lazy(() => import("../components/Skills"));
 const Timeline = lazy(() => import("../components/Timeline"));
+const LiveDemos = lazy(() => import("../components/LiveDemos"));
 const ResearchSection = lazy(() => import("../components/ResearchSection"));
 const FeaturedProjects = lazy(() => import("../components/FeaturedProjects"));
 const GithubProjects = lazy(() => import("../components/GithubProjects"));
@@ -35,6 +36,9 @@ export default function Home() {
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <TechMarquee />
+      <Suspense fallback={null}>
+        <LiveDemos />
+      </Suspense>
         <About />
       <Suspense fallback={null}>
         <Skills />

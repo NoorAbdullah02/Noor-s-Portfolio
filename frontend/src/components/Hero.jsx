@@ -5,6 +5,7 @@ import { FiArrowRight, FiArrowUpRight, FiGithub, FiLinkedin, FiFileText, FiBookO
 import { openCvPreview } from "../lib/cvPreview";
 import { profile } from "../data/portfolioData";
 import Safe3D from "./three/Safe3D";
+import { series } from "../data/research";
 import Magnetic from "./Magnetic";
 
 const HeroScene = lazy(() => import("./three/HeroScene"));
@@ -238,8 +239,8 @@ export default function Hero() {
           <div className="hidden sm:block">
             <FloatingCard
               icon={<FiBookOpen size={16} />}
-              title="IEEE CSDE 2026"
-              subtitle="3 papers accepted"
+              title={series[0].name}
+              subtitle={`${series[0].count} papers accepted`}
               className="-left-14 top-8"
               delay={0.9}
             />
@@ -265,8 +266,8 @@ export default function Hero() {
                 <FiBookOpen size={14} />
               </span>
               <span className="min-w-0 text-left leading-tight">
-                <span className="block truncate text-xs font-bold text-text">IEEE CSDE '26</span>
-                <span className="block truncate text-[10px] text-muted">3 Papers Accepted</span>
+                <span className="block truncate text-xs font-bold text-text">{series[0].name}</span>
+                <span className="block truncate text-[10px] text-muted">{series[0].count} Papers Accepted</span>
               </span>
             </motion.div>
 

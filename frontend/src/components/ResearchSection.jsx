@@ -3,12 +3,34 @@ import { Link } from "react-router-dom";
 import { FiArrowRight, FiExternalLink } from "react-icons/fi";
 import Section, { SectionHeading } from "./Section";
 import PaperVisual from "./PaperVisual";
-import { research } from "../data/portfolioData";
+import { research, researchInterests, news, acceptedPapers } from "../data/research";
 
 export default function ResearchSection() {
   return (
     <Section id="research">
-      <SectionHeading eyebrow="Publications" title="Research" subtitle={`${research.length} accepted papers on machine learning for medical data`} />
+      <SectionHeading eyebrow="Publications" title="Research" subtitle={`${acceptedPapers.length} accepted papers on machine learning for medical data`} />
+
+      <div className="mb-10 grid gap-4 md:grid-cols-2">
+        <div className="rounded-2xl border border-border bg-white/90 p-5 sm:p-6">
+          <h3 className="text-sm font-bold text-text">Research interests</h3>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {researchInterests.map((item) => (
+              <li key={item} className="rounded-full border border-primary/20 bg-primary/5 px-3 py-1.5 text-xs font-semibold text-primary">{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="rounded-2xl border border-border bg-white/90 p-5 sm:p-6">
+          <h3 className="text-sm font-bold text-text">Latest</h3>
+          <ul className="mt-3 space-y-2.5">
+            {news.map((item) => (
+              <li key={item.text} className="flex gap-3 text-sm">
+                <span className="w-20 flex-shrink-0 font-mono text-xs font-semibold leading-5 text-primary">{item.date}</span>
+                <span className="text-muted">{item.text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {research.map((paper, i) => (
@@ -23,7 +45,7 @@ export default function ResearchSection() {
             <PaperVisual paper={paper} className="aspect-[2/1]" />
             <div className="flex flex-1 flex-col p-5 sm:p-6">
               <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-primary">
-                {paper.cvVenue ? "ISRC 2026" : paper.venue} · {paper.cvType || paper.type}
+                {paper.series} · {paper.cvType || paper.type}
               </p>
               <h3 className="mt-2 text-base font-bold leading-snug text-text">{paper.title}</h3>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{paper.summary}</p>

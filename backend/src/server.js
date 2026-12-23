@@ -1,3 +1,5 @@
+import { readFile } from "fs/promises";
+import { createPageRenderer } from "./lib/pageMeta.js";
 import "dotenv/config";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -126,8 +128,17 @@ if (hasClientBuild) {
       },
     })
   );
+  // Built in the background; until then (or if it fails) every path gets the default page.
+  let renderPage = () => null;
+  readFile(path.join(clientDist, "index.html"), "utf8")
+    .then(createPageRenderer)
+    .then((render) => { renderPage = render; })
+    .catch((err) => console.error("Per-page meta tags unavailable:", err.message));
+
   app.get(/^(?!\/api).*/, (req, res) => {
     res.set("Cache-Control", "no-cache");
+    const html = renderPage(req.path);
+    if (html) return res.type("html").send(html);
     res.sendFile("index.html", { root: clientDist });
   });
 }

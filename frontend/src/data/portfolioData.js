@@ -1,3 +1,10 @@
+import { research, series, acceptedPapers, countWord } from "./research.js";
+
+export { research };
+
+const paperCount = acceptedPapers.length;
+const seriesList = series.filter((v) => v.count).map((v) => `${countWord(v.count)} at ${v.name}`).join(", ");
+
 export const profile = {
   name: "Sheikh Noor Abdullah",
   roles: [
@@ -8,19 +15,19 @@ export const profile = {
   ],
   tagline: "Bringing Ideas to Life with Code",
   headline:
-    "Final-year ICE student at BAUET and machine-learning researcher with four accepted papers — I build explainable ML systems and ship full-stack products people can actually use.",
+    `Final-year ICE student at BAUET and machine-learning researcher with ${countWord(paperCount)} accepted papers — I build explainable ML systems and ship full-stack products people can actually use.`,
   aboutLead: "I turn hard problems into working software — from contest algorithms to machine-learning research and embedded hardware.",
   aboutHighlight: "working software",
   focus: ["Competitive programming", "Machine-learning research", "Embedded systems & IoT", "Software development"],
   highlights: [
-    { value: "4", label: "Research papers accepted" },
+    { value: String(paperCount), label: "Research papers accepted" },
     { value: "ICPC", label: "Dhaka Regional contestant" },
     { value: "#1", label: "RoboSpark champion" },
   ],
   summary:
     "I am a competitive programmer with a knack for problem-solving and coding. I have experience with multiple programming languages, including C, C++, Java, Python, and others. Currently, I am a BSc student at the Bangladesh Army University of Engineering and Technology. Last year, I had the opportunity to participate in the ICPC Dhaka Regional Contest, which was an incredible experience that allowed me to gain a wealth of knowledge and sharpen my skills.",
   about: [
-    "I'm a final-year ICE student at BAUET who splits his time between competitive programming and machine-learning research. I've competed at the ICPC Dhaka Regional, and my medical-imaging and clinical-data work has produced four accepted papers (three at IEEE CSDE 2026, one at ISRC 2026).",
+    `I'm a final-year ICE student at BAUET who splits his time between competitive programming and machine-learning research. I've competed at the ICPC Dhaka Regional, and my medical-imaging and clinical-data work has produced ${countWord(paperCount)} accepted papers (${seriesList}).`,
     "I also like building things you can hold: I won RoboSpark with an embedded-systems build, and I've made microcontroller projects like a handheld console on an ATmega328P. Day to day I work in C++, Python and React, and I care about models that are explainable and results that are evaluated honestly.",
   ],
   location: "Natore, Bangladesh",
@@ -100,22 +107,16 @@ export const achievements = [
     image: "/images/ICPC1.webp",
     cv: "ICPC Dhaka Regional — contestant",
   },
-  {
-    title: "3 Papers — IEEE CSDE 2026",
-    description:
-      "Three full research papers accepted at IEEE CSDE 2026: Breast Ultrasound Classification (BreastMNIST), ICU Mortality Prediction with Explainable ML, and Multi-Backbone Breast Cancer Classification on Mini-DDSM. All accepted as Full Research Papers.",
-    image: null,
-    icon: "paper",
-    color: ["#0ea5e9", "#2563eb"],
-  },
-  {
-    title: "Research Paper — ISRC 2026",
-    description:
-      "Paper accepted at the 2nd International Student Research Conference (ISRC 2026) by Dhaka University Research Society. Title: Predicting Gallstone Disease from Clinical and Laboratory Data — A Leakage-Aware ML Evaluation. Track: CS, AI & Data Science. Poster Presentation.",
-    image: null,
-    icon: "paper",
-    color: ["#4f46e5", "#9333ea"],
-  },
+  ...series.filter((v) => v.count).map((v, index) => {
+    const titles = acceptedPapers.filter((p) => p.series === v.name).map((p) => p.title);
+    return {
+      title: v.count > 1 ? `${v.count} Papers — ${v.name}` : `Research Paper — ${v.name}`,
+      description: `Accepted at ${v.name}: ${titles.join("; ")}.`,
+      image: null,
+      icon: "paper",
+      color: index % 2 ? ["#4f46e5", "#9333ea"] : ["#0ea5e9", "#2563eb"],
+    };
+  }),
   {
     title: "RoboSpark Champion",
     description:
@@ -151,66 +152,6 @@ export const achievements = [
     icon: "quiz",
     color: ["#cd7f32", "#a0522d"],
     cv: "IT Job Quiz Competition 1 — 3rd place, BAUET ICT Club",
-  },
-];
-
-export const research = [
-  {
-    key: "abdullah2026breastmnist",
-    summary: "Three different network families vote on breast-ultrasound images, tested across five random seeds with paired significance tests.",
-    metric: { value: "0.954", label: "mean ROC-AUC" },
-    image: "/images/case-studies/breastmnist-site.webp",
-    booktitle: "IEEE Asia-Pacific Conference on Computer Science and Data Engineering (CSDE 2026)",
-    caseStudy: "breastmnist-ensemble",
-    code: "https://github.com/NoorAbdullah02/BrestMinist",
-    demo: "https://breastmnist-csde2026.vercel.app",
-    title: "Ensemble Deep Learning with Test-Time Augmentation for Breast Ultrasound Classification on BreastMNIST",
-    venue: "IEEE CSDE 2026",
-    type: "Full Research Paper",
-    status: "Accepted (September 3, 2026)",
-    authors: "Sheikh Noor Abdullah, Farah Ulfat Urmi, Mysha Ibnat Mourin, Mehejabin Tabassum Lamia, Md. Rashed Nizam, A.B.M. Kabir Hossain",
-  },
-  {
-    key: "tabassum2026icu",
-    summary: "Explainable ensemble machine learning for predicting mortality among critically ill ICU patients.",
-    booktitle: "IEEE Asia-Pacific Conference on Computer Science and Data Engineering (CSDE 2026)",
-    title: "An Explainable Ensemble Machine-Learning Framework for Predicting ICU Mortality in Critically Ill Patients",
-    venue: "IEEE CSDE 2026",
-    type: "Full Research Paper",
-    status: "Accepted (September 1, 2026)",
-    authors: "Arnika Tabassum, Sheikh Noor Abdullah, Mst Rabeya Khatun Rikta, Md. Arafat Hossain, A.B.M. Kabir Hossain, Mursheda Nusrat Della",
-  },
-  {
-    key: "abdullah2026miniddsm",
-    summary: "A two-backbone mammogram ensemble, evaluated so that no patient appears in both training and test data.",
-    metric: { value: "0.891", label: "patient-level ROC-AUC" },
-    image: "/images/case-studies/mini-ddsm-site.webp",
-    caseStudy: "mini-ddsm",
-    code: "https://github.com/NoorAbdullah02/MINI_DDSM",
-    demo: "https://mini-ddsm.vercel.app",
-    booktitle: "IEEE Asia-Pacific Conference on Computer Science and Data Engineering (CSDE 2026)",
-    title: "Multi-Backbone Ensemble Learning for Robust Breast Cancer Classification on the Mini-DDSM Mammography Dataset",
-    venue: "IEEE CSDE 2026",
-    type: "Full Research Paper",
-    status: "Accepted (August 15, 2026)",
-    authors: "Sheikh Noor Abdullah, Nafis Shahriar, Mehejabin Tabassum Lamia, Mysha Ibnat Mourin, Farah Ulfat Urmi, A.B.M. Kabir Hossain",
-  },
-  {
-    key: "abdullah2026gallstone",
-    summary: "Gallstone prediction from clinical and laboratory data, with every preprocessing step kept inside the training folds.",
-    metric: { value: "0.890", label: "outer-fold ROC-AUC" },
-    image: "/images/case-studies/gallstone-site.webp",
-    caseStudy: "gallstone-risk",
-    code: "https://github.com/NoorAbdullah02/gallstone-risk-study",
-    demo: "https://gallstone-risk.onrender.com",
-    booktitle: "2nd International Student Research Conference (ISRC 2026)",
-    title: "Predicting Gallstone Disease from Clinical and Laboratory Data: A Leakage-Aware Machine Learning Evaluation",
-    venue: "2nd International Student Research Conference (ISRC 2026), Dhaka University Research Society",
-    type: "Poster Presentation — Track 1: Computer Science, AI & Data Science",
-    status: "Accepted",
-    authors: "Sheikh Noor Abdullah, Mabsurah Ahad Roja",
-    cvVenue: "ISRC 2026, Dhaka University Research Society",
-    cvType: "Poster Presentation",
   },
 ];
 
@@ -375,7 +316,7 @@ export const featuredProjects = [
 ];
 
 export const stats = [
-  { label: "Research Papers", value: 4 },
+  { label: "Research Papers", value: paperCount },
   { label: "Projects Built", value: featuredProjects.length },
   { label: "Years of Learning", value: 4 },
   { label: "Core Technologies", value: 12 },
@@ -411,7 +352,7 @@ export const services = [
 export const cv = {
   role: "ML Researcher · Full-Stack Developer · Competitive Programmer",
   summary:
-    "Final-year Information and Communication Engineering student at BAUET with four accepted conference papers on medical-data classification. Experienced in building explainable machine-learning models with PyTorch and full-stack applications with React, Node.js and PostgreSQL. ICPC Dhaka Regional contestant.",
+    `Final-year Information and Communication Engineering student at BAUET with ${countWord(paperCount)} accepted conference papers on medical-data classification. Experienced in building explainable machine-learning models with PyTorch and full-stack applications with React, Node.js and PostgreSQL. ICPC Dhaka Regional contestant.`,
   extraFields: ["Algorithms"],
   maxProjects: 5,
   extraProjects: [

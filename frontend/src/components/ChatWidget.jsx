@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import { FiCopy, FiCheck, FiRotateCcw, FiX, FiArrowUp, FiCpu, FiCode, FiBriefcase, FiBookOpen, FiMessageCircle, FiSquare, FiArrowRight } from "react-icons/fi";
 import { streamChatMessage } from "../lib/api";
 import { parseReply } from "../lib/chatReply";
@@ -14,7 +15,7 @@ const HISTORY_KEY = "chat-history";
 const MAX_LEN = 1000;
 
 const SUGGESTIONS = [
-  { icon: FiCpu, title: "Top skills", prompt: "What are Noor's strongest skills?", tone: "bg-blue-100 text-blue-700" },
+  { icon: FiCpu, title: "Top skills", prompt: "What are Noor's strongest skills?", tone: "bg-teal-100 text-teal-700" },
   { icon: FiBookOpen, title: "Research", prompt: "Tell me about Noor's research papers.", tone: "bg-sky-100 text-sky-700" },
   { icon: FiCode, title: "Projects", prompt: "What projects has Noor built?", tone: "bg-emerald-100 text-emerald-700" },
   { icon: FiBriefcase, title: "Hire Noor", prompt: "How can I hire or collaborate with Noor?", tone: "bg-amber-100 text-amber-700" },
@@ -28,11 +29,11 @@ function BotAvatar({ size = 32, online = false }) {
   return (
     <span className="relative block flex-shrink-0" style={{ width: size, height: size, minWidth: size }}>
       <img
-        src={profile.avatar}
+        src={profile.face}
         alt=""
         width={size}
         height={size}
-        className="block h-full w-full rounded-full object-cover object-top ring-2 ring-white"
+        className="block h-full w-full rounded-full object-cover ring-2 ring-white"
         loading="lazy"
         decoding="async"
       />
@@ -47,9 +48,9 @@ function TypingIndicator() {
   return (
     <div className="flex items-end gap-2.5">
       <BotAvatar size={28} />
-      <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md border border-blue-100 bg-white px-4 py-3.5 shadow-sm">
+      <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md border border-teal-100 bg-white px-4 py-3.5 shadow-sm">
         {[0, 1, 2].map((i) => (
-          <motion.span key={i} className="block h-2 w-2 rounded-full bg-blue-500"
+          <motion.span key={i} className="block h-2 w-2 rounded-full bg-teal-500"
             animate={{ y: [0, -5, 0], opacity: [0.4, 1, 0.4] }}
             transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.15, ease: "easeInOut" }} />
         ))}
@@ -68,7 +69,7 @@ function CopyButton({ text }) {
     } catch { /* clipboard unavailable */ }
   };
   return (
-    <button onClick={copy} className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] text-muted transition hover:bg-surface hover:text-primary" aria-label="Copy reply">
+    <button onClick={copy} className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] text-muted transition hover:bg-surface hover:text-teal-700" aria-label="Copy reply">
       {copied ? <FiCheck size={11} /> : <FiCopy size={11} />}{copied ? "Copied" : "Copy"}
     </button>
   );
@@ -80,7 +81,7 @@ function Message({ msg }) {
     return (
       <motion.div initial={{ opacity: 0, y: 10, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.22 }}
         className="flex flex-col items-end">
-        <div className="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-br-md bg-gradient-to-br from-blue-600 to-sky-700 px-4 py-2.5 text-[14px] leading-relaxed text-white shadow-lg shadow-blue-600/25">
+        <div className="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-br-md bg-gradient-to-br from-teal-700 to-teal-800 px-4 py-2.5 text-[14px] leading-relaxed text-white shadow-lg shadow-teal-600/25">
           {msg.content}
         </div>
         <span className="mt-1 pr-1 text-[10px] text-muted">{timeLabel(msg.ts)}</span>
@@ -93,7 +94,7 @@ function Message({ msg }) {
       <BotAvatar size={28} />
       <div className="min-w-0 max-w-[85%]">
         <div className={`break-words rounded-2xl rounded-bl-md border px-4 py-3 text-[14px] leading-relaxed shadow-sm ${
-          msg.error ? "border-red-200 bg-red-50 text-red-600" : "border-blue-100 bg-white text-text/85 shadow-blue-600/5"
+          msg.error ? "border-red-200 bg-red-50 text-red-600" : "border-teal-100 bg-white text-text/85 shadow-teal-600/5"
         }`}>
           <RichText text={msg.content} />
         </div>
@@ -123,6 +124,7 @@ const greeting = () => ({
 
 export default function ChatWidget() {
   const isMobile = useMediaQuery("(max-width: 639px)");
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState(loadHistory);
   const [input, setInput] = useState("");
@@ -253,7 +255,10 @@ export default function ChatWidget() {
   const goTo = (section) => {
     if (isMobile) setOpen(false);
     // Wait for the full-screen panel to release the page scroll.
-    setTimeout(() => scrollToSection(section), isMobile ? 350 : 0);
+    setTimeout(() => {
+      // Pages other than home don't have the section, so go to it there.
+      if (!scrollToSection(section)) navigate(`/#${section}`);
+    }, isMobile ? 350 : 0);
   };
 
   const last = messages[messages.length - 1];
@@ -279,7 +284,7 @@ export default function ChatWidget() {
             initial={{ opacity: 0, x: 12, scale: 0.9 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: 12, scale: 0.9 }}
-            className="fixed bottom-[5.5rem] right-6 z-50 hidden max-w-[220px] rounded-2xl rounded-br-sm border border-blue-100 bg-white px-4 py-3 text-left text-sm text-text shadow-xl shadow-blue-600/15 sm:block"
+            className="fixed bottom-[5.5rem] right-6 z-50 hidden max-w-[220px] rounded-2xl rounded-br-sm border border-teal-100 bg-white px-4 py-3 text-left text-sm text-text shadow-xl shadow-teal-600/15 sm:block"
           >
             <span className="block font-semibold">Got a question?</span>
             <span className="text-xs text-muted">Ask about my skills, research or projects.</span>
@@ -296,7 +301,7 @@ export default function ChatWidget() {
             onClick={toggleOpen}
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.95 }}
-            className={`fixed bottom-4 right-4 z-50 flex h-14 items-center justify-center gap-3 rounded-full bg-gradient-to-br from-blue-600 to-sky-700 text-white shadow-[0_14px_36px_-8px_rgba(37,99,235,0.7)] ring-2 ring-white sm:bottom-6 sm:right-6 ${
+            className={`fixed bottom-4 right-4 z-50 flex h-14 items-center justify-center gap-3 rounded-full bg-gradient-to-br from-teal-700 to-teal-800 text-white shadow-[0_14px_36px_-8px_rgba(15,118,110,0.7)] ring-2 ring-white sm:bottom-6 sm:right-6 ${
               open ? "w-14" : "w-14 sm:w-auto sm:pl-1.5 sm:pr-5"
             }`}
             aria-label={open ? "Close assistant" : "Ask about Noor"}
@@ -327,17 +332,17 @@ export default function ChatWidget() {
             {...panelMotion}
             role="dialog"
             aria-label="Ask about Noor"
-            className={`fixed z-[60] flex flex-col overflow-hidden bg-gradient-to-b from-blue-50 via-[#f8fbff] to-white ${
+            className={`fixed z-[60] flex flex-col overflow-hidden bg-gradient-to-b from-teal-50 via-[#f8fefd] to-white ${
               isMobile ? "inset-0" : "bottom-24 right-6 w-[400px] rounded-[28px]"
             }`}
             style={isMobile ? { height: "100dvh" } : {
               height: "min(620px, calc(100vh - 130px))",
               transformOrigin: "bottom right",
-              boxShadow: "0 40px 100px -24px rgba(30,64,175,0.45), 0 0 0 1px rgba(37,99,235,0.14), 0 10px 30px -10px rgba(15,23,42,0.15)",
+              boxShadow: "0 40px 100px -24px rgba(17,94,89,0.45), 0 0 0 1px rgba(15,118,110,0.14), 0 10px 30px -10px rgba(15,23,42,0.15)",
             }}
           >
             <div className="relative flex-shrink-0 overflow-hidden px-5 pb-5 pt-4" style={{ paddingTop: isMobile ? "max(1rem, env(safe-area-inset-top))" : undefined }}>
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-600 to-sky-700" />
+              <div className="absolute inset-0 bg-gradient-to-br from-teal-700 to-teal-800" />
               <div className="absolute -right-12 -top-20 h-48 w-48 rounded-full bg-white/15 blur-2xl" />
               <div className="absolute inset-x-0 bottom-0 h-px bg-white/30" />
 
@@ -367,7 +372,7 @@ export default function ChatWidget() {
                   className="flex min-h-full flex-col">
                   <motion.div variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}
                     className="mb-3 flex flex-col items-center text-center">
-                    <span className="rounded-full bg-gradient-to-br from-blue-500 to-sky-300 p-1 shadow-xl shadow-blue-600/25">
+                    <span className="rounded-full bg-gradient-to-br from-teal-500 to-teal-300 p-1 shadow-xl shadow-teal-600/25">
                       <BotAvatar size={52} />
                     </span>
                     <h3 className="mt-2 text-lg font-semibold tracking-tight text-text">Hi there 👋</h3>
@@ -380,7 +385,7 @@ export default function ChatWidget() {
                         whileHover={{ y: -2 }}
                         whileTap={{ scale: 0.97 }}
                         onClick={() => send(s.prompt)}
-                        className="group rounded-2xl border border-blue-100 bg-white p-3 text-left shadow-sm transition-[box-shadow,border-color] hover:border-blue-300 hover:shadow-lg hover:shadow-blue-600/15"
+                        className="group rounded-2xl border border-teal-100 bg-white p-3 text-left shadow-sm transition-[box-shadow,border-color] hover:border-teal-300 hover:shadow-lg hover:shadow-teal-600/15"
                       >
                         <span className={`mb-1.5 inline-flex rounded-xl p-2 transition-transform group-hover:scale-110 ${s.tone}`}>
                           <s.icon size={14} />
@@ -401,13 +406,13 @@ export default function ChatWidget() {
                     <div className="flex flex-wrap gap-2 pl-10">
                       {extras.goto && (
                         <button type="button" onClick={() => goTo(extras.goto)}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-br from-blue-600 to-sky-700 px-3.5 py-1.5 text-xs font-semibold text-white shadow-md shadow-blue-600/25">
+                          className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-br from-teal-700 to-teal-800 px-3.5 py-1.5 text-xs font-semibold text-white shadow-md shadow-teal-600/25">
                           Show {extras.goto === "github" ? "GitHub" : extras.goto} section <FiArrowRight size={12} />
                         </button>
                       )}
                       {extras.followups?.map((q) => (
                         <button type="button" key={q} onClick={() => send(q)}
-                          className="rounded-full border border-blue-200 bg-white px-3.5 py-1.5 text-left text-xs text-blue-800 transition-colors hover:border-blue-500 hover:bg-blue-50">
+                          className="rounded-full border border-teal-200 bg-white px-3.5 py-1.5 text-left text-xs text-teal-800 transition-colors hover:border-teal-500 hover:bg-teal-50">
                           {q}
                         </button>
                       ))}
@@ -417,10 +422,10 @@ export default function ChatWidget() {
               )}
             </div>
 
-            <div className="flex-shrink-0 border-t border-blue-100 bg-white/80 px-3 pt-3 backdrop-blur"
+            <div className="flex-shrink-0 border-t border-teal-100 bg-white/80 px-3 pt-3 backdrop-blur"
               style={{ paddingBottom: isMobile ? "max(0.75rem, env(safe-area-inset-bottom))" : "0.75rem" }}>
               <form onSubmit={(e) => { e.preventDefault(); send(input); }}
-                className="flex items-end gap-2 rounded-2xl border border-blue-200 bg-white p-1.5 pl-4 shadow-sm transition focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10">
+                className="flex items-end gap-2 rounded-2xl border border-teal-200 bg-white p-1.5 pl-4 shadow-sm transition focus-within:border-teal-700 focus-within:ring-4 focus-within:ring-teal-700/10">
                 <textarea
                   ref={inputRef}
                   rows={1}
@@ -434,14 +439,14 @@ export default function ChatWidget() {
                 />
                 {loading ? (
                   <button type="button" onClick={() => abortRef.current?.abort()}
-                    className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-sky-700 text-white"
+                    className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-teal-700 to-teal-800 text-white"
                     aria-label="Stop answering">
                     <FiSquare size={14} fill="currentColor" />
                   </button>
                 ) : (
                 <motion.button type="submit" disabled={!input.trim()}
                   whileTap={{ scale: 0.9 }}
-                  className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-sky-700 text-white shadow-md shadow-blue-600/30 transition-opacity disabled:opacity-35 disabled:shadow-none"
+                  className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-teal-700 to-teal-800 text-white shadow-md shadow-teal-600/30 transition-opacity disabled:opacity-35 disabled:shadow-none"
                   aria-label="Send">
                   <FiArrowUp size={18} strokeWidth={2.5} />
                 </motion.button>

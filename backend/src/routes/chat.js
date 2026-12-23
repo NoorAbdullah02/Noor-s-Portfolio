@@ -21,7 +21,7 @@ router.post("/", async (req, res) => {
   const stream = req.body?.stream === true;
   let reply;
   try {
-    const request = { messages: [{ role: "system", content: await buildSystemPrompt() }, ...history], maxTokens: 900 };
+    const request = { messages: [{ role: "system", content: await buildSystemPrompt() }, ...history], maxTokens: 900, temperature: 0.2 };
     if (stream) {
       reply = await groqStream({
         ...request,

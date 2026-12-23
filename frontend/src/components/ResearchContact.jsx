@@ -51,7 +51,7 @@ function EmailCard() {
       <div className="pointer-events-none absolute inset-0 [background-image:radial-gradient(circle_at_top_right,rgb(147_197_253/0.35),transparent_55%),radial-gradient(circle_at_bottom_left,rgb(125_211_252/0.3),transparent_55%)]" />
 
       <div className="relative flex items-center gap-4">
-        <img src={profile.avatar} alt="" width="56" height="56" loading="lazy" className="h-14 w-14 flex-shrink-0 rounded-full object-cover object-top ring-2 ring-blue-300" />
+        <img src={profile.face} alt="" width="64" height="64" loading="lazy" className="h-16 w-16 flex-shrink-0 rounded-full object-cover ring-2 ring-blue-300" />
         <div>
           <p className="font-bold leading-tight">{profile.name}</p>
           <p className="mt-1 flex items-center gap-2 text-xs text-muted">

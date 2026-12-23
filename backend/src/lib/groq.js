@@ -1,4 +1,5 @@
-const MODELS = ["openai/gpt-oss-20b", "openai/gpt-oss-120b"];
+// Best model first; the smaller one takes over when it is rate limited.
+const MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"];
 
 export class AiError extends Error {
   constructor(message, status) {

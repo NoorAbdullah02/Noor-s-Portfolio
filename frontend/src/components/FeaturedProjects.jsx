@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
-import { FiGithub, FiExternalLink, FiArrowUpRight, FiActivity, FiBarChart2, FiShield, FiCloud, FiLayers } from "react-icons/fi";
+import { Link } from "react-router-dom";
+import { FiGithub, FiExternalLink, FiArrowUpRight, FiActivity, FiBarChart2, FiShield, FiCloud, FiLayers, FiBookOpen } from "react-icons/fi";
 import Section, { SectionHeading } from "./Section";
 import { featuredProjects, profile } from "../data/portfolioData";
 import { trackSpotlight } from "../lib/spotlight";
+import { caseStudySlug } from "../data/caseStudies";
 
 const PROJECT_ICONS = { activity: FiActivity, chart: FiBarChart2, shield: FiShield, cloud: FiCloud, layers: FiLayers };
 
@@ -84,7 +86,15 @@ export default function FeaturedProjects() {
                 ))}
               </div>
 
-              <div className="mt-5 flex items-center gap-4 pt-4 border-t border-border/50">
+              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 pt-4 border-t border-border/50">
+                {caseStudySlug(project.title) && (
+                  <Link
+                    to={`/projects/${caseStudySlug(project.title)}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                  >
+                    <FiBookOpen size={15} /> Case study
+                  </Link>
+                )}
                 {project.github && (
                   <a
                     href={project.github}
@@ -119,8 +129,15 @@ export default function FeaturedProjects() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="mt-12 flex justify-center"
+        className="mt-12 flex flex-wrap justify-center gap-3"
       >
+        <Link
+          to="/research"
+          className="inline-flex items-center gap-2.5 rounded-full bg-text px-6 py-3 text-sm font-semibold text-white shadow-sm"
+        >
+          <FiBookOpen size={16} />
+          Read about my research
+        </Link>
         <a
           href={profile.social.github}
           target="_blank"

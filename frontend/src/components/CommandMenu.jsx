@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { FiSearch, FiArrowRight, FiFileText, FiDownload, FiMessageCircle, FiMail, FiGithub, FiLinkedin, FiCode } from "react-icons/fi";
 import { profile, featuredProjects } from "../data/portfolioData";
 import { scrollToSection } from "../lib/scrollToSection";
 import { openCvPreview } from "../lib/cvPreview";
 import { openChat } from "../lib/chatOpen";
 import { onCommandMenuOpen } from "../lib/commandMenu";
+import { caseStudies } from "../data/caseStudies";
 
 const newTab = (url) => window.open(url, "_blank", "noopener,noreferrer");
 
@@ -13,6 +15,12 @@ const commands = [
     label: `Go to ${id === "github" ? "GitHub" : id[0].toUpperCase() + id.slice(1)}`,
     Icon: FiArrowRight,
     run: () => scrollToSection(id),
+  })),
+  { label: "Research papers", Icon: FiCode, path: "/research" },
+  ...Object.entries(caseStudies).map(([slug, study]) => ({
+    label: `Case study: ${study.project}`,
+    Icon: FiCode,
+    path: `/projects/${slug}`,
   })),
   { label: "View CV", Icon: FiFileText, run: openCvPreview },
   {
@@ -36,6 +44,7 @@ export default function CommandMenu() {
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
   const listRef = useRef(null);
+  const navigate = useNavigate();
 
   const results = useMemo(() => {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
@@ -64,7 +73,8 @@ export default function CommandMenu() {
   const run = (command) => {
     if (!command) return;
     setOpen(false);
-    command.run();
+    if (command.path) navigate(command.path);
+    else command.run();
   };
 
   const onKeyDown = (e) => {

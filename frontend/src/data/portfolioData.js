@@ -163,6 +163,11 @@ export const achievements = [
 
 export const research = [
   {
+    key: "abdullah2026breastmnist",
+    booktitle: "IEEE Asia-Pacific Conference on Computer Science and Data Engineering (CSDE 2026)",
+    caseStudy: "breastmnist-ensemble",
+    code: "https://github.com/NoorAbdullah02/BrestMinist",
+    demo: "https://breastmnist-csde2026.vercel.app",
     title: "Ensemble Deep Learning with Test-Time Augmentation for Breast Ultrasound Classification on BreastMNIST",
     venue: "IEEE CSDE 2026",
     type: "Full Research Paper",
@@ -170,6 +175,8 @@ export const research = [
     authors: "Sheikh Noor Abdullah, Mehejabin Tabassum Lamia, Mysha Ibnat Mourin, Farah Ulfat Urmi, A.B.M. Kabir Hossain, Md. Rashed Nizam",
   },
   {
+    key: "tabassum2026icu",
+    booktitle: "IEEE Asia-Pacific Conference on Computer Science and Data Engineering (CSDE 2026)",
     title: "An Explainable Ensemble Machine-Learning Framework for Predicting ICU Mortality in Critically Ill Patients",
     venue: "IEEE CSDE 2026",
     type: "Full Research Paper",
@@ -177,6 +184,8 @@ export const research = [
     authors: "Arnika Tabassum, Sheikh Noor Abdullah, Mst Rabeya Khatun Rikta, Md. Arafat Hossain, A.B.M. Kabir Hossain, Mursheda Nusrat Della",
   },
   {
+    key: "abdullah2026miniddsm",
+    booktitle: "IEEE Asia-Pacific Conference on Computer Science and Data Engineering (CSDE 2026)",
     title: "Multi-Backbone Ensemble Learning for Robust Breast Cancer Classification on the Mini-DDSM Mammography Dataset",
     venue: "IEEE CSDE 2026",
     type: "Full Research Paper",
@@ -184,6 +193,8 @@ export const research = [
     authors: "Sheikh Noor Abdullah, Nafis Shahriar, Mehejabin Tabassum Lamia, Mysha Ibnat Mourin, Farah Ulfat Urmi, A.B.M. Kabir Hossain",
   },
   {
+    key: "abdullah2026gallstone",
+    booktitle: "2nd International Student Research Conference (ISRC 2026)",
     title: "Predicting Gallstone Disease from Clinical and Laboratory Data: A Leakage-Aware Machine Learning Evaluation",
     venue: "2nd International Student Research Conference (ISRC 2026), Dhaka University Research Society",
     type: "Poster Presentation — Track 1: Computer Science, AI & Data Science",

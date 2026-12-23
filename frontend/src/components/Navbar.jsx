@@ -84,7 +84,7 @@ export default function Navbar() {
             WebkitBackdropFilter: "blur(12px)",
             border: "1px solid rgba(255,255,255,0.7)",
             boxShadow: scrolled
-              ? "0 4px 24px -8px rgba(79,70,229,0.15), 0 1px 0 rgba(255,255,255,0.9) inset"
+              ? "0 4px 24px -8px rgba(37,99,235,0.15), 0 1px 0 rgba(255,255,255,0.9) inset"
               : "0 1px 0 rgba(255,255,255,0.9) inset",
           }}
         >

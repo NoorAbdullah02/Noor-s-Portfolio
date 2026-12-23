@@ -11,8 +11,8 @@
   --color-border: #e2e4ef;
   --color-text: #0d0e18;
   --color-muted: #64687f;
-  --color-primary: #4f46e5;
-  --color-primary-2: #9333ea;
+  --color-primary: #2563eb;
+  --color-primary-2: #0284c7;
   --color-accent: #0ea5e9;
   --color-on-accent: #ffffff;
 
@@ -173,8 +173,8 @@ textarea:focus-visible {
 
 .hero-grid {
   background-image:
-    linear-gradient(to right, rgba(79, 70, 229, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(79, 70, 229, 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgba(37, 99, 235, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.07) 1px, transparent 1px);
   background-size: 64px 64px;
   -webkit-mask-image: radial-gradient(ellipse 75% 65% at 40% 35%, #000 25%, transparent 75%);
   mask-image: radial-gradient(ellipse 75% 65% at 40% 35%, #000 25%, transparent 75%);
@@ -194,7 +194,7 @@ textarea:focus-visible {
   border-top: 1px solid rgba(255, 255, 255, 0.95);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.8) inset,
-    0 4px 24px -8px rgba(79, 70, 229, 0.10),
+    0 4px 24px -8px rgba(37, 99, 235, 0.10),
     0 1px 3px rgba(18, 19, 26, 0.06);
 }
 
@@ -205,7 +205,7 @@ textarea:focus-visible {
   border-top: 1px solid rgba(255, 255, 255, 1);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.8) inset,
-    0 4px 24px -8px rgba(79, 70, 229, 0.12),
+    0 4px 24px -8px rgba(37, 99, 235, 0.12),
     0 1px 3px rgba(18, 19, 26, 0.06);
 }
 

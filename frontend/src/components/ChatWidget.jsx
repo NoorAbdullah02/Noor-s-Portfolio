@@ -14,8 +14,8 @@ const HISTORY_KEY = "chat-history";
 const MAX_LEN = 1000;
 
 const SUGGESTIONS = [
-  { icon: FiCpu, title: "Top skills", prompt: "What are Noor's strongest skills?", color: ["#4f46e5", "#9333ea"] },
-  { icon: FiBookOpen, title: "Research", prompt: "Tell me about Noor's research papers.", color: ["#0ea5e9", "#4f46e5"] },
+  { icon: FiCpu, title: "Top skills", prompt: "What are Noor's strongest skills?", color: ["#2563eb", "#0284c7"] },
+  { icon: FiBookOpen, title: "Research", prompt: "Tell me about Noor's research papers.", color: ["#0ea5e9", "#2563eb"] },
   { icon: FiCode, title: "Projects", prompt: "What projects has Noor built?", color: ["#10b981", "#0ea5e9"] },
   { icon: FiBriefcase, title: "Hire Noor", prompt: "How can I hire or collaborate with Noor?", color: ["#f59e0b", "#ef4444"] },
 ];

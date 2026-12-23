@@ -10,8 +10,8 @@ const EASE = [0.22, 1, 0.36, 1];
 
 // Same order as profile.focus.
 const FOCUS_STYLES = [
-  { Icon: FiCode, tone: "bg-indigo-100 text-indigo-700" },
-  { Icon: FiActivity, tone: "bg-violet-100 text-violet-700" },
+  { Icon: FiCode, tone: "bg-blue-100 text-blue-700" },
+  { Icon: FiActivity, tone: "bg-sky-100 text-sky-700" },
   { Icon: FiCpu, tone: "bg-sky-100 text-sky-700" },
   { Icon: FiTool, tone: "bg-amber-100 text-amber-700" },
 ];
@@ -28,7 +28,7 @@ function Lead() {
   return (
     <motion.p
       {...fadeUp(0)}
-      className="border-l-4 border-indigo-500 pl-5 text-left text-2xl font-semibold leading-snug tracking-tight text-text sm:text-[1.9rem]"
+      className="border-l-4 border-blue-500 pl-5 text-left text-2xl font-semibold leading-snug tracking-tight text-text sm:text-[1.9rem]"
     >
       {before}
       <span className="text-gradient">{profile.aboutHighlight}</span>
@@ -85,7 +85,7 @@ export default function About() {
             {profile.focus.map((f, i) => {
               const { Icon, tone } = FOCUS_STYLES[i % FOCUS_STYLES.length];
               return (
-                <li key={f} className="inline-flex items-center gap-2.5 rounded-2xl border border-indigo-100 bg-white py-2 pl-2 pr-4 text-sm font-medium text-text shadow-sm">
+                <li key={f} className="inline-flex items-center gap-2.5 rounded-2xl border border-blue-100 bg-white py-2 pl-2 pr-4 text-sm font-medium text-text shadow-sm">
                   <span aria-hidden="true" className={`grid h-8 w-8 place-items-center rounded-xl ${tone}`}>
                     <Icon size={15} />
                   </span>
@@ -98,14 +98,14 @@ export default function About() {
 
         <motion.div
           {...fadeUp(0.26)}
-          className="min-w-0 overflow-hidden rounded-3xl border border-indigo-100 bg-gradient-to-br from-indigo-50 via-white to-violet-50 shadow-xl shadow-indigo-950/10"
+          className="min-w-0 overflow-hidden rounded-3xl border border-blue-100 bg-gradient-to-br from-blue-50 via-white to-sky-50 shadow-xl shadow-blue-950/10"
         >
-          <div className="h-1.5 bg-gradient-to-r from-cyan-400 via-indigo-500 to-violet-500" />
+          <div className="h-1.5 bg-gradient-to-r from-cyan-400 via-blue-500 to-sky-500" />
           <ul className="grid grid-cols-1 gap-2.5 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-1">
             {infoRows.map(({ icon: Icon, label, value, href }) => {
               const content = (
                 <>
-                  <span aria-hidden="true" className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-xl bg-indigo-100 text-indigo-700">
+                  <span aria-hidden="true" className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-xl bg-blue-100 text-blue-700">
                     <Icon size={17} />
                   </span>
                   <span className="min-w-0">
@@ -114,13 +114,13 @@ export default function About() {
                   </span>
                 </>
               );
-              const box = "flex h-full items-center gap-3 rounded-2xl border border-indigo-100 bg-white p-3.5";
+              const box = "flex h-full items-center gap-3 rounded-2xl border border-blue-100 bg-white p-3.5";
               return (
                 <li key={label} className="min-w-0">
                   {href ? (
-                    <a href={href} title={value} className={`${box} group transition-[border-color,box-shadow] hover:border-indigo-300 hover:shadow-md`}>
+                    <a href={href} title={value} className={`${box} group transition-[border-color,box-shadow] hover:border-blue-300 hover:shadow-md`}>
                       {content}
-                      <FiArrowUpRight size={15} className="ml-auto flex-shrink-0 text-muted transition-colors group-hover:text-indigo-600" />
+                      <FiArrowUpRight size={15} className="ml-auto flex-shrink-0 text-muted transition-colors group-hover:text-blue-600" />
                     </a>
                   ) : (
                     <div className={box}>{content}</div>

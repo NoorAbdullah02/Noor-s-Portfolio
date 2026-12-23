@@ -37,8 +37,8 @@ function Core() {
         <mesh ref={inner}>
           <icosahedronGeometry args={[1, 24]} />
           <MeshDistortMaterial
-            color="#6d5dfc"
-            emissive="#3b1d8f"
+            color="#3b82f6"
+            emissive="#1e3a8a"
             emissiveIntensity={0.35}
             distort={0.38}
             speed={1.8}
@@ -48,7 +48,7 @@ function Core() {
         </mesh>
         <mesh ref={shell} scale={1.55}>
           <icosahedronGeometry args={[1, 1]} />
-          <meshBasicMaterial color="#a78bfa" wireframe transparent opacity={0.28} />
+          <meshBasicMaterial color="#38bdf8" wireframe transparent opacity={0.28} />
         </mesh>
       </group>
     </Float>
@@ -102,7 +102,7 @@ function ParticleShell({ count = 900 }) {
     const random = seededRandom(42);
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
-    const palette = [new THREE.Color("#4f46e5"), new THREE.Color("#9333ea"), new THREE.Color("#0ea5e9")];
+    const palette = [new THREE.Color("#2563eb"), new THREE.Color("#0284c7"), new THREE.Color("#0ea5e9")];
     for (let i = 0; i < count; i++) {
       const r = 2.6 + random() * 1.6;
       const theta = random() * Math.PI * 2;
@@ -153,18 +153,18 @@ export default function HeroScene({ active = true }) {
         <ambientLight intensity={0.55} />
         <directionalLight position={[4, 4, 5]} intensity={1.4} color="#ffffff" />
         <pointLight position={[-4, -2, 3]} color="#0ea5e9" intensity={3} distance={12} />
-        <pointLight position={[3, -3, 2]} color="#c026d3" intensity={2.5} distance={12} />
+        <pointLight position={[3, -3, 2]} color="#0891b2" intensity={2.5} distance={12} />
 
         <Rig>
           <group position={[0.3, 0.2, 0]}>
             <Core />
-            <Orbit radius={2.1} tilt={[0.35, 0, 0.25]} speed={0.45} color="#818cf8" shape="octa" />
-            <Orbit radius={2.55} tilt={[-0.5, 0.2, -0.3]} speed={-0.3} color="#c084fc" shape="torus" size={0.08} />
+            <Orbit radius={2.1} tilt={[0.35, 0, 0.25]} speed={0.45} color="#60a5fa" shape="octa" />
+            <Orbit radius={2.55} tilt={[-0.5, 0.2, -0.3]} speed={-0.3} color="#38bdf8" shape="torus" size={0.08} />
             <Orbit radius={1.75} tilt={[1.1, 0.4, 0]} speed={0.6} color="#38bdf8" shape="box" size={0.07} />
           </group>
           <ParticleShell />
         </Rig>
-        <Sparkles count={40} scale={[6, 6, 4]} size={2.2} speed={0.3} color="#a78bfa" opacity={0.5} />
+        <Sparkles count={40} scale={[6, 6, 4]} size={2.2} speed={0.3} color="#38bdf8" opacity={0.5} />
       </Suspense>
     </Canvas>
   );

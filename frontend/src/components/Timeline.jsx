@@ -3,11 +3,13 @@ import { FiBookOpen, FiBriefcase, FiCpu, FiCode, FiAward, FiFileText, FiCompass 
 import Section, { SectionHeading } from "./Section";
 import { education, experience, achievements } from "../data/portfolioData";
 import { trackSpotlight } from "../lib/spotlight";
+import useScrollEffects from "../hooks/useScrollEffects";
 
 const EASE = [0.22, 1, 0.36, 1];
 const ACHIEVEMENT_ICONS = { paper: FiFileText, robot: FiCpu, code: FiCode, quiz: FiAward, leader: FiCompass };
 
 function TimelineList({ icon: Icon, title, items, delay = 0 }) {
+  const effects = useScrollEffects();
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
@@ -23,7 +25,8 @@ function TimelineList({ icon: Icon, title, items, delay = 0 }) {
         <h3 className="text-lg font-semibold text-text">{title}</h3>
       </div>
 
-      <ol className="relative">
+      <ol ref={effects} className="relative">
+        {items.length > 1 && <span data-draw aria-hidden="true" className="absolute bottom-10 left-[8px] top-5 z-10 w-0.5 origin-top -translate-x-[0.5px] bg-gradient-to-b from-blue-500 to-sky-500" />}
         {items.map((item, i) => (
           <motion.li
             key={item.title}
@@ -34,7 +37,7 @@ function TimelineList({ icon: Icon, title, items, delay = 0 }) {
             className="group relative grid grid-cols-[18px_1fr] gap-4 pb-6 last:pb-0"
           >
             {i < items.length - 1 && <span className="absolute left-[8px] top-5 bottom-0 w-px bg-border" />}
-            <span className="relative mt-1.5 flex h-[18px] w-[18px] items-center justify-center rounded-full border-2 border-primary/30 bg-white transition-colors group-hover:border-primary">
+            <span className="relative z-20 mt-1.5 flex h-[18px] w-[18px] items-center justify-center rounded-full border-2 border-primary/30 bg-white transition-colors group-hover:border-primary">
               <span className={`h-2 w-2 rounded-full ${i === 0 ? "bg-gradient-to-br from-primary to-primary-2" : "bg-primary/40"}`} />
             </span>
             <div className="min-w-0">
@@ -79,7 +82,7 @@ function FeaturedAchievement({ a }) {
 
 function AchievementCard({ a, index, className = "" }) {
   const Icon = ACHIEVEMENT_ICONS[a.icon] || FiAward;
-  const [c1, c2] = a.color || ["#4f46e5", "#9333ea"];
+  const [c1, c2] = a.color || ["#2563eb", "#0284c7"];
   return (
     <motion.article
       initial={{ opacity: 0, y: 24 }}

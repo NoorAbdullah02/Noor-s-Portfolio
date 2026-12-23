@@ -93,7 +93,7 @@ function LandDots({ samples = 22000 }) {
         uSize: { value: 3.2 },
         uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 1.5) },
         uColorA: { value: new THREE.Color("#0ea5e9") },
-        uColorB: { value: new THREE.Color("#7c3aed") },
+        uColorB: { value: new THREE.Color("#0369a1") },
       },
     });
     return { geometry: g, material: m };
@@ -130,7 +130,7 @@ function Atmosphere() {
     side: THREE.BackSide,
     transparent: true,
     depthWrite: false,
-    uniforms: { uColor: { value: new THREE.Color("#8b5cf6") } },
+    uniforms: { uColor: { value: new THREE.Color("#0ea5e9") } },
   }), []);
   useEffect(() => () => material.dispose(), [material]);
   return (
@@ -145,7 +145,7 @@ const baseFragment = `
   void main() {
     float facing = clamp(dot(vNormal, vec3(0.0, 0.0, 1.0)), 0.0, 1.0);
     float highlight = pow(clamp(dot(vNormal, normalize(vec3(-0.4, 0.5, 0.75))), 0.0, 1.0), 6.0);
-    vec3 col = mix(vec3(0.78, 0.80, 0.99), vec3(0.98, 0.98, 1.0), pow(facing, 0.7));
+    vec3 col = mix(vec3(0.78, 0.88, 0.99), vec3(0.98, 0.98, 1.0), pow(facing, 0.7));
     col += highlight * 0.08;
     gl_FragColor = vec4(col, 1.0);
   }
@@ -172,8 +172,8 @@ function Arc({ to, delay }) {
     const points = c.getPoints(80);
     const geometry = new THREE.BufferGeometry().setFromPoints(points);
     const colors = new Float32Array(points.length * 3);
-    const a = new THREE.Color("#6366f1");
-    const b = new THREE.Color("#ec4899");
+    const a = new THREE.Color("#3b82f6");
+    const b = new THREE.Color("#06b6d4");
     points.forEach((_, i) => {
       const col = a.clone().lerp(b, i / (points.length - 1));
       colors.set([col.r, col.g, col.b], i * 3);
@@ -211,13 +211,13 @@ function Arc({ to, delay }) {
       <primitive object={line} />
       <mesh ref={head}>
         <sphereGeometry args={[0.025, 12, 12]} />
-        <meshBasicMaterial color="#f472b6" />
+        <meshBasicMaterial color="#22d3ee" />
       </mesh>
     </group>
   );
 }
 
-function Pulse({ lat, lon, color = "#7c3aed", size = 0.04, speed = 1.8 }) {
+function Pulse({ lat, lon, color = "#0369a1", size = 0.04, speed = 1.8 }) {
   const ring = useRef();
   const position = useMemo(() => toVec(lat, lon, RADIUS + 0.012), [lat, lon]);
   const quaternion = useMemo(
@@ -272,11 +272,11 @@ function Globe() {
       <BaseSphere />
       <mesh>
         <sphereGeometry args={[RADIUS * 1.001, 36, 18]} />
-        <meshBasicMaterial color="#a5b4fc" wireframe transparent opacity={0.07} />
+        <meshBasicMaterial color="#93c5fd" wireframe transparent opacity={0.07} />
       </mesh>
       <LandDots />
-      <Pulse lat={HOME.lat} lon={HOME.lon} color="#4f46e5" size={0.045} />
-      {CITIES.map((c, i) => <Pulse key={i} lat={c.lat} lon={c.lon} color="#db2777" size={0.022} speed={2.4 + i * 0.15} />)}
+      <Pulse lat={HOME.lat} lon={HOME.lon} color="#2563eb" size={0.045} />
+      {CITIES.map((c, i) => <Pulse key={i} lat={c.lat} lon={c.lon} color="#0891b2" size={0.022} speed={2.4 + i * 0.15} />)}
       {CITIES.map((c, i) => <Arc key={i} to={c} delay={i * 0.55} />)}
     </group>
   );

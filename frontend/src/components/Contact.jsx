@@ -24,10 +24,10 @@ function StaticGlobe() {
   return (
     <div className="absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-[55%] sm:h-64 sm:w-64">
       <div className="absolute -inset-6 rounded-full bg-primary-2/20 blur-2xl" />
-      <div className="relative h-full w-full overflow-hidden rounded-full border border-white/70 shadow-[inset_-20px_-30px_60px_rgba(79,70,229,0.25)]"
-        style={{ background: "radial-gradient(circle at 35% 30%, #ffffff, #e0e7ff 45%, #c4b5fd 100%)" }}>
+      <div className="relative h-full w-full overflow-hidden rounded-full border border-white/70 shadow-[inset_-20px_-30px_60px_rgba(37,99,235,0.25)]"
+        style={{ background: "radial-gradient(circle at 35% 30%, #ffffff, #e0e7ff 45%, #bae6fd 100%)" }}>
         <div className="absolute inset-0 animate-[marquee_40s_linear_infinite] opacity-70"
-          style={{ backgroundImage: "radial-gradient(circle, #6366f1 1.2px, transparent 1.4px)", backgroundSize: "10px 10px", width: "200%" }} />
+          style={{ backgroundImage: "radial-gradient(circle, #3b82f6 1.2px, transparent 1.4px)", backgroundSize: "10px 10px", width: "200%" }} />
       </div>
     </div>
   );

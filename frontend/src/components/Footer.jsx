@@ -43,7 +43,7 @@ export default function Footer() {
           <div>
             <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-white/50">Open to opportunities</p>
             <h2 className="max-w-2xl text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">
-              Have an idea? <span className="bg-gradient-to-r from-[#a5b4fc] to-[#f0abfc] bg-clip-text text-transparent">Let's build it together.</span>
+              Have an idea? <span className="bg-gradient-to-r from-[#93c5fd] to-[#7dd3fc] bg-clip-text text-transparent">Let's build it together.</span>
             </h2>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -67,7 +67,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-10 py-14 sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <div className="font-mono text-xl font-bold">
-              <span className="text-[#a5b4fc]">&lt;Noor</span>.dev/&gt;
+              <span className="text-[#93c5fd]">&lt;Noor</span>.dev/&gt;
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/55">
               Competitive programmer, machine-learning researcher and engineering student from Natore, Bangladesh.

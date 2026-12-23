@@ -1,8 +1,8 @@
 import { formatGeo, flagEmoji } from "./geo.js";
 
 const BRAND = {
-  primary: "#4f46e5",
-  secondary: "#9333ea",
+  primary: "#2563eb",
+  secondary: "#0284c7",
   text: "#0d0e18",
   muted: "#64687f",
   border: "#e7e8f2",
@@ -71,7 +71,7 @@ function layout({ preheader, eyebrow, title, body, footerNote }) {
       <tr><td style="padding:0 4px 16px;font-family:${BRAND.mono};font-size:16px;font-weight:700;">
         <span style="color:${BRAND.primary};">&lt;Noor</span><span style="color:${BRAND.text};">.dev/&gt;</span>
       </td></tr>
-      <tr><td style="background:#ffffff;border:1px solid ${BRAND.border};border-radius:20px;overflow:hidden;box-shadow:0 12px 40px -16px rgba(79,70,229,.25);">
+      <tr><td style="background:#ffffff;border:1px solid ${BRAND.border};border-radius:20px;overflow:hidden;box-shadow:0 12px 40px -16px rgba(37,99,235,.25);">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
           <tr><td bgcolor="${BRAND.primary}" style="background:${BRAND.primary};background-image:linear-gradient(135deg,${BRAND.primary} 0%,${BRAND.secondary} 100%);padding:32px 32px 28px;">
             <div style="font-family:${BRAND.mono};font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.75);">${esc(eyebrow)}</div>

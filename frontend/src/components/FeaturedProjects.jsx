@@ -25,7 +25,7 @@ function ProjectCover({ project }) {
     );
   }
   const Icon = PROJECT_ICONS[project.icon] || FiActivity;
-  const [c1, c2] = project.color || ["#4f46e5", "#9333ea"];
+  const [c1, c2] = project.color || ["#2563eb", "#0284c7"];
   return (
     <div className="relative flex h-full w-full items-center justify-center" style={{ background: `linear-gradient(135deg, ${c1}22, ${c2}33)` }}>
       <div className="absolute inset-0 bg-dots opacity-40" />

@@ -45,7 +45,7 @@ export default function CursorGlow() {
           width: hovering ? 46 : 30,
           height: hovering ? 46 : 30,
           opacity: visible ? 1 : 0,
-          backgroundColor: hovering ? "rgba(79,70,229,0.08)" : "rgba(79,70,229,0)",
+          backgroundColor: hovering ? "rgba(37,99,235,0.08)" : "rgba(37,99,235,0)",
         }}
         transition={{ duration: 0.2 }}
       />

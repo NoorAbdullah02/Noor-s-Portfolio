@@ -77,7 +77,7 @@ export default function VisitorDrawer({ token, target, onClose, onError }) {
         className="fixed inset-y-0 right-0 z-[71] flex w-full max-w-lg flex-col bg-[#f8f8fc] shadow-2xl"
       >
         <div className="relative overflow-hidden px-5 pb-5 pt-5">
-          <div className="absolute inset-0 bg-gradient-to-br from-[#4338ca] via-[#6d28d9] to-[#9333ea]" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#1d4ed8] via-[#075985] to-[#0284c7]" />
           <div className="absolute inset-0 bg-dots opacity-25" />
           <div className="relative flex items-center gap-3">
             {profile?.identity ? <Avatar name={profile.identity.name} size={48} /> : (
@@ -103,9 +103,9 @@ export default function VisitorDrawer({ token, target, onClose, onError }) {
           ) : (
             <>
               <div className="grid grid-cols-4 gap-2">
-                <Tile value={profile.visits.length} label="Visits" color="#4f46e5" />
+                <Tile value={profile.visits.length} label="Visits" color="#2563eb" />
                 <Tile value={formatDuration(profile.totalSeconds) || "0s"} label="Time" color="#0ea5e9" />
-                <Tile value={profile.messages.length} label="Messages" color="#9333ea" />
+                <Tile value={profile.messages.length} label="Messages" color="#0284c7" />
                 <Tile value={profile.chats.length} label="AI asks" color="#10b981" />
               </div>
 

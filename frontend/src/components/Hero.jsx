@@ -5,6 +5,7 @@ import { FiArrowRight, FiArrowUpRight, FiGithub, FiLinkedin, FiFileText, FiBookO
 import { openCvPreview } from "../lib/cvPreview";
 import { profile } from "../data/portfolioData";
 import Safe3D from "./three/Safe3D";
+import useScrollEffects from "../hooks/useScrollEffects";
 import { series } from "../data/research";
 import Magnetic from "./Magnetic";
 
@@ -57,6 +58,7 @@ function FloatingCard({ icon, title, subtitle, className, delay, floatDelay = 0 
 }
 
 export default function Hero() {
+  const effects = useScrollEffects();
   const sectionRef = useRef(null);
   const heroVisible = useInView(sectionRef, { margin: "0px 0px -15% 0px" });
   const mouseX = useMotionValue(50);
@@ -222,7 +224,9 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1, delay: 0.25, ease: EASE }}
           className="relative mx-auto w-full max-w-[19rem] sm:max-w-[21rem]"
+          ref={effects}
         >
+          <div data-drift="70">
           <div className="absolute -inset-10 rounded-full bg-gradient-to-br from-primary/25 via-primary-2/20 to-accent/20 blur-3xl" />
           <div className="relative rounded-[2.25rem] bg-gradient-to-br from-primary via-primary-2 to-accent p-[1.5px] shadow-2xl shadow-primary/20">
             <div className="rounded-[calc(2.25rem-1.5px)] bg-white p-2.5">
@@ -285,6 +289,7 @@ export default function Hero() {
                 <span className="block truncate text-[10px] text-muted">Champion</span>
               </span>
             </motion.div>
+          </div>
           </div>
         </motion.div>
       </div>

@@ -219,10 +219,10 @@ function MessageList({ messages, selectedId, onSelect, query, setQuery, filter, 
 
 const TONE_COLORS = {
   Friendly: ["#10b981", "#0ea5e9"],
-  Professional: ["#4f46e5", "#9333ea"],
+  Professional: ["#2563eb", "#0284c7"],
   Short: ["#f59e0b", "#ef4444"],
-  Polished: ["#4f46e5", "#9333ea"],
-  Warmer: ["#ec4899", "#f59e0b"],
+  Polished: ["#2563eb", "#0284c7"],
+  Warmer: ["#06b6d4", "#f59e0b"],
   Concise: ["#0ea5e9", "#14b8a6"],
 };
 
@@ -262,7 +262,7 @@ function AiSuggestions({ state, onUse, onRegenerate, onClose }) {
             </div>
           ))}
           {state.status === "ready" && state.items.map((s, i) => {
-            const [c1, c2] = TONE_COLORS[s.tone] || ["#4f46e5", "#9333ea"];
+            const [c1, c2] = TONE_COLORS[s.tone] || ["#2563eb", "#0284c7"];
             return (
               <motion.button
                 key={`${s.tone}-${i}`}
@@ -624,10 +624,10 @@ export default function Admin() {
 
   const ready = visitData && inbox;
   const stats = ready ? [
-    { icon: <FiInbox size={18} />, label: "Unread messages", value: inbox.stats.unread, accent: ["#4f46e5", "#9333ea"] },
-    { icon: <FiMessageSquare size={18} />, label: "Total messages", value: inbox.stats.total, accent: ["#9333ea", "#ec4899"] },
+    { icon: <FiInbox size={18} />, label: "Unread messages", value: inbox.stats.unread, accent: ["#2563eb", "#0284c7"] },
+    { icon: <FiMessageSquare size={18} />, label: "Total messages", value: inbox.stats.total, accent: ["#0284c7", "#06b6d4"] },
     { icon: <FiCornerUpLeft size={18} />, label: "Replied", value: inbox.stats.replied, accent: ["#10b981", "#0ea5e9"] },
-    { icon: <FiEye size={18} />, label: "Total visits", value: visitData.stats.totalVisits, accent: ["#0ea5e9", "#4f46e5"] },
+    { icon: <FiEye size={18} />, label: "Total visits", value: visitData.stats.totalVisits, accent: ["#0ea5e9", "#2563eb"] },
     { icon: <FiUsers size={18} />, label: "Unique visitors", value: visitData.stats.uniqueVisitors, accent: ["#f59e0b", "#ef4444"] },
   ] : [];
 

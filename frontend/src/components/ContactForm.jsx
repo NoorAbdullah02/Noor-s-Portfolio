@@ -16,7 +16,7 @@ export default function ContactForm({ className = "", accent = false }) {
   const [error, setError] = useState("");
 
   const field = accent
-    ? inputClass.replace("border-border", "border-slate-300").replace("bg-white ", "bg-slate-50 hover:border-indigo-300 focus:bg-white ").replace("focus:border-primary focus:ring-4 focus:ring-primary/10", "focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15")
+    ? inputClass.replace("border-border", "border-slate-300").replace("bg-white ", "bg-slate-50 hover:border-blue-300 focus:bg-white ").replace("focus:border-primary focus:ring-4 focus:ring-primary/10", "focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15")
     : inputClass;
 
   const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
@@ -42,9 +42,9 @@ export default function ContactForm({ className = "", accent = false }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-      className={`relative flex min-w-0 flex-col gap-5 overflow-hidden rounded-3xl border p-5 sm:p-8 ${accent ? "border-indigo-100 bg-white shadow-xl shadow-indigo-950/10" : "border-border bg-white/80 shadow-sm"} ${className}`}
+      className={`relative flex min-w-0 flex-col gap-5 overflow-hidden rounded-3xl border p-5 sm:p-8 ${accent ? "border-blue-100 bg-white shadow-xl shadow-blue-950/10" : "border-border bg-white/80 shadow-sm"} ${className}`}
     >
-      {accent && <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-cyan-400 via-indigo-500 to-violet-500" />}
+      {accent && <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-cyan-400 via-blue-500 to-sky-500" />}
       <div>
         <h3 className="text-xl font-semibold tracking-tight text-text">Send a message</h3>
         <p className="mt-1 text-left text-sm text-muted">It goes straight to my inbox — I usually reply within a day.</p>
@@ -76,7 +76,7 @@ export default function ContactForm({ className = "", accent = false }) {
       <button
         type="submit"
         disabled={status === "sending"}
-        className={`btn-shine group inline-flex w-full items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold text-white shadow-xl transition-shadow disabled:opacity-60 ${accent ? "bg-gradient-to-r from-indigo-600 to-violet-600 shadow-indigo-600/25 hover:shadow-indigo-600/45" : "bg-text shadow-text/15 hover:shadow-primary/30 sm:w-auto sm:self-start"}`}
+        className={`btn-shine group inline-flex w-full items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold text-white shadow-xl transition-shadow disabled:opacity-60 ${accent ? "bg-gradient-to-r from-blue-600 to-sky-700 shadow-blue-600/25 hover:shadow-blue-600/45" : "bg-text shadow-text/15 hover:shadow-primary/30 sm:w-auto sm:self-start"}`}
       >
         {status === "sending" ? "Sending…" : "Send message"}
         <FiSend size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

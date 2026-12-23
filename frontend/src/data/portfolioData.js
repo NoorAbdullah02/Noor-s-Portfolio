@@ -113,7 +113,7 @@ export const achievements = [
       description: `Accepted at ${v.name}: ${titles.join("; ")}.`,
       image: null,
       icon: "paper",
-      color: index % 2 ? ["#4f46e5", "#9333ea"] : ["#0ea5e9", "#2563eb"],
+      color: index % 2 ? ["#2563eb", "#0284c7"] : ["#0ea5e9", "#2563eb"],
     };
   }),
   {
@@ -140,7 +140,7 @@ export const achievements = [
       "Selected for the Aspire Leaders Program (Cohort 4, 2026) by Aspire Institute, a global leadership development program for emerging student leaders.",
     image: null,
     icon: "leader",
-    color: ["#0ea5e9", "#6366f1"],
+    color: ["#0ea5e9", "#3b82f6"],
     cv: "Aspire Leaders Program — selected, Cohort 4, 2026",
   },
   {
@@ -163,7 +163,7 @@ export const featuredProjects = [
     tags: ["Next.js 15", "Flutter", "Telegram MTProto", "PostgreSQL"],
     image: null,
     icon: "cloud",
-    color: ["#4f46e5", "#0ea5e9"],
+    color: ["#2563eb", "#0ea5e9"],
     github: "https://github.com/NoorAbdullah02/open-cloud-vault",
     demo: "https://drive.noor.is-a.dev",
     cv: {
@@ -181,7 +181,7 @@ export const featuredProjects = [
     tags: ["React 19", "Express", "Neon PostgreSQL", "Three.js"],
     image: null,
     icon: "layers",
-    color: ["#9333ea", "#4f46e5"],
+    color: ["#0284c7", "#2563eb"],
     github: "https://github.com/NoorAbdullah02/aisms",
     demo: null,
     cv: {
@@ -235,7 +235,7 @@ export const featuredProjects = [
     tags: ["PyTorch", "Deep Learning", "Medical Imaging", "XAI"],
     image: null,
     icon: "activity",
-    color: ["#ef4444", "#ec4899"],
+    color: ["#ef4444", "#06b6d4"],
     github: "https://github.com/NoorAbdullah02/cancer",
     demo: null,
     cv: {

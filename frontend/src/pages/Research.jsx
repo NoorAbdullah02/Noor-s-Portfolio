@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import { FiArrowRight, FiAward, FiCheck, FiCopy, FiEdit3, FiExternalLink, FiFileText, FiGithub, FiPlay } from "react-icons/fi";
 import PageShell from "../components/PageShell";
 import PaperVisual from "../components/PaperVisual";
-import HeroNetwork from "../components/three/HeroNetwork";
 import useScrollEffects from "../hooks/useScrollEffects";
 import ResearchContact from "../components/ResearchContact";
 import { profile } from "../data/portfolioData";
@@ -140,7 +139,6 @@ export default function Research() {
         <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-sky-300/30 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-28 -left-10 h-72 w-72 rounded-full bg-cyan-300/25 blur-3xl" />
         <div className="pointer-events-none absolute inset-0 opacity-[0.12] [background-image:radial-gradient(#6366f1_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,#000,transparent_75%)]" />
-        <HeroNetwork />
         <div className="relative">
           <p className="inline-flex rounded-full border border-blue-200 bg-white px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-blue-600 shadow-sm">
             Publications

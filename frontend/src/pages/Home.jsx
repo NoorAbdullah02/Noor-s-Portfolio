@@ -16,7 +16,6 @@ const Footer = lazy(() => import("../components/Footer"));
 import { profile } from "../data/portfolioData";
 import useVisitNotifier from "../hooks/useVisitNotifier";
 const ChatWidget = lazy(() => import("../components/ChatWidget"));
-const CursorGlow = lazy(() => import("../components/CursorGlow"));
 const CvPreview = lazy(() => import("../components/CvPreview"));
 const CommandMenu = lazy(() => import("../components/CommandMenu"));
 
@@ -60,7 +59,6 @@ export default function Home() {
         <ChatWidget />
         <CvPreview />
         <CommandMenu />
-        <CursorGlow />
       </Suspense>
     </div>
   );

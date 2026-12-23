@@ -1,15 +1,12 @@
-import { lazy, useRef } from "react";
-import { motion, useInView, useMotionValue, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
 import { FiArrowRight, FiArrowUpRight, FiGithub, FiLinkedin, FiFileText, FiBookOpen, FiAward, FiMapPin } from "react-icons/fi";
 import { openCvPreview } from "../lib/cvPreview";
 import { profile } from "../data/portfolioData";
-import Safe3D from "./three/Safe3D";
 import useScrollEffects from "../hooks/useScrollEffects";
 import { series } from "../data/research";
 import Magnetic from "./Magnetic";
 
-const HeroScene = lazy(() => import("./three/HeroScene"));
 const EASE = [0.22, 1, 0.36, 1];
 
 const scrollTo = (id) => (e) => {
@@ -59,51 +56,21 @@ function FloatingCard({ icon, title, subtitle, className, delay, floatDelay = 0 
 
 export default function Hero() {
   const effects = useScrollEffects();
-  const sectionRef = useRef(null);
-  const heroVisible = useInView(sectionRef, { margin: "0px 0px -15% 0px" });
-  const mouseX = useMotionValue(50);
-  const mouseY = useMotionValue(40);
-  const spotlight = useTransform(
-    [mouseX, mouseY],
-    ([mx, my]) =>
-      `radial-gradient(600px circle at ${mx}% ${my}%, color-mix(in srgb, var(--color-primary) 7%, transparent), transparent 65%)`
-  );
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set(((e.clientX - rect.left) / rect.width) * 100);
-    mouseY.set(((e.clientY - rect.top) / rect.height) * 100);
-  };
-
   const [firstName, ...rest] = profile.name.split(" ");
   const lastLine = rest.pop();
   const firstLine = [firstName, ...rest].join(" ");
 
   return (
     <section
-      ref={sectionRef}
       id="home"
-      onMouseMove={handleMouseMove}
       className="relative flex min-h-[100svh] items-center overflow-hidden bg-bg pb-24 pt-28 sm:pt-32"
     >
       <div className="hero-grid pointer-events-none absolute inset-0" />
-      <motion.div className="pointer-events-none absolute inset-0 hidden md:block" style={{ background: spotlight }} />
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-40 -top-40 h-[560px] w-[560px] max-w-[130vw] animate-blob rounded-full bg-primary/12 blur-3xl" />
-        <div className="absolute -right-40 top-1/4 h-[520px] w-[520px] max-w-[130vw] animate-blob rounded-full bg-primary-2/10 blur-3xl [animation-delay:5s]" />
+        <div className="absolute -left-40 -top-40 h-[560px] w-[560px] max-w-[130vw] rounded-full bg-primary/12 blur-3xl" />
+        <div className="absolute -right-40 top-1/4 h-[520px] w-[520px] max-w-[130vw] rounded-full bg-primary-2/10 blur-3xl" />
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-bg" />
-
-      <Safe3D minWidth={1024}>
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.4, delay: 0.4 }}
-          className="pointer-events-none absolute inset-y-0 right-0 w-[55%]"
-        >
-          <HeroScene active={heroVisible} />
-        </motion.div>
-      </Safe3D>
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-14 px-5 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
         <div>

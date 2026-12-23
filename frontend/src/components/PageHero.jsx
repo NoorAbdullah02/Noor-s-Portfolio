@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import HeroNetwork from "./three/HeroNetwork";
 
 // The soft gradient panel that opens the standalone pages.
 export default function PageHero({ eyebrow, title, children }) {
@@ -12,7 +11,6 @@ export default function PageHero({ eyebrow, title, children }) {
     >
       <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-cyan-400 via-blue-500 to-sky-500" />
       <div className="pointer-events-none absolute inset-0 [background-image:radial-gradient(circle_at_top_right,rgb(125_211_252/0.35),transparent_55%),radial-gradient(circle_at_bottom_left,rgb(103_232_249/0.25),transparent_55%)]" />
-      <HeroNetwork />
       <div className="relative">
         <p className="inline-flex rounded-full border border-blue-200 bg-white px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-blue-600 shadow-sm">
           {eyebrow}

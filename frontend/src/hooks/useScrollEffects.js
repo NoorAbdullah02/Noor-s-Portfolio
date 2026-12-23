@@ -9,9 +9,13 @@ function loadGsap() {
     let timer;
     new ResizeObserver(() => {
       clearTimeout(timer);
-      timer = setTimeout(() => ScrollTrigger.refresh(), 200);
+      timer = setTimeout(() => ScrollTrigger.refresh(true), 200);
     }).observe(document.body);
     return gsap;
+  }).catch(() => {
+    // These are decorations: carry on without them and try again next time.
+    loading = undefined;
+    return null;
   });
   return loading;
 }
@@ -28,9 +32,11 @@ export default function useScrollEffects(key) {
   useEffect(() => {
     let cancelled = false;
     let media;
+    // Don't even download GSAP for visitors who asked for less motion.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     loadGsap().then((gsap) => {
       const root = ref.current;
-      if (cancelled || !root) return;
+      if (cancelled || !root || !gsap) return;
       media = gsap.matchMedia();
       media.add("(prefers-reduced-motion: no-preference)", () => {
         root.querySelectorAll("[data-draw]").forEach((line) => {

@@ -60,12 +60,12 @@ export default function CaseStudy() {
 
       <Heading>How it works</Heading>
       <div ref={effects} className="relative">
-        {/* The line runs behind the step numbers and grows as you read down. */}
-        <span data-draw aria-hidden="true" className="absolute bottom-8 left-8 top-8 z-10 w-0.5 origin-top bg-gradient-to-b from-blue-500 to-sky-500" />
         <ol className="space-y-3">
         {study.pipeline.map((step, i) => (
-          <li key={step.title} className={`${card} flex gap-4 p-4 transition-[border-color,box-shadow] hover:border-blue-200 hover:shadow-lg hover:shadow-blue-500/10`}>
-            <span data-light className="relative z-20 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary to-primary-2 font-mono text-sm font-bold text-white transition-[filter,transform] duration-500 data-[lit=false]:scale-90 data-[lit=false]:brightness-150 data-[lit=false]:saturate-50">
+          <li key={step.title} className={`${card} relative flex gap-4 p-4 transition-[border-color,box-shadow] hover:border-blue-200 hover:shadow-lg hover:shadow-blue-500/10`}>
+            {/* One piece per gap, so the line ends at the last number however tall the cards are. */}
+            {i < study.pipeline.length - 1 && <span data-draw aria-hidden="true" className="absolute left-[31px] top-8 z-10 h-[calc(100%+0.75rem)] w-0.5 origin-top bg-blue-500" />}
+            <span data-light className="relative z-20 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary to-primary-2 font-mono text-sm font-bold text-white transition-[filter,scale] duration-500 data-[lit=false]:scale-90 data-[lit=false]:brightness-150 data-[lit=false]:saturate-50">
               {i + 1}
             </span>
             <div>

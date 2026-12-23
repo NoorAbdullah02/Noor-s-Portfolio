@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { FiArrowUpRight } from "react-icons/fi";
 import Section, { SectionHeading } from "./Section";
+import PaperVisual from "./PaperVisual";
 import { research } from "../data/portfolioData";
 
 // Only demos anyone can use without signing in.
@@ -11,7 +12,8 @@ export default function LiveDemos() {
   return (
     <Section id="demos" className="!pb-8 sm:!pb-12">
       <SectionHeading eyebrow="Live demos" title="Try My Work" subtitle="Research models you can run yourself, right in the browser" />
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+      {/* Centred, so a last row with one or two demos still looks deliberate. */}
+      <div className="flex flex-wrap justify-center gap-6">
         {demos.map((paper, i) => (
           <motion.article
             key={paper.key}
@@ -19,10 +21,10 @@ export default function LiveDemos() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/15"
+            className="group flex w-full flex-col overflow-hidden md:w-[calc((100%-3rem)/3)] rounded-2xl border border-border bg-white shadow-sm transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/15"
           >
-            <a href={paper.demo} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true" className="block aspect-[5/3] overflow-hidden border-b border-border">
-              <img src={paper.image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+            <a href={paper.demo} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true" className="block border-b border-border">
+              <PaperVisual paper={paper} className="aspect-[5/3]" />
             </a>
             <div className="flex flex-1 flex-col p-5">
               <h3 className="font-bold text-text">{paper.demoTitle}</h3>

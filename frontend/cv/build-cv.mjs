@@ -49,6 +49,16 @@ const section = (title, body) => `
     <h2>${title}</h2>${body}
   </section>`;
 
+// Journal articles and conference papers get their own lists once there are both.
+const journals = research.filter((r) => r.journal);
+const conferences = research.filter((r) => !r.journal);
+const publicationList = (list) => `<ol>${list.map((r) => `
+    <li><b>${esc(r.title)}.</b> ${r.authors && !/et al\.?$/.test(r.authors) ? `${boldName(r.authors)}. ` : ""}<i>${esc(r.cvVenue || r.journal || r.venue)}</i>, ${esc(r.cvType || r.type)} (${/accept/i.test(r.status) ? "accepted" : esc(r.status)}).${[link(r.code, "Code"), link(r.demo, "Demo")].filter(Boolean).map((l) => ` ${l}`).join(" |")}</li>`).join("")}
+  </ol>`;
+const publications = journals.length && conferences.length
+  ? `<h3>Journal Articles</h3>${publicationList(journals)}<h3>Conference Papers</h3>${publicationList(conferences)}`
+  : publicationList(research);
+
 const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -71,9 +81,7 @@ const html = `<!doctype html>
   ${section("Summary", `<p class="summary">${esc(cv.summary)}</p>`)}
   ${section("Education", education.map((e) => `
     <div class="row"><span><b>${esc(e.title)}</b>, ${esc(e.place)}</span><span class="when">${esc(e.time)}</span></div>`).join(""))}
-  ${section("Publications", `<ol>${research.map((r) => `
-    <li><b>${esc(r.title)}.</b> ${r.authors && !/et al\.?$/.test(r.authors) ? `${boldName(r.authors)}. ` : ""}<i>${esc(r.cvVenue || r.venue)}</i>, ${esc(r.cvType || r.type)} (${/accept/i.test(r.status) ? "accepted" : esc(r.status)}).${[link(r.code, "Code"), link(r.demo, "Demo")].filter(Boolean).map((l) => ` ${l}`).join(" |")}</li>`).join("")}
-  </ol>`)}
+  ${section("Publications", publications)}
   ${experience.length ? section("Experience", experience.map((e) => `
     <div class="row"><span><b>${esc(e.title)}</b>, ${esc(e.place)}</span><span class="when">${esc(e.time.replace(/ Experience$/i, ""))}</span></div>`).join("")) : ""}
   ${section("Selected Projects", projects.map((p) => `

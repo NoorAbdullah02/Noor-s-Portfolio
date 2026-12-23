@@ -352,7 +352,7 @@ export const services = [
 export const cv = {
   role: "ML Researcher · Full-Stack Developer · Competitive Programmer",
   summary:
-    `Final-year Information and Communication Engineering student at BAUET with ${countWord(paperCount)} accepted conference papers on medical-data classification. Experienced in building explainable machine-learning models with PyTorch and full-stack applications with React, Node.js and PostgreSQL. ICPC Dhaka Regional contestant.`,
+    `Final-year Information and Communication Engineering student at BAUET with ${countWord(paperCount)} accepted ${research.some((r) => r.journal) ? "research" : "conference"} papers on medical-data classification. Experienced in building explainable machine-learning models with PyTorch and full-stack applications with React, Node.js and PostgreSQL. ICPC Dhaka Regional contestant.`,
   extraFields: ["Algorithms"],
   maxProjects: 5,
   extraProjects: [

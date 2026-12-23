@@ -1,18 +1,20 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { FiArrowRight, FiCheck, FiCopy, FiExternalLink, FiGithub } from "react-icons/fi";
+import { FiArrowRight, FiAward, FiCheck, FiCopy, FiEdit3, FiExternalLink, FiFileText, FiGithub, FiPlay } from "react-icons/fi";
 import PageShell from "../components/PageShell";
 import PaperVisual from "../components/PaperVisual";
 import ResearchContact from "../components/ResearchContact";
 import { profile } from "../data/portfolioData";
-import { research, series, acceptedPapers, isAccepted } from "../data/research";
+import { research, series, acceptedPapers, isAccepted, kindOf, KINDS } from "../data/research";
 import { toBibtex } from "../lib/bibtex";
 
 const linkClass = "inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3.5 py-2 text-xs font-semibold text-text transition-colors hover:border-primary hover:text-primary";
 
 const FILTERS = [
   { id: "all", label: "All", match: () => true },
+  // Journal / Conference tabs appear once there is at least one of each.
+  ...(KINDS.length > 1 ? KINDS.map((kind) => ({ id: kind, label: kind, match: (paper) => kindOf(paper) === kind })) : []),
   ...series.map(({ name }) => ({ id: name, label: name, match: (paper) => paper.series === name })),
 ];
 
@@ -21,6 +23,14 @@ const STATS = [
   { value: series[0].count, label: `at ${series[0].name}` },
   { value: research.filter((p) => p.demo).length, label: "with a live demo" },
   { value: acceptedPapers.filter((p) => p.authors.startsWith(profile.name)).length, label: "as first author" },
+];
+
+// Same order as STATS.
+const STAT_STYLES = [
+  { Icon: FiFileText, tone: "bg-indigo-100 text-indigo-700" },
+  { Icon: FiAward, tone: "bg-violet-100 text-violet-700" },
+  { Icon: FiPlay, tone: "bg-sky-100 text-sky-700" },
+  { Icon: FiEdit3, tone: "bg-amber-100 text-amber-700" },
 ];
 
 const PRACTICES = [
@@ -64,7 +74,7 @@ function Paper({ paper }) {
         <PaperVisual paper={paper} className={paper.image ? "aspect-[5/3]" : "aspect-[5/3] md:aspect-auto md:min-h-52 md:flex-1"} />
         {paper.metric && (
           <p className="flex items-baseline gap-2 border-t border-border px-5 py-3">
-            <strong className="text-2xl font-extrabold text-teal-700">{paper.metric.value}</strong>
+            <strong className="text-2xl font-extrabold text-indigo-700">{paper.metric.value}</strong>
             <span className="text-xs text-muted">{paper.metric.label}</span>
           </p>
         )}
@@ -73,16 +83,17 @@ function Paper({ paper }) {
       <div className="p-5 sm:p-7">
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
           <span className={`rounded-full px-3 py-1 ${isAccepted(paper) ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}`}>{paper.status}</span>
+          <span className="rounded-full bg-indigo-50 px-3 py-1 text-indigo-700">{kindOf(paper)}</span>
           <span className="text-muted">{paper.type}</span>
         </div>
         <h2 className="mt-3 text-lg font-bold leading-snug">{paper.title}</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">{paper.summary}</p>
         <p className="mt-3 text-sm text-muted"><Authors names={paper.authors} /></p>
-        <p className="mt-1 text-sm font-medium text-teal-700">{paper.venue}</p>
+        <p className="mt-1 text-sm font-medium text-indigo-700">{paper.venue}</p>
 
         <div className="mt-5 flex flex-wrap items-center gap-2">
           {paper.caseStudy && (
-            <Link to={`/projects/${paper.caseStudy}`} className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-teal-700 to-indigo-700 px-4 py-2 text-xs font-semibold text-white">
+            <Link to={`/projects/${paper.caseStudy}`} className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2 text-xs font-semibold text-white">
               Case study <FiArrowRight size={13} />
             </Link>
           )}
@@ -120,31 +131,38 @@ export default function Research() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-teal-700 via-cyan-700 to-indigo-700 px-5 py-10 text-center text-white shadow-2xl shadow-cyan-900/20 sm:px-10 sm:py-14"
+        className="relative overflow-hidden rounded-[2rem] border border-indigo-100 bg-gradient-to-br from-indigo-50 via-white to-violet-50 px-5 py-10 text-center shadow-xl shadow-indigo-950/10 sm:px-10 sm:py-14"
       >
-        <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-emerald-300/30 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-28 -left-10 h-72 w-72 rounded-full bg-fuchsia-400/25 blur-3xl" />
-        <div className="pointer-events-none absolute inset-0 opacity-[0.12] [background-image:radial-gradient(#fff_1px,transparent_1px)] [background-size:22px_22px]" />
+        <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-cyan-400 via-indigo-500 to-violet-500" />
+        <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-violet-300/30 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-28 -left-10 h-72 w-72 rounded-full bg-cyan-300/25 blur-3xl" />
+        <div className="pointer-events-none absolute inset-0 opacity-[0.12] [background-image:radial-gradient(#6366f1_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,#000,transparent_75%)]" />
         <div className="relative">
-          <p className="inline-flex rounded-full border border-white/30 bg-white/10 px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-[0.2em]">
+          <p className="inline-flex rounded-full border border-indigo-200 bg-white px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-indigo-600 shadow-sm">
             Publications
           </p>
-          <h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-6xl">Research</h1>
-          <p className="mx-auto mt-4 max-w-xl leading-relaxed text-white/90">
-            Machine learning for medical data, with the focus on explainable models and results that are evaluated honestly.
+          <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-text sm:text-6xl">Research</h1>
+          <p className="mx-auto mt-4 max-w-xl leading-relaxed text-muted">
+            Machine learning for medical data, with the focus on <strong className="font-semibold text-indigo-700">explainable models</strong> and results that are <strong className="font-semibold text-indigo-700">evaluated honestly</strong>.
           </p>
           <dl className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-            {STATS.map((stat) => (
-              <div key={stat.label} className="flex flex-col-reverse rounded-2xl bg-white p-4 shadow-lg shadow-black/10 transition-transform duration-300 hover:-translate-y-1">
-                <dt className="mt-1 text-xs font-medium text-muted">{stat.label}</dt>
-                <dd className="bg-gradient-to-r from-teal-600 to-indigo-600 bg-clip-text text-4xl font-extrabold text-transparent">{stat.value}</dd>
-              </div>
-            ))}
+            {STATS.map((stat, i) => {
+              const { Icon, tone } = STAT_STYLES[i];
+              return (
+                <div key={stat.label} className="flex flex-col items-center rounded-2xl border border-indigo-100 bg-white p-4 shadow-sm transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-indigo-500/10 sm:p-5">
+                  <span aria-hidden="true" className={`grid h-10 w-10 place-items-center rounded-xl ${tone}`}>
+                    <Icon size={18} />
+                  </span>
+                  <dt className="order-last mt-1 text-xs font-medium text-muted">{stat.label}</dt>
+                  <dd className="mt-3 text-4xl font-extrabold leading-none text-text">{stat.value}</dd>
+                </div>
+              );
+            })}
           </dl>
         </div>
       </motion.div>
 
-      <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter by venue">
+      <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter papers">
         {FILTERS.map((f) => (
           <button
             key={f.id}
@@ -152,7 +170,7 @@ export default function Research() {
             onClick={() => setFilter(f.id)}
             aria-pressed={filter === f.id}
             className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-              filter === f.id ? "bg-teal-700 text-white shadow-md shadow-teal-700/25" : "border border-border bg-white text-muted hover:text-text"
+              filter === f.id ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/25" : "border border-border bg-white text-muted hover:text-text"
             }`}
           >
             {f.label} <span className="opacity-60">{research.filter(f.match).length}</span>

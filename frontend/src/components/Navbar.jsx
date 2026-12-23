@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLocation, useNavigate } from "react-router-dom";
 import { FiMenu, FiX, FiDownload, FiFileText } from "react-icons/fi";
 import { profile } from "../data/portfolioData";
 import { openCvPreview } from "../lib/cvPreview";
@@ -18,10 +19,22 @@ const links = [
 ];
 const ids = links.map((l) => l.id);
 
+// Which link to highlight on the standalone pages.
+const pageSection = (path) => {
+  if (path.startsWith("/research")) return "research";
+  if (path.startsWith("/projects/")) return "projects";
+  if (path.startsWith("/cv")) return "";
+  return null;
+};
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const activeId = useScrollSpy(ids);
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const spiedId = useScrollSpy(ids);
+  const page = pageSection(pathname);
+  const activeId = page ?? spiedId;
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 20);
@@ -55,11 +68,13 @@ export default function Navbar() {
 
   const handleClick = (id) => {
     setOpen(false);
-    scrollToSection(id);
+    // The research page is its own destination; other links lead back to the home page.
+    if (page === "research" && id === "research") window.scrollTo({ top: 0, behavior: "smooth" });
+    else if (!scrollToSection(id)) navigate(`/#${id}`);
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header className="fixed inset-x-0 top-0 z-50 print:hidden">
       <div className="mx-auto mt-4 max-w-6xl px-6">
         <motion.nav
           className="flex items-center justify-between rounded-2xl px-5 py-3 transition-[background-color,box-shadow] duration-200"

@@ -1,8 +1,9 @@
-// Add a new paper to the `research` list below. Counts, the home section, the research
+// Add a new paper to the `papers` list below. Counts, the home section, the research
 // page, news, filters, achievements, the CV and the chatbot all follow from this file.
 // See docs/adding-a-paper.md for what each field does.
 
-export const research = [
+// Any order works: the list is sorted newest first below.
+const papers = [
   {
     key: "abdullah2026breastmnist",
     series: "IEEE CSDE 2026",
@@ -83,6 +84,10 @@ export const research = [
   },
 ];
 
+// By acceptance date; papers without one go after the dated papers of the same year.
+const sortKey = (p) => p.acceptedOn || `${p.year}-00-00`;
+export const research = [...papers].sort((a, b) => sortKey(b).localeCompare(sortKey(a)));
+
 export const researchInterests = [
   "Medical image analysis",
   "Explainable AI",
@@ -99,6 +104,10 @@ export const countWord = (n) => WORDS[n] ?? String(n);
 export const isAccepted = (paper) => /^(accepted|published)/i.test(paper.status);
 export const acceptedPapers = research.filter(isAccepted);
 
+// A paper with a "journal" field is a journal article; anything else is a conference paper.
+export const kindOf = (paper) => (paper.journal ? "Journal" : "Conference");
+export const KINDS = ["Journal", "Conference"].filter((kind) => research.some((p) => kindOf(p) === kind));
+
 // Conferences or journals, the one with the most accepted papers first.
 export const series = [...new Set(research.map((p) => p.series))]
   .map((name) => ({ name, count: acceptedPapers.filter((p) => p.series === name).length }))
@@ -106,7 +115,6 @@ export const series = [...new Set(research.map((p) => p.series))]
 
 export const news = research
   .filter((p) => p.acceptedOn)
-  .sort((a, b) => b.acceptedOn.localeCompare(a.acceptedOn))
   .slice(0, 4)
   .map((p) => ({
     date: `${MONTHS[Number(p.acceptedOn.slice(5, 7)) - 1]} ${p.acceptedOn.slice(0, 4)}`,

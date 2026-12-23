@@ -3,7 +3,10 @@ import { Link } from "react-router-dom";
 import { FiArrowRight, FiExternalLink } from "react-icons/fi";
 import Section, { SectionHeading } from "./Section";
 import PaperVisual from "./PaperVisual";
-import { research, researchInterests, news, acceptedPapers } from "../data/research";
+import { research, researchInterests, news, acceptedPapers, kindOf } from "../data/research";
+
+// The home page shows the newest few; the research page lists them all.
+const HOME_COUNT = 4;
 
 export default function ResearchSection() {
   return (
@@ -33,7 +36,7 @@ export default function ResearchSection() {
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {research.map((paper, i) => (
+        {research.slice(0, HOME_COUNT).map((paper, i) => (
           <motion.article
             key={paper.key}
             initial={{ opacity: 0, y: 24 }}
@@ -45,7 +48,7 @@ export default function ResearchSection() {
             <PaperVisual paper={paper} className="aspect-[2/1]" />
             <div className="flex flex-1 flex-col p-5 sm:p-6">
               <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-primary">
-                {paper.series} · {paper.cvType || paper.type}
+                {kindOf(paper)} · {paper.series} · {paper.cvType || paper.type}
               </p>
               <h3 className="mt-2 text-base font-bold leading-snug text-text">{paper.title}</h3>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{paper.summary}</p>
@@ -74,7 +77,7 @@ export default function ResearchSection() {
 
       <div className="mt-12 flex justify-center">
         <Link to="/research" className="inline-flex items-center gap-2.5 rounded-full bg-text px-6 py-3 text-sm font-semibold text-white shadow-sm">
-          Authors, citations and details <FiArrowRight size={15} />
+          {research.length > HOME_COUNT ? `All ${research.length} papers, citations and details` : "Authors, citations and details"} <FiArrowRight size={15} />
         </Link>
       </div>
     </Section>

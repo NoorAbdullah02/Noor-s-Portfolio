@@ -14,7 +14,7 @@ const commands = [
   ...["home", "about", "skills", "research", "projects", "github", "contact"].map((id) => ({
     label: `Go to ${id === "github" ? "GitHub" : id[0].toUpperCase() + id.slice(1)}`,
     Icon: FiArrowRight,
-    run: () => scrollToSection(id),
+    section: id,
   })),
   { label: "All research papers", Icon: FiCode, path: "/research" },
   ...Object.entries(caseStudies).map(([slug, study]) => ({
@@ -74,7 +74,10 @@ export default function CommandMenu() {
     if (!command) return;
     setOpen(false);
     if (command.path) navigate(command.path);
-    else command.run();
+    else if (command.section) {
+      // Off the home page the section isn't there, so go to it.
+      if (!scrollToSection(command.section)) navigate(`/#${command.section}`);
+    } else command.run();
   };
 
   const onKeyDown = (e) => {

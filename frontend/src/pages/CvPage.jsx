@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { FiArrowLeft, FiDownload, FiExternalLink, FiMessageCircle } from "react-icons/fi";
+import SiteNav from "../components/SiteNav";
 import { profile } from "../data/portfolioData";
 
 const PREVIEW_IMAGE = profile.resumeUrl.replace(/\.pdf$/i, ".png");
@@ -14,15 +15,12 @@ export default function CvPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-bg bg-dots px-4 py-8 text-text sm:px-6 sm:py-12">
+    <div className="min-h-screen bg-bg bg-dots px-4 pb-8 pt-28 text-text sm:px-6 sm:pb-12">
+      <SiteNav />
       <div className="mx-auto max-w-3xl">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="mb-6">
           <Link to="/" className="inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-primary">
             <FiArrowLeft size={15} /> Back to portfolio
-          </Link>
-          <Link to="/" className="font-mono text-base font-bold">
-            <span className="text-gradient">&lt;Noor</span>
-            <span className="text-text">.dev/&gt;</span>
           </Link>
         </div>
 

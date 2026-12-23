@@ -15,6 +15,7 @@ const navLinks = [
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
   { id: "qualification", label: "Education" },
+  { id: "research", label: "Research" },
   { id: "projects", label: "Projects" },
   { id: "github", label: "GitHub" },
   { id: "contact", label: "Contact" },

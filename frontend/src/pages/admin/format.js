@@ -47,7 +47,7 @@ export function describeSource(referrer) {
 }
 
 export const SECTION_LABELS = {
-  home: "Home", about: "About", skills: "Skills", qualification: "Education",
+  home: "Home", about: "About", skills: "Skills", qualification: "Education", research: "Research",
   projects: "Projects", github: "GitHub", contact: "Contact",
 };
 

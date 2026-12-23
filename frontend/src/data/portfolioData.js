@@ -164,6 +164,9 @@ export const achievements = [
 export const research = [
   {
     key: "abdullah2026breastmnist",
+    summary: "Three different network families vote on breast-ultrasound images, tested across five random seeds with paired significance tests.",
+    metric: { value: "0.954", label: "mean ROC-AUC" },
+    image: "/images/case-studies/breastmnist-site.webp",
     booktitle: "IEEE Asia-Pacific Conference on Computer Science and Data Engineering (CSDE 2026)",
     caseStudy: "breastmnist-ensemble",
     code: "https://github.com/NoorAbdullah02/BrestMinist",
@@ -176,6 +179,7 @@ export const research = [
   },
   {
     key: "tabassum2026icu",
+    summary: "Explainable ensemble machine learning for predicting mortality among critically ill ICU patients.",
     booktitle: "IEEE Asia-Pacific Conference on Computer Science and Data Engineering (CSDE 2026)",
     title: "An Explainable Ensemble Machine-Learning Framework for Predicting ICU Mortality in Critically Ill Patients",
     venue: "IEEE CSDE 2026",
@@ -185,6 +189,9 @@ export const research = [
   },
   {
     key: "abdullah2026miniddsm",
+    summary: "A two-backbone mammogram ensemble, evaluated so that no patient appears in both training and test data.",
+    metric: { value: "0.891", label: "patient-level ROC-AUC" },
+    image: "/images/case-studies/mini-ddsm-site.webp",
     caseStudy: "mini-ddsm",
     code: "https://github.com/NoorAbdullah02/MINI_DDSM",
     demo: "https://mini-ddsm.vercel.app",
@@ -197,6 +204,9 @@ export const research = [
   },
   {
     key: "abdullah2026gallstone",
+    summary: "Gallstone prediction from clinical and laboratory data, with every preprocessing step kept inside the training folds.",
+    metric: { value: "0.890", label: "outer-fold ROC-AUC" },
+    image: "/images/case-studies/gallstone-site.webp",
     caseStudy: "gallstone-risk",
     code: "https://github.com/NoorAbdullah02/gallstone-risk-study",
     demo: "https://gallstone-risk.onrender.com",

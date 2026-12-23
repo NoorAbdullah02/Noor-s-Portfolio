@@ -1,4 +1,4 @@
-const SECTIONS = ["about", "skills", "projects", "github", "contact"];
+const SECTIONS = ["about", "skills", "research", "projects", "github", "contact"];
 
 // Separates the visible answer from the GOTO / FOLLOWUPS lines the model appends.
 export function parseReply(raw) {

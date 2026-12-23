@@ -11,12 +11,12 @@ import { caseStudies } from "../data/caseStudies";
 const newTab = (url) => window.open(url, "_blank", "noopener,noreferrer");
 
 const commands = [
-  ...["home", "about", "skills", "projects", "github", "contact"].map((id) => ({
+  ...["home", "about", "skills", "research", "projects", "github", "contact"].map((id) => ({
     label: `Go to ${id === "github" ? "GitHub" : id[0].toUpperCase() + id.slice(1)}`,
     Icon: FiArrowRight,
     run: () => scrollToSection(id),
   })),
-  { label: "Research papers", Icon: FiCode, path: "/research" },
+  { label: "All research papers", Icon: FiCode, path: "/research" },
   ...Object.entries(caseStudies).map(([slug, study]) => ({
     label: `Case study: ${study.project}`,
     Icon: FiCode,

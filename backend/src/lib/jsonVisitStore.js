@@ -49,7 +49,7 @@ export function addVisit(entry) {
   return record;
 }
 
-const SECTION_IDS = new Set(["home", "about", "skills", "qualification", "projects", "github", "contact"]);
+const SECTION_IDS = new Set(["home", "about", "skills", "qualification", "research", "projects", "github", "contact"]);
 
 export function updateVisit(id, { geo, addSeconds, sections, summarySent } = {}) {
   const visit = visits.find((v) => v.id === id);

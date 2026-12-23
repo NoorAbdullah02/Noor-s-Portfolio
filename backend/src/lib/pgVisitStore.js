@@ -1,6 +1,6 @@
 import { query } from "./db.js";
 
-const SECTION_IDS = ["home", "about", "skills", "qualification", "projects", "github", "contact"];
+const SECTION_IDS = ["home", "about", "skills", "qualification", "research", "projects", "github", "contact"];
 
 const toVisit = (r) => ({
   id: r.id,

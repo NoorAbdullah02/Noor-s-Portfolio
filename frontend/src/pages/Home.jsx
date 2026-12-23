@@ -7,6 +7,7 @@ import TechMarquee from "../components/TechMarquee";
 import About from "../components/About";
 const Skills = lazy(() => import("../components/Skills"));
 const Timeline = lazy(() => import("../components/Timeline"));
+const ResearchSection = lazy(() => import("../components/ResearchSection"));
 const FeaturedProjects = lazy(() => import("../components/FeaturedProjects"));
 const GithubProjects = lazy(() => import("../components/GithubProjects"));
 const Contact = lazy(() => import("../components/Contact"));
@@ -38,6 +39,7 @@ export default function Home() {
       <Suspense fallback={null}>
         <Skills />
         <Timeline />
+        <ResearchSection />
         <FeaturedProjects />
         <GithubProjects />
         <Contact />

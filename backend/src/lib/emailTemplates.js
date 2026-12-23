@@ -184,7 +184,7 @@ export function visitNotificationEmail(record, { known = null, visitCount = 0 } 
 }
 
 const SECTION_LABELS = {
-  home: "Home", about: "About", skills: "Skills", qualification: "Education & Achievements",
+  home: "Home", about: "About", skills: "Skills", qualification: "Education & Achievements", research: "Research",
   projects: "Projects", github: "GitHub", contact: "Contact",
 };
 

@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { pingVisit, sendVisitActivity } from "../lib/api";
 import { getVisitorId } from "../lib/visitorId";
 
-const SECTIONS = ["home", "about", "skills", "qualification", "projects", "github", "contact"];
+const SECTIONS = ["home", "about", "skills", "qualification", "research", "projects", "github", "contact"];
 
 const store = {
   get(key) {

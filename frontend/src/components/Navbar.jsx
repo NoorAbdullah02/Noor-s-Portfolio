@@ -11,6 +11,7 @@ const links = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
+  { id: "research", label: "Research" },
   { id: "projects", label: "Projects" },
   { id: "github", label: "GitHub" },
   { id: "contact", label: "Contact" },
@@ -85,7 +86,7 @@ export default function Navbar() {
               <li key={link.id}>
                 <button
                   onClick={() => handleClick(link.id)}
-                  className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                  className={`relative rounded-full px-3 py-2 text-sm xl:px-4 font-medium transition-colors ${
                     activeId === link.id ? "text-on-accent" : "text-muted hover:text-text"
                   }`}
                 >

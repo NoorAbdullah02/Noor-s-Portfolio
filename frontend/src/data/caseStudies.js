@@ -43,7 +43,7 @@ export const caseStudies = {
     pipeline: [
       { title: "Input", text: "224×224 BreastMNIST images: 546 train, 78 validation, 156 test" },
       { title: "Three backbones", text: "ConvNeXt-Tiny, EfficientNetV2-S and Swin-Tiny, trained with MixUp" },
-      { title: "Test-time augmentation", text: "Each model sees the image and its horizontal flip" },
+      { title: "Test-time augmentation", text: "Each model sees four views: original, horizontal flip, vertical flip and a 90° rotation" },
       { title: "Soft voting", text: "The three probabilities are averaged with equal weight" },
     ],
     table: {
@@ -67,6 +67,87 @@ export const caseStudies = {
         "Its accuracy lead is not statistically significant (McNemar tests with Holm correction)",
         "Sensitivity to malignant cases is well below specificity",
         "Tested on one benchmark only. This is a research result, not a diagnostic tool",
+      ],
+    },
+  },
+
+  "mini-ddsm": {
+    project: "Mini-DDSM Mammography Ensemble",
+    lead: "A two-backbone ensemble for breast-cancer classification on mammograms, evaluated so that no patient appears in both training and test data.",
+    facts: [
+      { value: "0.891", label: "ROC-AUC, patient level" },
+      { value: "2,417", label: "patient groups, 9,684 mammograms" },
+      { value: "0", label: "patient groups shared between train and test" },
+    ],
+    problem:
+      "Mini-DDSM holds several views per patient. If they are split between training and test sets, the model is partly tested on people it has already seen, and the score looks better than it should.",
+    pipeline: [
+      { title: "Audit", text: "Resolve patient IDs reused across classes and check for byte-identical images" },
+      { title: "Preprocessing", text: "Otsu tissue mask, crop to the breast and resize to 512×512" },
+      { title: "Two backbones", text: "EfficientNet-B4 and ConvNeXtV2-Tiny, each with four-view test-time augmentation" },
+      { title: "Fusion", text: "Scores are averaged per patient, then across the two models with equal weight" },
+    ],
+    table: {
+      caption: "Patient level, mean of three seeds, threshold 0.5",
+      head: ["Model", "ROC-AUC", "PR-AUC", "Sensitivity", "Specificity"],
+      rows: [
+        ["Equal-average ensemble", "0.8912", "0.8304", "61.88%", "92.64%"],
+        ["EfficientNet-B4", "0.8820", "0.8198", "65.15%", "89.92%"],
+        ["ConvNeXtV2-Tiny", "0.8572", "0.7821", "55.17%", "91.15%"],
+      ],
+    },
+    figures: [
+      { src: "/images/case-studies/mini-ddsm-pipeline.webp", width: 1400, height: 543, caption: "Inference workflow from the paper" },
+      { src: "/images/case-studies/mini-ddsm-site.webp", width: 900, height: 540, caption: "The companion website with the in-browser demo" },
+    ],
+    highlights: {
+      title: "What the numbers do and don't say",
+      items: [
+        "At threshold 0.5 the ensemble misses many cancers; a threshold chosen on training data raises sensitivity to 78.75%",
+        "EfficientNet-B4 alone is more sensitive than the ensemble at 0.5",
+        "Platt scaling lowers the expected calibration error from 0.0745 to 0.0230",
+        "Tested on one scanned-film dataset only. This is a research result, not a diagnostic tool",
+      ],
+    },
+  },
+
+  "gallstone-risk": {
+    project: "Gallstone Risk Study",
+    lead: "Predicting gallstone disease from clinical and laboratory data, with every preprocessing step kept inside the training folds.",
+    facts: [
+      { value: "0.890", label: "mean outer-fold ROC-AUC" },
+      { value: "81.98%", label: "mean outer-fold accuracy" },
+      { value: "319", label: "patients, 38 features" },
+    ],
+    problem:
+      "On a small clinical dataset, fitting imputation, clipping, scaling or feature selection on all the data before cross-validation makes the model look better than it is.",
+    pipeline: [
+      { title: "Data", text: "UCI Gallstone dataset: 319 patients, 38 clinical and laboratory features" },
+      { title: "Fold-local preprocessing", text: "Feature engineering, clipping, imputation, scaling and selection fit on training data only" },
+      { title: "Nested cross-validation", text: "10 outer folds from two seeds; 18 candidate configurations chosen by 3-fold inner validation" },
+      { title: "App", text: "FastAPI backend and Next.js dashboard with an interactive predictor" },
+    ],
+    table: {
+      caption: "Mean over 10 held-out outer folds, regularized logistic regression (C=0.1)",
+      head: ["Metric", "Value"],
+      rows: [
+        ["ROC-AUC", "0.8897 ± 0.0473"],
+        ["Accuracy", "81.98%"],
+        ["Sensitivity", "77.22%"],
+        ["Specificity", "86.96%"],
+        ["Brier score", "0.1252"],
+      ],
+    },
+    figures: [
+      { src: "/images/case-studies/gallstone-roc.webp", width: 1400, height: 1167, caption: "ROC curve, seed 42" },
+      { src: "/images/case-studies/gallstone-calibration.webp", width: 1400, height: 1167, caption: "Calibration, seed 42" },
+    ],
+    highlights: {
+      title: "What the numbers do and don't say",
+      items: [
+        "Logistic regression was selected in all 10 outer folds, over SVM and tree ensembles",
+        "The dataset had been examined before, so these results are exploratory rather than confirmatory",
+        "Not externally validated, and not for diagnosis",
       ],
     },
   },

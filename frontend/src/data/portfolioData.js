@@ -172,7 +172,7 @@ export const research = [
     venue: "IEEE CSDE 2026",
     type: "Full Research Paper",
     status: "Accepted (September 3, 2026)",
-    authors: "Sheikh Noor Abdullah, Mehejabin Tabassum Lamia, Mysha Ibnat Mourin, Farah Ulfat Urmi, A.B.M. Kabir Hossain, Md. Rashed Nizam",
+    authors: "Sheikh Noor Abdullah, Farah Ulfat Urmi, Mysha Ibnat Mourin, Mehejabin Tabassum Lamia, Md. Rashed Nizam, A.B.M. Kabir Hossain",
   },
   {
     key: "tabassum2026icu",
@@ -185,6 +185,9 @@ export const research = [
   },
   {
     key: "abdullah2026miniddsm",
+    caseStudy: "mini-ddsm",
+    code: "https://github.com/NoorAbdullah02/MINI_DDSM",
+    demo: "https://mini-ddsm.vercel.app",
     booktitle: "IEEE Asia-Pacific Conference on Computer Science and Data Engineering (CSDE 2026)",
     title: "Multi-Backbone Ensemble Learning for Robust Breast Cancer Classification on the Mini-DDSM Mammography Dataset",
     venue: "IEEE CSDE 2026",
@@ -194,12 +197,15 @@ export const research = [
   },
   {
     key: "abdullah2026gallstone",
+    caseStudy: "gallstone-risk",
+    code: "https://github.com/NoorAbdullah02/gallstone-risk-study",
+    demo: "https://gallstone-risk.onrender.com",
     booktitle: "2nd International Student Research Conference (ISRC 2026)",
     title: "Predicting Gallstone Disease from Clinical and Laboratory Data: A Leakage-Aware Machine Learning Evaluation",
     venue: "2nd International Student Research Conference (ISRC 2026), Dhaka University Research Society",
     type: "Poster Presentation — Track 1: Computer Science, AI & Data Science",
     status: "Accepted",
-    authors: "Sheikh Noor Abdullah et al.",
+    authors: "Sheikh Noor Abdullah, Mabsurah Ahad Roja",
     cvVenue: "ISRC 2026, Dhaka University Research Society",
     cvType: "Poster Presentation",
   },
@@ -245,9 +251,7 @@ export const featuredProjects = [
     description:
       "IEEE CSDE 2026 paper, shipped as a working demo: an ensemble of deep models with test-time augmentation for breast-ultrasound classification, with a live interface for uploading a scan and reading the prediction.",
     tags: ["PyTorch", "Medical Imaging", "Ensemble", "Research"],
-    image: null,
-    icon: "activity",
-    color: ["#ec4899", "#8b5cf6"],
+    image: "/images/case-studies/breastmnist-site.webp",
     github: "https://github.com/NoorAbdullah02/BrestMinist",
     demo: "https://breastmnist-csde2026.vercel.app",
     cv: {
@@ -256,6 +260,24 @@ export const featuredProjects = [
       summary: "Ensemble deep learning with test-time augmentation for breast-ultrasound classification (IEEE CSDE 2026), deployed as a live demo.",
       order: 0,
     },
+  },
+  {
+    title: "Mini-DDSM Mammography Ensemble",
+    description:
+      "IEEE CSDE 2026 paper with a browser demo: EfficientNet-B4 and ConvNeXtV2-Tiny classify mammograms with patient-grouped evaluation, reaching 0.891 ROC-AUC. Both models run on the visitor's own device through ONNX Runtime Web.",
+    tags: ["PyTorch", "ONNX Runtime Web", "Mammography", "Research"],
+    image: "/images/case-studies/mini-ddsm-site.webp",
+    github: "https://github.com/NoorAbdullah02/MINI_DDSM",
+    demo: "https://mini-ddsm.vercel.app",
+  },
+  {
+    title: "Gallstone Risk Study",
+    description:
+      "ISRC 2026 poster with a live web app: regularized logistic regression on 38 clinical and laboratory features, evaluated with leakage-aware nested cross-validation (0.890 ROC-AUC). Includes an interactive risk predictor for research demonstration.",
+    tags: ["scikit-learn", "FastAPI", "Next.js", "Research"],
+    image: "/images/case-studies/gallstone-site.webp",
+    github: "https://github.com/NoorAbdullah02/gallstone-risk-study",
+    demo: "https://gallstone-risk.onrender.com",
   },
   {
     title: "XAI-MedCrossNet++ (Breast Cancer Classification)",

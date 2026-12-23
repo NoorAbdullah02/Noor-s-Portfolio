@@ -266,8 +266,8 @@ export default function Hero() {
                 <FiBookOpen size={14} />
               </span>
               <span className="min-w-0 text-left leading-tight">
-                <span className="block truncate text-xs font-bold text-text">{series[0].name}</span>
-                <span className="block truncate text-[10px] text-muted">{series[0].count} Papers Accepted</span>
+                <span className="block text-xs font-bold text-text">{series[0].name}</span>
+                <span className="block text-[10px] text-muted">{series[0].count} Papers Accepted</span>
               </span>
             </motion.div>
 

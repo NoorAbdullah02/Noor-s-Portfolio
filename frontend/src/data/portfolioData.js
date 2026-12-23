@@ -34,7 +34,7 @@ export const profile = {
   email: "sheikhnoorabdullah02@gmail.com",
   altEmail: "noor50abdullah@gmail.com",
   phones: ["01748269350", "01518750221"],
-  avatar: "/images/MainPhoto.webp",
+  avatar: "/images/portrait-formal.webp",
   aboutImage: "/images/main.webp",
   resumeUrl: "/Sheikh-Noor-Abdullah-CV.pdf",
   social: {

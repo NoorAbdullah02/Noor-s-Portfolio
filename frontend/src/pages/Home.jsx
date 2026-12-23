@@ -1,4 +1,4 @@
-import { Suspense, lazy } from "react";
+import { Suspense, lazy, useEffect } from "react";
 import Navbar from "../components/Navbar";
 import Preloader from "../components/Preloader";
 import ScrollProgress from "../components/ScrollProgress";
@@ -13,6 +13,7 @@ const FeaturedProjects = lazy(() => import("../components/FeaturedProjects"));
 const GithubProjects = lazy(() => import("../components/GithubProjects"));
 const Contact = lazy(() => import("../components/Contact"));
 const Footer = lazy(() => import("../components/Footer"));
+import { profile } from "../data/portfolioData";
 import useVisitNotifier from "../hooks/useVisitNotifier";
 const ChatWidget = lazy(() => import("../components/ChatWidget"));
 const CursorGlow = lazy(() => import("../components/CursorGlow"));
@@ -21,6 +22,11 @@ const CommandMenu = lazy(() => import("../components/CommandMenu"));
 
 export default function Home() {
   useVisitNotifier();
+
+  // Other pages change the title; coming back here has to set it again.
+  useEffect(() => {
+    document.title = `${profile.name} — ML Researcher & Full-Stack Developer`;
+  }, []);
 
   return (
     <div className="prose-justify min-h-screen bg-bg text-text">

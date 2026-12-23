@@ -135,6 +135,9 @@ if (hasClientBuild) {
     .then((render) => { renderPage = render; })
     .catch((err) => console.error("Per-page meta tags unavailable:", err.message));
 
+  // A file that an older deploy had is gone: say so, rather than answering with the page.
+  app.use("/assets", (req, res) => res.status(404).set("Cache-Control", "no-store").type("txt").send("Not found"));
+
   app.get(/^(?!\/api).*/, (req, res) => {
     res.set("Cache-Control", "no-cache");
     const html = renderPage(req.path);

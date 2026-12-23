@@ -29,43 +29,6 @@ function Lead() {
   );
 }
 
-function Portrait() {
-  const current = education[0];
-  return (
-    <motion.div {...fadeUp(0)} className="relative mx-auto w-full max-w-sm pb-10 sm:pb-8 lg:max-w-none">
-      <div className="absolute -inset-6 rounded-[3rem] bg-gradient-to-br from-primary/20 via-primary-2/15 to-accent/15 blur-2xl" />
-      <div className="relative rounded-[2rem] bg-gradient-to-br from-primary via-primary-2 to-accent p-[1.5px] shadow-2xl shadow-primary/15">
-        <div className="overflow-hidden rounded-[calc(2rem-1.5px)] bg-white p-2.5">
-          <img
-            src={profile.aboutImage}
-            alt={profile.name}
-            loading="lazy"
-            decoding="async"
-            className="aspect-[4/5] w-full rounded-[1.6rem] object-cover object-top"
-          />
-        </div>
-      </div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7, delay: 0.3, ease: EASE }}
-        className="glass-solid absolute inset-x-4 -bottom-2 sm:inset-x-8 sm:bottom-0 flex items-center gap-3 rounded-2xl p-3 sm:p-3.5 shadow-xl shadow-primary/10"
-      >
-        <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary-2 text-white">
-          <FiBookOpen size={17} />
-        </span>
-        <span className="min-w-0 leading-tight">
-          <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">Currently studying</span>
-          <span className="mt-0.5 block truncate text-sm font-semibold text-text">B.Sc. in ICE · BAUET</span>
-          <span className="block text-[11px] text-muted">{current.time}</span>
-        </span>
-      </motion.div>
-    </motion.div>
-  );
-}
-
 function Stat({ value, label, index }) {
   const [inView, setInView] = useState(false);
   const count = useCountUp(value, 1400, inView);
@@ -90,6 +53,7 @@ function Stat({ value, label, index }) {
 export default function About() {
   const infoRows = [
     { icon: FiUser, label: "Name", value: profile.name },
+    { icon: FiBookOpen, label: "Currently studying", value: `B.Sc. in ICE · BAUET (${education[0].time})` },
     { icon: FiMapPin, label: "Location", value: profile.location },
     { icon: FiMail, label: "Email", value: profile.email, href: `mailto:${profile.email}` },
   ];
@@ -98,9 +62,8 @@ export default function About() {
     <Section id="about">
       <SectionHeading eyebrow="About Me" title="Who I Am" subtitle="A quick look at my background" />
 
-      <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-        <Portrait />
-
+      {/* No photo here: the one at the top of the page is enough. */}
+      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14">
         <div className="min-w-0">
           <Lead />
 
@@ -118,37 +81,37 @@ export default function About() {
               </li>
             ))}
           </motion.ul>
-
-          <motion.ul
-            {...fadeUp(0.26)}
-            className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2"
-          >
-            {infoRows.map(({ icon: Icon, label, value, href }) => {
-              const content = (
-                <>
-                  <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
-                    <Icon size={11} className="text-primary" /> {label}
-                  </span>
-                  <span className={`mt-1 block font-medium text-text [overflow-wrap:anywhere] ${value.length > 24 ? "text-[13px]" : "text-sm"}`}>
-                    {value}
-                  </span>
-                </>
-              );
-              return (
-                <li key={label} className="min-w-0 bg-bg">
-                  {href ? (
-                    <a href={href} title={value} className="group relative block px-5 py-4 transition-colors hover:bg-primary/[0.03]">
-                      {content}
-                      <FiArrowUpRight size={14} className="absolute right-4 top-4 text-muted opacity-0 transition-opacity group-hover:opacity-100" />
-                    </a>
-                  ) : (
-                    <div className="px-5 py-4">{content}</div>
-                  )}
-                </li>
-              );
-            })}
-          </motion.ul>
         </div>
+
+        <motion.ul
+          {...fadeUp(0.26)}
+          className="grid min-w-0 grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border shadow-sm sm:grid-cols-2 lg:grid-cols-1"
+        >
+          {infoRows.map(({ icon: Icon, label, value, href }) => {
+            const content = (
+              <>
+                <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
+                  <Icon size={11} className="text-primary" /> {label}
+                </span>
+                <span className={`mt-1 block font-medium text-text [overflow-wrap:anywhere] ${value.length > 24 ? "text-[13px]" : "text-sm"}`}>
+                  {value}
+                </span>
+              </>
+            );
+            return (
+              <li key={label} className="min-w-0 bg-bg">
+                {href ? (
+                  <a href={href} title={value} className="group relative block px-5 py-4 transition-colors hover:bg-primary/[0.03]">
+                    {content}
+                    <FiArrowUpRight size={14} className="absolute right-4 top-4 text-muted opacity-0 transition-opacity group-hover:opacity-100" />
+                  </a>
+                ) : (
+                  <div className="px-5 py-4">{content}</div>
+                )}
+              </li>
+            );
+          })}
+        </motion.ul>
       </div>
 
       <motion.div

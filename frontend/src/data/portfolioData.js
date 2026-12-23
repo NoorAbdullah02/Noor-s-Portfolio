@@ -39,13 +39,6 @@ export const profile = {
   githubUsername: "NoorAbdullah02",
 };
 
-export const stats = [
-  { label: "Research Papers", value: 4 },
-  { label: "Projects Shipped", value: 6 },
-  { label: "Years of Learning", value: 4 },
-  { label: "Core Technologies", value: 12 },
-];
-
 // No percentage bars — a skill is either something I use to ship, or it isn't.
 export const skills = [
   { name: "C++", category: "language" },
@@ -224,6 +217,7 @@ export const research = [
 export const featuredProjects = [
   {
     title: "Noor Drive — Personal Cloud Vault",
+    category: "software",
     description:
       "Cross-platform cloud storage with zero server disk usage: a Next.js 15 web app, a Flutter Android client and desktop builds, all storing files through Telegram MTProto. Live in production on a custom domain with 70+ releases.",
     tags: ["Next.js 15", "Flutter", "Telegram MTProto", "PostgreSQL"],
@@ -241,6 +235,7 @@ export const featuredProjects = [
   },
   {
     title: "AISMS — AI Student Management System",
+    category: "software",
     description:
       "Full-stack university management monorepo with role-based portals for admins, faculty and students — attendance and grade automation, fee accounting in BDT, and dual-AI predictive analytics over WebSockets.",
     tags: ["React 19", "Express", "Neon PostgreSQL", "Three.js"],
@@ -258,6 +253,7 @@ export const featuredProjects = [
   },
   {
     title: "BreastMNIST Ensemble Classifier",
+    category: "research",
     description:
       "IEEE CSDE 2026 paper, shipped as a working demo: an ensemble of deep models with test-time augmentation for breast-ultrasound classification, with a live interface for uploading a scan and reading the prediction.",
     tags: ["PyTorch", "Medical Imaging", "Ensemble", "Research"],
@@ -273,6 +269,7 @@ export const featuredProjects = [
   },
   {
     title: "Mini-DDSM Mammography Ensemble",
+    category: "research",
     description:
       "IEEE CSDE 2026 paper with a browser demo: EfficientNet-B4 and ConvNeXtV2-Tiny classify mammograms with patient-grouped evaluation, reaching 0.891 ROC-AUC. Both models run on the visitor's own device through ONNX Runtime Web.",
     tags: ["PyTorch", "ONNX Runtime Web", "Mammography", "Research"],
@@ -282,6 +279,7 @@ export const featuredProjects = [
   },
   {
     title: "Gallstone Risk Study",
+    category: "research",
     description:
       "ISRC 2026 poster with a live web app: regularized logistic regression on 38 clinical and laboratory features, evaluated with leakage-aware nested cross-validation (0.890 ROC-AUC). Includes an interactive risk predictor for research demonstration.",
     tags: ["scikit-learn", "FastAPI", "Next.js", "Research"],
@@ -291,6 +289,7 @@ export const featuredProjects = [
   },
   {
     title: "XAI-MedCrossNet++ (Breast Cancer Classification)",
+    category: "research",
     description:
       "Tri-modal deep learning framework for breast cancer screening on the VinDr-Mammo dataset — fuses 512×512 mammography images, 107 PyRadiomics features and clinical metadata via a multi-head cross-attention mechanism, with Grad-CAM++ heatmaps and SHAP for explainability.",
     tags: ["PyTorch", "Deep Learning", "Medical Imaging", "XAI"],
@@ -308,6 +307,7 @@ export const featuredProjects = [
   },
   {
     title: "Plant Disease Recognition Across Three Datasets",
+    category: "research",
     description:
       "Cross-domain generalization study: a ConvNeXt-Small trained jointly on three leaf-disease datasets (43 classes) and evaluated on laboratory, orchard and coffee-farm images — 99.33% Macro-F1 in-domain and 91.55% on an unseen coffee dataset, across 230 documented training runs.",
     tags: ["PyTorch", "Computer Vision", "ConvNeXt", "Research"],
@@ -325,6 +325,7 @@ export const featuredProjects = [
   },
   {
     title: "AI Cyber Attack Prediction Engine",
+    category: "software",
     description:
       "End-to-end machine-learning pipeline and security dashboard for network-traffic threat analysis. An XGBoost model scores risk and classifies traffic flows as high- or low-risk, served through a FastAPI backend with a React monitoring dashboard.",
     tags: ["Python", "XGBoost", "FastAPI", "Cyber Security"],
@@ -342,6 +343,7 @@ export const featuredProjects = [
   },
   {
     title: "City Traffic Management System 🚦",
+    category: "software",
     description:
       "Simulates city traffic incidents using graph-based data structures for intersections and roads. Implements Dijkstra's algorithm and BFS for shortest-path routing, real-time congestion analysis and dynamic incident handling.",
     tags: ["Python", "Dijkstra", "BFS", "Graphs"],
@@ -352,6 +354,7 @@ export const featuredProjects = [
   },
   {
     title: "DIY Handheld Gaming Console",
+    category: "hardware",
     description:
       "A DIY handheld console built around an ATmega328P microcontroller, an I2C OLED display and tactile push buttons, all assembled on a perfboard. Game logic written in C via the Arduino IDE, mimicking retro side-scrollers like Flappy Bird.",
     tags: ["C", "Arduino", "Embedded", "OLED"],
@@ -361,6 +364,7 @@ export const featuredProjects = [
   },
   {
     title: "Elegant Calculator (Python + Tkinter)",
+    category: "software",
     description:
       "My first Python application, built with the Tkinter GUI library. Supports arithmetic operations, squares, percentages, constants like π, plus Clear-All and Undo utilities — wrapped in a sleek, modern interface.",
     tags: ["Python", "Tkinter", "GUI"],
@@ -368,6 +372,13 @@ export const featuredProjects = [
     github: "https://github.com/NoorAbdullah02/1st-project/tree/main/Calculato_Project",
     demo: null,
   },
+];
+
+export const stats = [
+  { label: "Research Papers", value: 4 },
+  { label: "Projects Built", value: featuredProjects.length },
+  { label: "Years of Learning", value: 4 },
+  { label: "Core Technologies", value: 12 },
 ];
 
 export const services = [

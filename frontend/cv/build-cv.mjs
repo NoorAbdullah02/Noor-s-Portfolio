@@ -72,7 +72,7 @@ const html = `<!doctype html>
   ${section("Education", education.map((e) => `
     <div class="row"><span><b>${esc(e.title)}</b>, ${esc(e.place)}</span><span class="when">${esc(e.time)}</span></div>`).join(""))}
   ${section("Publications", `<ol>${research.map((r) => `
-    <li><b>${esc(r.title)}.</b> ${r.authors && !/et al\.?$/.test(r.authors) ? `${boldName(r.authors)}. ` : ""}<i>${esc(r.cvVenue || r.venue)}</i>, ${esc(r.cvType || r.type)} (${/accept/i.test(r.status) ? "accepted" : esc(r.status)}).</li>`).join("")}
+    <li><b>${esc(r.title)}.</b> ${r.authors && !/et al\.?$/.test(r.authors) ? `${boldName(r.authors)}. ` : ""}<i>${esc(r.cvVenue || r.venue)}</i>, ${esc(r.cvType || r.type)} (${/accept/i.test(r.status) ? "accepted" : esc(r.status)}).${[link(r.code, "Code"), link(r.demo, "Demo")].filter(Boolean).map((l) => ` ${l}`).join(" |")}</li>`).join("")}
   </ol>`)}
   ${experience.length ? section("Experience", experience.map((e) => `
     <div class="row"><span><b>${esc(e.title)}</b>, ${esc(e.place)}</span><span class="when">${esc(e.time.replace(/ Experience$/i, ""))}</span></div>`).join("")) : ""}

@@ -77,7 +77,7 @@ function FeaturedAchievement({ a }) {
   );
 }
 
-function AchievementCard({ a, index }) {
+function AchievementCard({ a, index, className = "" }) {
   const Icon = ACHIEVEMENT_ICONS[a.icon] || FiAward;
   const [c1, c2] = a.color || ["#4f46e5", "#9333ea"];
   return (
@@ -87,7 +87,7 @@ function AchievementCard({ a, index }) {
       viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: 0.6, delay: index * 0.07, ease: EASE }}
       onPointerMove={trackSpotlight}
-      className="spotlight group flex flex-col rounded-3xl border border-border bg-white/80 p-6 shadow-sm transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10"
+      className={`spotlight group flex flex-col rounded-3xl border border-border bg-white/80 p-6 shadow-sm transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10 ${className}`}
     >
       <span
         className="mb-5 flex h-11 w-11 items-center justify-center rounded-2xl text-white"
@@ -105,6 +105,10 @@ export default function Timeline() {
   const featured = achievements.find((a) => a.image);
   const rest = achievements.filter((a) => a !== featured);
   const hasExperience = experience.length > 0;
+  // The last card stretches over whatever is left of its row, so none sits alone beside empty space.
+  const smLeft = rest.length % 2;
+  const lgLeft = (rest.length + (featured ? 4 : 0)) % 3;
+  const lastSpan = `${smLeft ? "sm:col-span-2" : ""} ${["lg:col-span-1", "lg:col-span-3", "lg:col-span-2"][lgLeft]}`;
 
   return (
     <Section id="qualification">
@@ -124,7 +128,9 @@ export default function Timeline() {
           <SectionHeading eyebrow="Achievements" title="Milestones" subtitle="Competitions, research and recognition" />
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {featured && <FeaturedAchievement a={featured} />}
-            {rest.map((a, i) => <AchievementCard key={a.title} a={a} index={i} />)}
+            {rest.map((a, i) => (
+              <AchievementCard key={a.title} a={a} index={i} className={i === rest.length - 1 ? lastSpan : ""} />
+            ))}
           </div>
         </div>
       )}

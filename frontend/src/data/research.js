@@ -84,6 +84,13 @@ const papers = [
   },
 ];
 
+// How the studies are evaluated, shown on the home and research pages.
+export const PRACTICES = [
+  { title: "No leakage", text: "Patients are grouped in Mini-DDSM, and preprocessing stays inside training folds in the gallstone study." },
+  { title: "More than one run", text: "BreastMNIST is reported over five seeds and Mini-DDSM over three, with the spread shown." },
+  { title: "Honest limits", text: "Where a gain is not statistically significant or a result is exploratory, the page says so." },
+];
+
 // By acceptance date; papers without one go after the dated papers of the same year.
 const sortKey = (p) => p.acceptedOn || `${p.year}-00-00`;
 export const research = [...papers].sort((a, b) => sortKey(b).localeCompare(sortKey(a)));
@@ -103,6 +110,7 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 export const countWord = (n) => WORDS[n] ?? String(n);
 export const isAccepted = (paper) => /^(accepted|published)/i.test(paper.status);
 export const acceptedPapers = research.filter(isAccepted);
+export const isFirstAuthor = (paper) => paper.authors.startsWith("Sheikh Noor Abdullah");
 
 // A paper with a "journal" field is a journal article; anything else is a conference paper.
 export const kindOf = (paper) => (paper.journal ? "Journal" : "Conference");

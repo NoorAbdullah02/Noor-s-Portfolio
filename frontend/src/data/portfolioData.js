@@ -1,4 +1,4 @@
-import { research, series, acceptedPapers, countWord } from "./research.js";
+import { research, series, acceptedPapers, countWord, isFirstAuthor } from "./research.js";
 
 export { research };
 
@@ -315,9 +315,9 @@ export const featuredProjects = [
 
 export const stats = [
   { label: "Research Papers", value: paperCount },
+  { label: "As First Author", value: acceptedPapers.filter(isFirstAuthor).length },
+  { label: "Live Research Demos", value: research.filter((p) => p.demo).length },
   { label: "Projects Built", value: featuredProjects.length },
-  { label: "Years of Learning", value: 4 },
-  { label: "Core Technologies", value: 12 },
 ];
 
 export const services = [

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { FiArrowRight, FiExternalLink } from "react-icons/fi";
 import Section, { SectionHeading } from "./Section";
 import PaperVisual from "./PaperVisual";
-import { research, researchInterests, news, acceptedPapers, kindOf } from "../data/research";
+import { research, researchInterests, news, acceptedPapers, kindOf, isFirstAuthor, PRACTICES } from "../data/research";
 
 // The home page shows the newest few; the research page lists them all.
 const HOME_COUNT = 4;
@@ -49,6 +49,7 @@ export default function ResearchSection() {
             <div className="flex flex-1 flex-col p-5 sm:p-6">
               <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-primary">
                 {kindOf(paper)} · {paper.series} · {paper.cvType || paper.type}
+                {isFirstAuthor(paper) && <span className="ml-2 inline-block rounded-full bg-amber-50 px-2 py-0.5 normal-case tracking-normal text-amber-800">First author</span>}
               </p>
               <h3 className="mt-2 text-base font-bold leading-snug text-text">{paper.title}</h3>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{paper.summary}</p>
@@ -76,6 +77,19 @@ export default function ResearchSection() {
           </motion.article>
         ))}
       </div>
+
+      <h3 className="mt-14 text-center text-xl font-bold text-text">How I evaluate</h3>
+      <ol className="mt-5 grid gap-4 sm:grid-cols-3">
+        {PRACTICES.map((item, i) => (
+          <li key={item.title} className="rounded-2xl border border-border bg-white/90 p-5">
+            <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 font-mono text-sm font-bold text-blue-600">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <h4 className="mt-3 text-sm font-bold text-text">{item.title}</h4>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
+          </li>
+        ))}
+      </ol>
 
       <div className="mt-12 flex justify-center">
         <Link to="/research" className="inline-flex items-center gap-2.5 rounded-full bg-text px-6 py-3 text-sm font-semibold text-white shadow-sm">

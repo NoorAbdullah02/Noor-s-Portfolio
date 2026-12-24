@@ -7,7 +7,7 @@ import PaperVisual from "../components/PaperVisual";
 import useScrollEffects from "../hooks/useScrollEffects";
 import ResearchContact from "../components/ResearchContact";
 import { profile } from "../data/portfolioData";
-import { research, series, acceptedPapers, isAccepted, kindOf, KINDS } from "../data/research";
+import { research, series, acceptedPapers, isAccepted, isFirstAuthor, kindOf, KINDS, PRACTICES } from "../data/research";
 import { toBibtex } from "../lib/bibtex";
 
 const linkClass = "inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3.5 py-2 text-xs font-semibold text-text transition-colors hover:border-primary hover:text-primary";
@@ -23,7 +23,7 @@ const STATS = [
   { value: acceptedPapers.length, label: "accepted papers" },
   { value: series[0].count, label: `at ${series[0].name}` },
   { value: research.filter((p) => p.demo).length, label: "with a live demo" },
-  { value: acceptedPapers.filter((p) => p.authors.startsWith(profile.name)).length, label: "as first author" },
+  { value: acceptedPapers.filter(isFirstAuthor).length, label: "as first author" },
 ];
 
 // Same order as STATS.
@@ -32,12 +32,6 @@ const STAT_STYLES = [
   { Icon: FiAward, tone: "bg-sky-100 text-sky-700" },
   { Icon: FiPlay, tone: "bg-sky-100 text-sky-700" },
   { Icon: FiEdit3, tone: "bg-amber-100 text-amber-700" },
-];
-
-const PRACTICES = [
-  { title: "No leakage", text: "Patients are grouped in Mini-DDSM, and preprocessing stays inside training folds in the gallstone study." },
-  { title: "More than one run", text: "BreastMNIST is reported over five seeds and Mini-DDSM over three, with the spread shown." },
-  { title: "Honest limits", text: "Where a gain is not statistically significant or a result is exploratory, the page says so." },
 ];
 
 function Authors({ names }) {
@@ -85,6 +79,7 @@ function Paper({ paper }) {
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
           <span className={`rounded-full px-3 py-1 ${isAccepted(paper) ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}`}>{paper.status}</span>
           <span className="rounded-full bg-blue-50 px-3 py-1 text-blue-700">{kindOf(paper)}</span>
+          {isFirstAuthor(paper) && <span className="rounded-full bg-amber-50 px-3 py-1 text-amber-800">First author</span>}
           <span className="text-muted">{paper.type}</span>
         </div>
         <h2 className="mt-3 text-lg font-bold leading-snug">{paper.title}</h2>

@@ -45,7 +45,7 @@ function describePortfolio(d) {
     p.resumeUrl && `CV / résumé (PDF): visitors can download it with the "Résumé" button on this page${process.env.SITE_URL ? ` or at ${process.env.SITE_URL.replace(/\/+$/, "")}${p.resumeUrl}` : ""}`,
     p.summary && `Summary: ${clean(p.summary)}`,
     ...(p.about || []).map((a) => `About: ${clean(a)}`),
-    section("Stats", (d.stats || []).map((s) => `- ${s.label}: ${s.value}+`)),
+    section("Stats", (d.stats || []).map((s) => `- ${s.label}: ${s.value}`)),
     section("Research interests", (d.researchInterests || []).map((x) => `- ${typeof x === "string" ? x : clean(x.title || x.name || JSON.stringify(x))}`)),
     section("Skills", (d.skills || []).map((s) => `- ${s.name} (${s.category})`)),
     section("Education", (d.education || []).map((e) => `- ${e.title} — ${e.place} (${e.time})`)),

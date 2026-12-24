@@ -364,7 +364,7 @@ export const cv = {
   role: "ML Researcher · Full-Stack Developer · Competitive Programmer",
   summary:
     `Final-year Information and Communication Engineering student at BAUET with ${paperSummary}. Experienced in building explainable machine-learning models with PyTorch and full-stack applications with React, Node.js and PostgreSQL. ICPC Dhaka Regional contestant.`,
-  interests: ["Medical image analysis", "Deep learning", "Explainable AI", "Bangla language processing", "Agricultural computer vision", "AI in education", "Cyber security"],
+  interests: ["Medical image analysis", "Deep learning", "Explainable AI"],
   extraFields: ["Algorithms"],
   maxProjects: 5,
   extraProjects: [

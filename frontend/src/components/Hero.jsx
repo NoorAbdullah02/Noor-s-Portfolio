@@ -106,8 +106,8 @@ export default function Hero() {
           </motion.div>
 
           <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 12 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.7, delay: 0.65, ease: EASE }}
             className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
           >

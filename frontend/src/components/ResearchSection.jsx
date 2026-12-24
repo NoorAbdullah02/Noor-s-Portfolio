@@ -62,12 +62,12 @@ export default function ResearchSection() {
                     </span>
                   )}
                   {paper.caseStudy && (
-                    <Link to={`/projects/${paper.caseStudy}`} className="inline-flex items-center gap-1.5 text-primary hover:underline">
+                    <Link to={`/projects/${paper.caseStudy}`} className="-my-1.5 inline-flex items-center gap-1.5 py-1.5 text-primary hover:underline">
                       Case study <FiArrowRight size={14} />
                     </Link>
                   )}
                   {paper.demo && (
-                    <a href={paper.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-muted hover:text-primary">
+                    <a href={paper.demo} target="_blank" rel="noreferrer" className="-my-1.5 inline-flex items-center gap-1.5 py-1.5 text-muted hover:text-primary">
                       <FiExternalLink size={14} /> Demo
                     </a>
                   )}

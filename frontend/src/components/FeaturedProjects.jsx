@@ -126,7 +126,7 @@ export default function FeaturedProjects() {
                 {caseStudySlug(project.title) && (
                   <Link
                     to={`/projects/${caseStudySlug(project.title)}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                    className="-my-1.5 inline-flex items-center gap-1.5 py-1.5 text-sm font-semibold text-primary hover:underline"
                   >
                     <FiBookOpen size={15} /> Case study
                   </Link>
@@ -136,7 +136,7 @@ export default function FeaturedProjects() {
                     href={project.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-primary transition-colors"
+                    className="-my-1.5 inline-flex items-center gap-1.5 py-1.5 text-sm font-medium text-muted hover:text-primary transition-colors"
                   >
                     <FiGithub size={15} /> Code
                   </a>
@@ -146,7 +146,7 @@ export default function FeaturedProjects() {
                     href={project.demo}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-primary transition-colors"
+                    className="-my-1.5 inline-flex items-center gap-1.5 py-1.5 text-sm font-medium text-muted hover:text-primary transition-colors"
                   >
                     <FiExternalLink size={15} /> Live Demo
                   </a>

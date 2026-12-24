@@ -1,6 +1,5 @@
 import { Suspense, lazy, useEffect } from "react";
 import Navbar from "../components/Navbar";
-import Preloader from "../components/Preloader";
 import ScrollProgress from "../components/ScrollProgress";
 import Hero from "../components/Hero";
 import TechMarquee from "../components/TechMarquee";
@@ -35,7 +34,6 @@ export default function Home() {
       >
         Skip to content
       </a>
-      <Preloader />
       <ScrollProgress />
       <Navbar />
       <main id="main" tabIndex={-1} className="outline-none">

@@ -24,17 +24,19 @@ function ProjectCover({ project }) {
       </>
     );
   }
+  // No screenshot: a typeset cover in the project's colours, darkened so white text stays readable.
   const Icon = PROJECT_ICONS[project.icon] || FiActivity;
   const [c1, c2] = project.color || ["#2563eb", "#0284c7"];
+  const dark = (color) => `color-mix(in srgb, ${color} 68%, #0b0b1a)`;
   return (
-    <div className="relative flex h-full w-full items-center justify-center" style={{ background: `linear-gradient(135deg, ${c1}22, ${c2}33)` }}>
-      <div className="absolute inset-0 bg-dots opacity-40" />
-      <div
-        className="relative flex h-16 w-16 items-center justify-center rounded-2xl text-white transition-transform duration-500 group-hover:scale-110"
-        style={{ background: `linear-gradient(135deg, ${c1}, ${c2})`, boxShadow: `0 12px 28px -10px ${c1}99` }}
-      >
-        <Icon size={26} />
-      </div>
+    <div aria-hidden="true" className="relative flex h-full w-full flex-col justify-end overflow-hidden p-5 text-white" style={{ background: `linear-gradient(135deg, ${dark(c1)}, ${dark(c2)})` }}>
+      <Icon size={150} className="absolute -right-6 -top-5 opacity-[0.14] transition-transform duration-700 group-hover:-rotate-6 group-hover:scale-110" />
+      <span className="relative mb-auto flex h-11 w-11 items-center justify-center rounded-2xl border border-white/30 bg-white/15">
+        <Icon size={20} />
+      </span>
+      {/* "Name — what it is" and "Name (what it is)" both shorten to the name. */}
+      <span className="relative line-clamp-2 text-xl font-bold leading-snug">{project.title.split(/ — | \(/)[0]}</span>
+      <span className="relative mt-1.5 truncate font-mono text-[11px] text-white/85">{project.tags.slice(0, 3).join(" · ")}</span>
     </div>
   );
 }

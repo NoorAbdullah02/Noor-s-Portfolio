@@ -79,7 +79,8 @@ export const education = [
   {
     title: "B.Sc. in Information and Communication Engineering",
     place: "Bangladesh Army University of Engineering and Technology",
-    time: "2022 — 2026",
+    time: "2022 — 2027 (expected)",
+    cgpa: "3.74 out of 4.00 (up to semester 4.1)",
   },
   {
     title: "H.S.C. in Science Group",
@@ -169,7 +170,7 @@ export const featuredProjects = [
       title: "Noor Drive — Personal Cloud Vault",
       tech: "Next.js 15 · Flutter · Telegram MTProto",
       summary: "Cross-platform personal cloud storage with zero server disk usage — Next.js 15 web app, Flutter Android client and desktop builds backed by Telegram MTProto.",
-      order: 0,
+      order: 0.3,
     },
   },
   {
@@ -187,7 +188,7 @@ export const featuredProjects = [
       title: "AISMS — AI Student Management System",
       tech: "React 19 · Express · PostgreSQL",
       summary: "Full-stack university management monorepo — role-based portals, attendance and grade automation, BDT fee accounting and dual-AI predictive analytics.",
-      order: 0,
+      order: 0.4,
     },
   },
   {
@@ -241,7 +242,7 @@ export const featuredProjects = [
       title: "XAI-MedCrossNet++",
       tech: "PyTorch · Deep Learning",
       summary: "Tri-modal breast cancer classifier on VinDr-Mammo — fuses mammography images, radiomics and clinical data via cross-attention, with Grad-CAM++ and SHAP explainability.",
-      order: 1,
+      order: 0.1,
     },
   },
   {
@@ -259,7 +260,7 @@ export const featuredProjects = [
       title: "Plant Disease Recognition (3 Datasets)",
       tech: "PyTorch · Computer Vision",
       summary: "Cross-domain leaf-disease classifier (ConvNeXt-Small, 43 classes) evaluated on lab, orchard and coffee-farm images — 99.33% Macro-F1 in-domain, 91.55% on an unseen coffee dataset.",
-      order: 2,
+      order: 0.2,
     },
   },
   {
@@ -347,10 +348,23 @@ export const services = [
   },
 ];
 
+// "three accepted full research papers (IEEE CSDE 2026) and one accepted poster (ISRC 2026)"
+const describePapers = (list, one, many) => {
+  if (!list.length) return null;
+  const venues = [...new Set(list.map((p) => p.series))].join(", ");
+  return `${countWord(list.length)} accepted ${list.length === 1 ? one : many} (${venues})`;
+};
+const isPoster = (p) => /poster/i.test(p.cvType || p.type);
+const paperSummary = [
+  describePapers(acceptedPapers.filter((p) => !isPoster(p)), "full research paper", "full research papers"),
+  describePapers(acceptedPapers.filter(isPoster), "poster", "posters"),
+].filter(Boolean).join(" and ");
+
 export const cv = {
   role: "ML Researcher · Full-Stack Developer · Competitive Programmer",
   summary:
-    `Final-year Information and Communication Engineering student at BAUET with ${countWord(paperCount)} accepted ${research.some((r) => r.journal) ? "research" : "conference"} papers on medical-data classification. Experienced in building explainable machine-learning models with PyTorch and full-stack applications with React, Node.js and PostgreSQL. ICPC Dhaka Regional contestant.`,
+    `Final-year Information and Communication Engineering student at BAUET with ${paperSummary}. Experienced in building explainable machine-learning models with PyTorch and full-stack applications with React, Node.js and PostgreSQL. ICPC Dhaka Regional contestant.`,
+  interests: ["Medical image analysis", "Deep learning", "Explainable AI"],
   extraFields: ["Algorithms"],
   maxProjects: 5,
   extraProjects: [

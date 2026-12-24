@@ -11,8 +11,8 @@ html, body { margin: 0; padding: 0; background: #fff; }
 body {
   font-family: "Source Serif 4", "Times New Roman", serif;
   color: #111;
-  font-size: 9.2pt;
-  line-height: 1.3;
+  font-size: 8.9pt;
+  line-height: 1.24;
 }
 a { color: #14396b; text-decoration: none; }
 @media screen { .page { width: 210mm; padding: 8mm 14mm; } }
@@ -23,23 +23,23 @@ h1 { margin: 0; font-size: 22pt; line-height: 1.15; }
 .role { font-size: 10.5pt; margin-bottom: 1mm; color: #333; }
 .contacts { font-size: 9.2pt; }
 .photo { width: 25mm; height: 30mm; object-fit: cover; object-position: top; border: 1px solid #999; }
-section { margin-top: 2.8mm; }
+section { margin-top: 2mm; }
 h2 {
-  margin: 0 0 1.8mm;
+  margin: 0 0 1.2mm;
   padding-bottom: 0.6mm;
   border-bottom: 1px solid #222;
   font-size: 10.5pt;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
-h3 { margin: 0 0 1mm; font-size: 9.6pt; break-after: avoid; }
+h3 { margin: 0 0 0.6mm; font-size: 9.6pt; break-after: avoid; }
 p { margin: 0; }
 .summary { text-align: justify; hyphens: auto; }
 .row { display: flex; justify-content: space-between; align-items: baseline; gap: 5mm; }
 .when, .links { flex: none; font-size: 9pt; }
-.item { margin-bottom: 1.6mm; }
+.item { margin-bottom: 1mm; }
 ol, ul { margin: 0; padding-left: 5mm; }
-ol li { margin-bottom: 1.2mm; }
+ol li { margin-bottom: 0.8mm; }
 ul { columns: 2; column-gap: 9mm; }
 li { break-inside: avoid; }
 </style>
@@ -51,27 +51,32 @@ li { break-inside: avoid; }
       <h1>Sheikh Noor Abdullah</h1>
       <div class="role">ML Researcher · Full-Stack Developer · Competitive Programmer</div>
       <div class="contacts">Natore, Bangladesh | <a href="tel:01748269350">+880 1748-269350</a> | <a href="mailto:sheikhnoorabdullah02@gmail.com">sheikhnoorabdullah02@gmail.com</a></div>
-      <div class="contacts"><a href="https://github.com/NoorAbdullah02">github.com/NoorAbdullah02</a> | <a href="https://www.linkedin.com/in/sheikhnoorabdullah/">linkedin.com/in/sheikhnoorabdullah</a></div>
+      <div class="contacts"><a href="https://noor.is-a.dev/">noor.is-a.dev</a> | <a href="https://github.com/NoorAbdullah02">github.com/NoorAbdullah02</a> | <a href="https://www.linkedin.com/in/sheikhnoorabdullah/">linkedin.com/in/sheikhnoorabdullah</a></div>
     </div>
     <img class="photo" src="cv-photo.jpg" alt="Sheikh Noor Abdullah">
   </header>
   
   <section>
-    <h2>Summary</h2><p class="summary">Final-year Information and Communication Engineering student at BAUET with four accepted conference papers on medical-data classification. Experienced in building explainable machine-learning models with PyTorch and full-stack applications with React, Node.js and PostgreSQL. ICPC Dhaka Regional contestant.</p>
+    <h2>Summary</h2><p class="summary">Final-year Information and Communication Engineering student at BAUET with three accepted full research papers (IEEE CSDE 2026) and one accepted poster (ISRC 2026). Experienced in building explainable machine-learning models with PyTorch and full-stack applications with React, Node.js and PostgreSQL. ICPC Dhaka Regional contestant.</p>
+  </section>
+  
+  <section>
+    <h2>Research Interests</h2><div>Medical image analysis · Deep learning · Explainable AI</div>
   </section>
   
   <section>
     <h2>Education</h2>
-    <div class="row"><span><b>B.Sc. in Information and Communication Engineering</b>, Bangladesh Army University of Engineering and Technology</span><span class="when">2022 — 2026</span></div>
+    <div class="row"><span><b>B.Sc. in Information and Communication Engineering</b>, Bangladesh Army University of Engineering and Technology. CGPA: 3.74 out of 4.00 (up to semester 4.1)</span><span class="when">2022 — 2027 (expected)</span></div>
     <div class="row"><span><b>H.S.C. in Science Group</b>, M.K College, Natore</span><span class="when">2020 — 2022</span></div>
     <div class="row"><span><b>S.S.C. in Science Group</b>, High School, Natore</span><span class="when">2018 — 2020</span></div>
   </section>
   
   <section>
-    <h2>Publications</h2><ol>
+    <h2>Publications</h2><h3>Full Research Papers</h3><ol>
     <li><b>Ensemble Deep Learning with Test-Time Augmentation for Breast Ultrasound Classification on BreastMNIST.</b> <b>Sheikh Noor Abdullah</b>, Farah Ulfat Urmi, Mysha Ibnat Mourin, Mehejabin Tabassum Lamia, Md. Rashed Nizam, A.B.M. Kabir Hossain. <i>IEEE CSDE 2026</i>, Full Research Paper (accepted). <a href="https://github.com/NoorAbdullah02/BrestMinist">Code</a> | <a href="https://breastmnist-csde2026.vercel.app">Demo</a></li>
     <li><b>An Explainable Ensemble Machine-Learning Framework for Predicting ICU Mortality in Critically Ill Patients.</b> Arnika Tabassum, <b>Sheikh Noor Abdullah</b>, Mst Rabeya Khatun Rikta, Md. Arafat Hossain, A.B.M. Kabir Hossain, Mursheda Nusrat Della. <i>IEEE CSDE 2026</i>, Full Research Paper (accepted).</li>
     <li><b>Multi-Backbone Ensemble Learning for Robust Breast Cancer Classification on the Mini-DDSM Mammography Dataset.</b> <b>Sheikh Noor Abdullah</b>, Nafis Shahriar, Mehejabin Tabassum Lamia, Mysha Ibnat Mourin, Farah Ulfat Urmi, A.B.M. Kabir Hossain. <i>IEEE CSDE 2026</i>, Full Research Paper (accepted). <a href="https://github.com/NoorAbdullah02/MINI_DDSM">Code</a> | <a href="https://mini-ddsm.vercel.app">Demo</a></li>
+  </ol><h3>Poster Presentations</h3><ol>
     <li><b>Predicting Gallstone Disease from Clinical and Laboratory Data: A Leakage-Aware Machine Learning Evaluation.</b> <b>Sheikh Noor Abdullah</b>, Mabsurah Ahad Roja. <i>ISRC 2026, Dhaka University Research Society</i>, Poster Presentation (accepted). <a href="https://github.com/NoorAbdullah02/gallstone-risk-study">Code</a> | <a href="https://gallstone-risk.onrender.com">Demo</a></li>
   </ol>
   </section>
@@ -79,14 +84,6 @@ li { break-inside: avoid; }
   
   <section>
     <h2>Selected Projects</h2>
-    <div class="item">
-      <div class="row"><span><b>Noor Drive — Personal Cloud Vault</b> | <i>Next.js 15 · Flutter · Telegram MTProto</i></span><span class="links"><a href="https://github.com/NoorAbdullah02/open-cloud-vault">Code</a> | <a href="https://drive.noor.is-a.dev">Demo</a></span></div>
-      <div>Cross-platform personal cloud storage with zero server disk usage — Next.js 15 web app, Flutter Android client and desktop builds backed by Telegram MTProto.</div>
-    </div>
-    <div class="item">
-      <div class="row"><span><b>AISMS — AI Student Management System</b> | <i>React 19 · Express · PostgreSQL</i></span><span class="links"><a href="https://github.com/NoorAbdullah02/aisms">Code</a></span></div>
-      <div>Full-stack university management monorepo — role-based portals, attendance and grade automation, BDT fee accounting and dual-AI predictive analytics.</div>
-    </div>
     <div class="item">
       <div class="row"><span><b>BreastMNIST Ensemble Classifier</b> | <i>PyTorch · Medical Imaging</i></span><span class="links"><a href="https://github.com/NoorAbdullah02/BrestMinist">Code</a> | <a href="https://breastmnist-csde2026.vercel.app">Demo</a></span></div>
       <div>Ensemble deep learning with test-time augmentation for breast-ultrasound classification (IEEE CSDE 2026), deployed as a live demo.</div>
@@ -98,6 +95,14 @@ li { break-inside: avoid; }
     <div class="item">
       <div class="row"><span><b>Plant Disease Recognition (3 Datasets)</b> | <i>PyTorch · Computer Vision</i></span><span class="links"><a href="https://github.com/NoorAbdullah02/plant-disease-three-datasets">Code</a></span></div>
       <div>Cross-domain leaf-disease classifier (ConvNeXt-Small, 43 classes) evaluated on lab, orchard and coffee-farm images — 99.33% Macro-F1 in-domain, 91.55% on an unseen coffee dataset.</div>
+    </div>
+    <div class="item">
+      <div class="row"><span><b>Noor Drive — Personal Cloud Vault</b> | <i>Next.js 15 · Flutter · Telegram MTProto</i></span><span class="links"><a href="https://github.com/NoorAbdullah02/open-cloud-vault">Code</a> | <a href="https://drive.noor.is-a.dev">Demo</a></span></div>
+      <div>Cross-platform personal cloud storage with zero server disk usage — Next.js 15 web app, Flutter Android client and desktop builds backed by Telegram MTProto.</div>
+    </div>
+    <div class="item">
+      <div class="row"><span><b>AISMS — AI Student Management System</b> | <i>React 19 · Express · PostgreSQL</i></span><span class="links"><a href="https://github.com/NoorAbdullah02/aisms">Code</a></span></div>
+      <div>Full-stack university management monorepo — role-based portals, attendance and grade automation, BDT fee accounting and dual-AI predictive analytics.</div>
     </div>
   </section>
   

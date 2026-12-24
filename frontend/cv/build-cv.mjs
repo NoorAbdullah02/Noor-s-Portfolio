@@ -41,7 +41,7 @@ const contacts = [
   contactLink(`tel:${profile.phones[0]}`, phone(profile.phones[0])),
   contactLink(`mailto:${profile.email}`, profile.email),
 ];
-const profiles = [profile.social.github, profile.social.linkedin].map((u) => contactLink(u, bare(u)));
+const profiles = ["https://noor.is-a.dev/", profile.social.github, profile.social.linkedin].map((u) => contactLink(u, bare(u)));
 const link = (href, label) => (href ? contactLink(href, label) : "");
 const skillRow = (label, items) => `<div class="skill"><b>${label}:</b> ${esc(items.join(", "))}</div>`;
 const section = (title, body) => `
@@ -55,9 +55,13 @@ const conferences = research.filter((r) => !r.journal);
 const publicationList = (list) => `<ol>${list.map((r) => `
     <li><b>${esc(r.title)}.</b> ${r.authors && !/et al\.?$/.test(r.authors) ? `${boldName(r.authors)}. ` : ""}<i>${esc(r.cvVenue || r.journal || r.venue)}</i>, ${esc(r.cvType || r.type)} (${/accept/i.test(r.status) ? "accepted" : esc(r.status)}).${[link(r.code, "Code"), link(r.demo, "Demo")].filter(Boolean).map((l) => ` ${l}`).join(" |")}</li>`).join("")}
   </ol>`;
-const publications = journals.length && conferences.length
-  ? `<h3>Journal Articles</h3>${publicationList(journals)}<h3>Conference Papers</h3>${publicationList(conferences)}`
-  : publicationList(research);
+const isPoster = (r) => /poster/i.test(r.cvType || r.type);
+const groups = [
+  ["Journal Articles", journals],
+  ["Full Research Papers", conferences.filter((r) => !isPoster(r))],
+  ["Poster Presentations", conferences.filter(isPoster)],
+].filter(([, list]) => list.length);
+const publications = groups.map(([title, list]) => `<h3>${title}</h3>${publicationList(list)}`).join("");
 
 const html = `<!doctype html>
 <html lang="en">
@@ -79,8 +83,9 @@ const html = `<!doctype html>
     <img class="photo" src="cv-photo.jpg" alt="${esc(profile.name)}">
   </header>
   ${section("Summary", `<p class="summary">${esc(cv.summary)}</p>`)}
+  ${section("Research Interests", `<div>${esc(cv.interests.join(" · "))}</div>`)}
   ${section("Education", education.map((e) => `
-    <div class="row"><span><b>${esc(e.title)}</b>, ${esc(e.place)}</span><span class="when">${esc(e.time)}</span></div>`).join(""))}
+    <div class="row"><span><b>${esc(e.title)}</b>, ${esc(e.place)}${e.cgpa ? `. CGPA: ${esc(e.cgpa)}` : ""}</span><span class="when">${esc(e.time)}</span></div>`).join(""))}
   ${section("Publications", publications)}
   ${experience.length ? section("Experience", experience.map((e) => `
     <div class="row"><span><b>${esc(e.title)}</b>, ${esc(e.place)}</span><span class="when">${esc(e.time.replace(/ Experience$/i, ""))}</span></div>`).join("")) : ""}

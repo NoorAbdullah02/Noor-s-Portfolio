@@ -102,6 +102,10 @@ export const researchInterests = [
   "Ensemble learning",
   "Clinical data modelling",
   "Cross-domain generalization",
+  "Bangla language processing",
+  "Agricultural computer vision",
+  "AI in education",
+  "Cyber security",
 ];
 
 const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];

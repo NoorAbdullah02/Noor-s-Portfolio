@@ -188,8 +188,11 @@ export default function Research() {
 
       <h2 className="mt-14 text-xl font-bold">How I evaluate</h2>
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
-        {PRACTICES.map((item) => (
+        {PRACTICES.map((item, i) => (
           <div key={item.title} className="rounded-2xl border border-border bg-white/90 p-5">
+            <span aria-hidden="true" className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 font-mono text-sm font-bold text-blue-600">
+              {String(i + 1).padStart(2, "0")}
+            </span>
             <h3 className="text-sm font-bold">{item.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
           </div>

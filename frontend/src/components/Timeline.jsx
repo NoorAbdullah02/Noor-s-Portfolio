@@ -18,12 +18,14 @@ function TimelineList({ icon: Icon, title, items, delay = 0 }) {
       transition={{ duration: 0.65, delay, ease: EASE }}
       className="rounded-3xl border border-border bg-white/80 p-6 shadow-sm sm:p-8"
     >
-      <div className="mb-6 flex items-center gap-3">
-        <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-text text-white">
-          <Icon size={17} />
-        </span>
-        <h3 className="text-lg font-semibold text-text">{title}</h3>
-      </div>
+      {title && (
+        <div className="mb-6 flex items-center gap-3">
+          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-text text-white">
+            <Icon size={17} />
+          </span>
+          <h3 className="text-lg font-semibold text-text">{title}</h3>
+        </div>
+      )}
 
       <ol ref={effects} className="relative">
         {items.length > 1 && <span data-draw aria-hidden="true" className="absolute bottom-10 left-[8px] top-5 z-10 w-0.5 origin-top -translate-x-[0.5px] bg-gradient-to-b from-blue-500 to-sky-500" />}
@@ -122,7 +124,7 @@ export default function Timeline() {
       />
 
       <div className={`grid grid-cols-1 gap-5 ${hasExperience ? "md:grid-cols-2" : "mx-auto max-w-xl"}`}>
-        <TimelineList icon={FiBookOpen} title="Education" items={education} />
+        <TimelineList icon={FiBookOpen} title={hasExperience ? "Education" : null} items={education} />
         {hasExperience && <TimelineList icon={FiBriefcase} title="Experience" items={experience} delay={0.1} />}
       </div>
 

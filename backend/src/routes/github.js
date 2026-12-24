@@ -28,8 +28,9 @@ export async function getRepos(username) {
 
     const repos = await response.json();
     const data = repos
-      .filter((r) => !r.fork && !r.private)
-      .sort((a, b) => b.stargazers_count - a.stargazers_count || new Date(b.updated_at) - new Date(a.updated_at))
+      // Repos without a description show as empty cards, so they are left to the GitHub profile.
+      .filter((r) => !r.fork && !r.private && r.description)
+      .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
       .slice(0, 12)
       .map((r) => ({
         id: r.id,
@@ -40,7 +41,7 @@ export async function getRepos(username) {
         language: r.language,
         stargazers_count: r.stargazers_count,
         forks_count: r.forks_count,
-        updated_at: r.updated_at,
+        updated_at: r.pushed_at,
         topics: r.topics,
       }));
 

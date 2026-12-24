@@ -51,7 +51,6 @@ function Stat({ value, label, index }) {
     >
       <div className="text-4xl font-bold tracking-tight text-text tabular-nums sm:text-5xl">
         {count}
-        <span className="text-gradient">+</span>
       </div>
       <div className="mt-2 text-xs font-medium leading-snug text-muted sm:text-sm">{label}</div>
     </motion.div>

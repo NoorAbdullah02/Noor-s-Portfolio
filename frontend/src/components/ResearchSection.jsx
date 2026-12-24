@@ -52,24 +52,26 @@ export default function ResearchSection() {
               </p>
               <h3 className="mt-2 text-base font-bold leading-snug text-text">{paper.title}</h3>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{paper.summary}</p>
-              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border/60 pt-4 text-sm font-medium">
-                {paper.metric && (
-                  <span className="mr-auto">
-                    <strong className="text-gradient text-lg font-extrabold">{paper.metric.value}</strong>{" "}
-                    <span className="text-xs text-muted">{paper.metric.label}</span>
-                  </span>
-                )}
-                {paper.caseStudy && (
-                  <Link to={`/projects/${paper.caseStudy}`} className="inline-flex items-center gap-1.5 text-primary hover:underline">
-                    Case study <FiArrowRight size={14} />
-                  </Link>
-                )}
-                {paper.demo && (
-                  <a href={paper.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-muted hover:text-primary">
-                    <FiExternalLink size={14} /> Demo
-                  </a>
-                )}
-              </div>
+              {(paper.metric || paper.caseStudy || paper.demo) && (
+                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border/60 pt-4 text-sm font-medium">
+                  {paper.metric && (
+                    <span className="mr-auto">
+                      <strong className="text-gradient text-lg font-extrabold">{paper.metric.value}</strong>{" "}
+                      <span className="text-xs text-muted">{paper.metric.label}</span>
+                    </span>
+                  )}
+                  {paper.caseStudy && (
+                    <Link to={`/projects/${paper.caseStudy}`} className="inline-flex items-center gap-1.5 text-primary hover:underline">
+                      Case study <FiArrowRight size={14} />
+                    </Link>
+                  )}
+                  {paper.demo && (
+                    <a href={paper.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-muted hover:text-primary">
+                      <FiExternalLink size={14} /> Demo
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           </motion.article>
         ))}

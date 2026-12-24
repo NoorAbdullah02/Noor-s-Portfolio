@@ -108,16 +108,13 @@ export const achievements = [
     image: "/images/ICPC1.webp",
     cv: "ICPC Dhaka Regional — contestant",
   },
-  ...series.filter((v) => v.count).map((v, index) => {
-    const titles = acceptedPapers.filter((p) => p.series === v.name).map((p) => p.title);
-    return {
-      title: v.count > 1 ? `${v.count} Papers — ${v.name}` : `Research Paper — ${v.name}`,
-      description: `Accepted at ${v.name}: ${titles.join("; ")}.`,
-      image: null,
-      icon: "paper",
-      color: index % 2 ? ["#2563eb", "#0284c7"] : ["#0ea5e9", "#2563eb"],
-    };
-  }),
+  {
+    title: `${paperCount} Accepted Research Papers`,
+    description: `${seriesList.replace(/^./, (c) => c.toUpperCase())}: ${acceptedPapers.map((p) => p.shortTitle).join(", ")}.`,
+    image: null,
+    icon: "paper",
+    color: ["#0ea5e9", "#2563eb"],
+  },
   {
     title: "RoboSpark Champion",
     description:

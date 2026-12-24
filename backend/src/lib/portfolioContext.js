@@ -48,7 +48,7 @@ function describePortfolio(d) {
     section("Stats", (d.stats || []).map((s) => `- ${s.label}: ${s.value}`)),
     section("Research interests", (d.researchInterests || []).map((x) => `- ${typeof x === "string" ? x : clean(x.title || x.name || JSON.stringify(x))}`)),
     section("Skills", (d.skills || []).map((s) => `- ${s.name} (${s.category})`)),
-    section("Education", (d.education || []).map((e) => `- ${e.title} — ${e.place} (${e.time})`)),
+    section("Education", (d.education || []).map((e) => `- ${e.title} — ${e.place} (${e.time})${e.cgpa ? `, CGPA ${e.cgpa}` : ""}`)),
     section("Experience", (d.experience || []).map((e) => `- ${e.title} — ${e.place} (${e.time})`)),
     section("Research papers", (d.research || []).map((r, i) => [
       `${i + 1}. "${r.title}" — ${r.venue}; ${r.type}; ${r.status}; Authors: ${r.authors}`,

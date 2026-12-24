@@ -1,6 +1,7 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { FiArrowRight, FiExternalLink } from "react-icons/fi";
+import { FiArrowRight, FiChevronDown, FiExternalLink } from "react-icons/fi";
 import Section, { SectionHeading } from "./Section";
 import LeakageLab from "./LeakageLab";
 import { research, researchInterests, news, acceptedPapers, kindOf, isFirstAuthor, PRACTICES } from "../data/research";
@@ -9,6 +10,9 @@ import { research, researchInterests, news, acceptedPapers, kindOf, isFirstAutho
 const HOME_COUNT = 4;
 
 export default function ResearchSection() {
+  // Only one paper is open at a time.
+  const [open, setOpen] = useState(null);
+
   return (
     <Section id="research">
       <SectionHeading eyebrow="Publications" title="Research" subtitle={`${acceptedPapers.length} accepted papers on machine learning for medical data`} />
@@ -36,45 +40,84 @@ export default function ResearchSection() {
       </div>
 
       <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-white/90">
-        {research.slice(0, HOME_COUNT).map((paper, i) => (
-          <motion.li
-            key={paper.key}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.45, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
-            className="grid gap-4 p-5 transition-colors hover:bg-blue-50/40 sm:p-6 md:grid-cols-[1fr_11rem] md:items-center md:gap-8"
-          >
-            <div className="min-w-0">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-primary">
-                {kindOf(paper)} · {paper.series} · {paper.cvType || paper.type}
-                {isFirstAuthor(paper) && <span className="ml-2 inline-block rounded-full bg-amber-50 px-2 py-0.5 normal-case tracking-normal text-amber-800">First author</span>}
-              </p>
-              <h3 className="mt-2 text-base font-bold leading-snug text-text">{paper.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">{paper.summary}</p>
-              {(paper.caseStudy || paper.demo) && (
-                <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
-                  {paper.caseStudy && (
-                    <Link to={`/projects/${paper.caseStudy}`} className="-my-1.5 inline-flex items-center gap-1.5 py-1.5 text-primary hover:underline">
-                      Case study <FiArrowRight size={14} />
-                    </Link>
-                  )}
-                  {paper.demo && (
-                    <a href={paper.demo} target="_blank" rel="noreferrer" className="-my-1.5 inline-flex items-center gap-1.5 py-1.5 text-muted hover:text-primary">
-                      <FiExternalLink size={14} /> Demo
-                    </a>
-                  )}
-                </div>
-              )}
-            </div>
-            {paper.metric && (
-              <p className="flex items-baseline gap-2 md:flex-col md:items-end md:gap-0 md:text-right">
-                <strong className="text-gradient text-2xl font-extrabold md:text-3xl">{paper.metric.value}</strong>
-                <span className="text-xs text-muted">{paper.metric.label}</span>
-              </p>
-            )}
-          </motion.li>
-        ))}
+        {research.slice(0, HOME_COUNT).map((paper, i) => {
+          const isOpen = open === paper.key;
+          return (
+            <motion.li
+              key={paper.key}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.45, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
+              className={`border-l-4 transition-colors ${isOpen ? "border-l-blue-600 bg-blue-50/40" : "border-l-transparent hover:bg-blue-50/40"}`}
+            >
+              <h3>
+                <button
+                  type="button"
+                  id={`paper-${paper.key}`}
+                  aria-expanded={isOpen}
+                  aria-controls={`paper-${paper.key}-details`}
+                  onClick={() => setOpen(isOpen ? null : paper.key)}
+                  className="flex w-full items-center gap-4 p-5 text-left sm:px-6"
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-primary">
+                      {kindOf(paper)} · {paper.series} · {paper.cvType || paper.type}
+                      {isFirstAuthor(paper) && <span className="ml-2 inline-block rounded-full bg-amber-50 px-2 py-0.5 normal-case tracking-normal text-amber-800">First author</span>}
+                    </span>
+                    <span className="mt-2 block text-base font-bold leading-snug text-text">{paper.title}</span>
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${isOpen ? "rotate-180 border-blue-600 bg-blue-600 text-white" : "border-border bg-white text-muted"}`}
+                  >
+                    <FiChevronDown size={18} />
+                  </span>
+                </button>
+              </h3>
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    id={`paper-${paper.key}-details`}
+                    role="region"
+                    aria-labelledby={`paper-${paper.key}`}
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <div className="grid gap-4 px-5 pb-5 sm:px-6 sm:pb-6 md:grid-cols-[1fr_11rem] md:items-center md:gap-8">
+                      <div className="min-w-0">
+                        <p className="text-sm leading-relaxed text-muted">{paper.summary}</p>
+                        {(paper.caseStudy || paper.demo) && (
+                          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+                            {paper.caseStudy && (
+                              <Link to={`/projects/${paper.caseStudy}`} className="-my-1.5 inline-flex items-center gap-1.5 py-1.5 text-primary hover:underline">
+                                Case study <FiArrowRight size={14} />
+                              </Link>
+                            )}
+                            {paper.demo && (
+                              <a href={paper.demo} target="_blank" rel="noreferrer" className="-my-1.5 inline-flex items-center gap-1.5 py-1.5 text-muted hover:text-primary">
+                                <FiExternalLink size={14} /> Demo
+                              </a>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                      {paper.metric && (
+                        <p className="flex items-baseline gap-2 md:flex-col md:items-end md:gap-0 md:text-right">
+                          <strong className="text-gradient text-2xl font-extrabold md:text-3xl">{paper.metric.value}</strong>
+                          <span className="text-xs text-muted">{paper.metric.label}</span>
+                        </p>
+                      )}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.li>
+          );
+        })}
       </ul>
 
       <h3 className="mt-14 text-xl font-bold text-text">How I evaluate</h3>

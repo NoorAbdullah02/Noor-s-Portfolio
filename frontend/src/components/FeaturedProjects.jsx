@@ -70,7 +70,7 @@ export default function FeaturedProjects() {
         subtitle="A few things I've built and shipped"
       />
 
-      <div className="-mt-6 mb-10 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter projects">
+      <div className="-mt-3 mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
         {FILTERS.map((f) => (
           <button
             key={f.id}

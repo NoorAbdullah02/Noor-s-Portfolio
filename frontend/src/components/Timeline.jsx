@@ -27,8 +27,8 @@ function TimelineList({ icon: Icon, title, items, delay = 0 }) {
         </div>
       )}
 
-      <ol ref={effects} className="relative">
-        {items.length > 1 && <span data-draw aria-hidden="true" className="absolute bottom-10 left-[8px] top-5 z-10 w-0.5 origin-top -translate-x-[0.5px] bg-gradient-to-b from-blue-500 to-sky-500" />}
+      <ol ref={effects} className={`relative ${title ? "" : "md:grid md:grid-cols-3 md:gap-6"}`}>
+        {items.length > 1 && <span data-draw aria-hidden="true" className={`${title ? "" : "md:hidden"} absolute bottom-10 left-[8px] top-5 z-10 w-0.5 origin-top -translate-x-[0.5px] bg-gradient-to-b from-blue-500 to-sky-500`} />}
         {items.map((item, i) => (
           <motion.li
             key={item.title}
@@ -36,9 +36,9 @@ function TimelineList({ icon: Icon, title, items, delay = 0 }) {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.5, delay: delay + 0.1 + i * 0.08, ease: EASE }}
-            className="group relative grid grid-cols-[18px_1fr] gap-4 pb-6 last:pb-0"
+            className={`group relative grid grid-cols-[18px_1fr] content-start gap-4 pb-6 last:pb-0 ${title ? "" : "md:pb-0"}`}
           >
-            {i < items.length - 1 && <span className="absolute left-[8px] top-5 bottom-0 w-px bg-border" />}
+            {i < items.length - 1 && <span className={`absolute left-[8px] top-5 bottom-0 w-px bg-border ${title ? "" : "md:hidden"}`} />}
             <span className="relative z-20 mt-1.5 flex h-[18px] w-[18px] items-center justify-center rounded-full border-2 border-primary/30 bg-white transition-colors group-hover:border-primary">
               <span className={`h-2 w-2 rounded-full ${i === 0 ? "bg-gradient-to-br from-primary to-primary-2" : "bg-primary/40"}`} />
             </span>
@@ -123,13 +123,13 @@ export default function Timeline() {
         subtitle="The path that shaped my skills"
       />
 
-      <div className={`grid grid-cols-1 gap-5 ${hasExperience ? "md:grid-cols-2" : "mx-auto max-w-xl"}`}>
+      <div className={`grid grid-cols-1 gap-5 ${hasExperience ? "md:grid-cols-2" : ""}`}>
         <TimelineList icon={FiBookOpen} title={hasExperience ? "Education" : null} items={education} />
         {hasExperience && <TimelineList icon={FiBriefcase} title="Experience" items={experience} delay={0.1} />}
       </div>
 
       {achievements.length > 0 && (
-        <div className="mt-28">
+        <div className="mt-20">
           <SectionHeading eyebrow="Achievements" title="Milestones" subtitle="Competitions, research and recognition" />
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {featured && <FeaturedAchievement a={featured} />}

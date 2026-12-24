@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { FiArrowRight, FiExternalLink } from "react-icons/fi";
 import Section, { SectionHeading } from "./Section";
-import PaperVisual from "./PaperVisual";
 import { research, researchInterests, news, acceptedPapers, kindOf, isFirstAuthor, PRACTICES } from "../data/research";
 
 // The home page shows the newest few; the research page lists them all.
@@ -35,32 +34,25 @@ export default function ResearchSection() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+      <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-white/90">
         {research.slice(0, HOME_COUNT).map((paper, i) => (
-          <motion.article
+          <motion.li
             key={paper.key}
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: (i % 2) * 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white/90 transition-[box-shadow,border-color,transform] duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-2xl hover:shadow-primary/10"
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.45, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
+            className="grid gap-4 p-5 transition-colors hover:bg-blue-50/40 sm:p-6 md:grid-cols-[1fr_11rem] md:items-center md:gap-8"
           >
-            <PaperVisual paper={paper} className="aspect-[2/1]" />
-            <div className="flex flex-1 flex-col p-5 sm:p-6">
+            <div className="min-w-0">
               <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-primary">
                 {kindOf(paper)} · {paper.series} · {paper.cvType || paper.type}
                 {isFirstAuthor(paper) && <span className="ml-2 inline-block rounded-full bg-amber-50 px-2 py-0.5 normal-case tracking-normal text-amber-800">First author</span>}
               </p>
               <h3 className="mt-2 text-base font-bold leading-snug text-text">{paper.title}</h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{paper.summary}</p>
-              {(paper.metric || paper.caseStudy || paper.demo) && (
-                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border/60 pt-4 text-sm font-medium">
-                  {paper.metric && (
-                    <span className="mr-auto">
-                      <strong className="text-gradient text-lg font-extrabold">{paper.metric.value}</strong>{" "}
-                      <span className="text-xs text-muted">{paper.metric.label}</span>
-                    </span>
-                  )}
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">{paper.summary}</p>
+              {(paper.caseStudy || paper.demo) && (
+                <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
                   {paper.caseStudy && (
                     <Link to={`/projects/${paper.caseStudy}`} className="-my-1.5 inline-flex items-center gap-1.5 py-1.5 text-primary hover:underline">
                       Case study <FiArrowRight size={14} />
@@ -74,11 +66,17 @@ export default function ResearchSection() {
                 </div>
               )}
             </div>
-          </motion.article>
+            {paper.metric && (
+              <p className="flex items-baseline gap-2 md:flex-col md:items-end md:gap-0 md:text-right">
+                <strong className="text-gradient text-2xl font-extrabold md:text-3xl">{paper.metric.value}</strong>
+                <span className="text-xs text-muted">{paper.metric.label}</span>
+              </p>
+            )}
+          </motion.li>
         ))}
-      </div>
+      </ul>
 
-      <h3 className="mt-14 text-center text-xl font-bold text-text">How I evaluate</h3>
+      <h3 className="mt-14 text-xl font-bold text-text">How I evaluate</h3>
       <ol className="mt-5 grid gap-4 sm:grid-cols-3">
         {PRACTICES.map((item, i) => (
           <li key={item.title} className="rounded-2xl border border-border bg-white/90 p-5">

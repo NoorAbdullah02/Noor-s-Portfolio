@@ -29,53 +29,33 @@ function RevealTitle({ text }) {
   );
 }
 
-export function SectionHeading({ eyebrow, title, subtitle, align = "center" }) {
-  const centered = align === "center";
+// Left-aligned heading over a rule; on wide screens the subtitle sits opposite the title.
+export function SectionHeading({ eyebrow, title, subtitle }) {
   return (
-    <div className={`mb-16 ${centered ? "text-center" : ""}`}>
-      {eyebrow && (
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.6 }}
-          transition={{ duration: 0.5, ease: EASE }}
-          className={`mb-5 flex items-center gap-3 ${centered ? "justify-center" : ""}`}
-        >
-          <motion.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.15, ease: EASE }}
-            className="h-px w-10 origin-right bg-gradient-to-r from-transparent to-primary/60"
-          />
-          <span className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-primary">{eyebrow}</span>
-          <motion.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.15, ease: EASE }}
-            className="h-px w-10 origin-left bg-gradient-to-l from-transparent to-primary/60"
-          />
-        </motion.div>
-      )}
-
-      <RevealTitle text={title} />
-
-      <motion.div
-        initial={{ scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8, delay: 0.3, ease: EASE }}
-        className={`mt-4 h-1 w-14 rounded-full bg-gradient-to-r from-primary to-primary-2 ${centered ? "mx-auto origin-center" : "origin-left"}`}
-      />
+    <div className="mb-10 flex flex-col gap-3 border-b border-border pb-6 text-left md:flex-row md:items-end md:justify-between md:gap-10">
+      <div>
+        {eyebrow && (
+          <motion.p
+            initial={{ opacity: 0, x: -12 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.6 }}
+            transition={{ duration: 0.5, ease: EASE }}
+            className="mb-3 flex items-center gap-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-primary"
+          >
+            <span aria-hidden="true" className="h-0.5 w-8 rounded-full bg-gradient-to-r from-primary to-primary-2" />
+            {eyebrow}
+          </motion.p>
+        )}
+        <RevealTitle text={title} />
+      </div>
 
       {subtitle && (
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.6 }}
-          transition={{ duration: 0.6, delay: 0.25, ease: EASE }}
-          className={`mt-5 max-w-xl leading-relaxed text-muted ${centered ? "mx-auto" : ""}`}
+          transition={{ duration: 0.6, delay: 0.2, ease: EASE }}
+          className="max-w-sm break-words leading-relaxed text-muted md:pb-1 md:text-right"
         >
           {subtitle}
         </motion.p>
@@ -86,7 +66,7 @@ export function SectionHeading({ eyebrow, title, subtitle, align = "center" }) {
 
 export default function Section({ id, className = "", children }) {
   return (
-    <section id={id} className={`relative overflow-x-clip py-24 sm:py-32 ${className}`}>
+    <section id={id} className={`relative overflow-x-clip py-16 sm:py-24 ${className}`}>
       <div className="mx-auto max-w-6xl px-5 sm:px-6">{children}</div>
     </section>
   );

@@ -116,6 +116,14 @@ export const isAccepted = (paper) => /^(accepted|published)/i.test(paper.status)
 export const acceptedPapers = research.filter(isAccepted);
 export const isFirstAuthor = (paper) => paper.authors.startsWith("Sheikh Noor Abdullah");
 
+// Where "Sheikh Noor Abdullah" falls in the author list (1 = first author), or 0 if not listed.
+export const authorRank = (paper) => paper.authors.split(", ").findIndex((n) => n.startsWith("Sheikh Noor Abdullah")) + 1;
+export const ordinal = (n) => {
+  const tens = n % 100;
+  const suffix = tens >= 11 && tens <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th";
+  return `${n}${suffix}`;
+};
+
 // A paper with a "journal" field is a journal article; anything else is a conference paper.
 export const kindOf = (paper) => (paper.journal ? "Journal" : "Conference");
 export const KINDS = ["Journal", "Conference"].filter((kind) => research.some((p) => kindOf(p) === kind));

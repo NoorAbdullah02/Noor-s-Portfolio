@@ -1,13 +1,13 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { FiArrowRight, FiAward, FiCheck, FiCopy, FiEdit3, FiExternalLink, FiFileText, FiGithub, FiPlay } from "react-icons/fi";
+import { FiArrowRight, FiAward, FiCheck, FiChevronLeft, FiChevronRight, FiCopy, FiEdit3, FiExternalLink, FiFileText, FiGithub, FiPlay } from "react-icons/fi";
 import PageShell from "../components/PageShell";
 import PaperVisual from "../components/PaperVisual";
 import useScrollEffects from "../hooks/useScrollEffects";
 import ResearchContact from "../components/ResearchContact";
 import { profile } from "../data/portfolioData";
-import { research, series, acceptedPapers, isAccepted, isFirstAuthor, kindOf, KINDS, PRACTICES } from "../data/research";
+import { research, series, acceptedPapers, isAccepted, isFirstAuthor, authorRank, ordinal, kindOf, KINDS, PRACTICES } from "../data/research";
 import LeakageLab from "../components/LeakageLab";
 import { toBibtex } from "../lib/bibtex";
 
@@ -80,7 +80,8 @@ function Paper({ paper }) {
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
           <span className={`rounded-full px-3 py-1 ${isAccepted(paper) ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}`}>{paper.status}</span>
           <span className="rounded-full bg-blue-50 px-3 py-1 text-blue-700">{kindOf(paper)}</span>
-          {isFirstAuthor(paper) && <span className="rounded-full bg-amber-50 px-3 py-1 text-amber-800">First author</span>}
+          {authorRank(paper) === 1 && <span className="rounded-full bg-amber-50 px-3 py-1 text-amber-800">First author</span>}
+          {authorRank(paper) > 1 && <span className="rounded-full bg-sky-50 px-3 py-1 text-sky-700">{ordinal(authorRank(paper))} author</span>}
           <span className="text-muted">{paper.type}</span>
         </div>
         <h2 className="mt-3 text-lg font-bold leading-snug">{paper.title}</h2>
@@ -118,10 +119,28 @@ function Paper({ paper }) {
   );
 }
 
+// Once there are more papers than this, the list breaks into pages.
+const PAGE_SIZE = 6;
+
 export default function Research() {
   const [filter, setFilter] = useState("all");
-  const effects = useScrollEffects(filter);
-  const papers = research.filter(FILTERS.find((f) => f.id === filter).match);
+  const [page, setPage] = useState(1);
+  const listTop = useRef(null);
+
+  const filtered = research.filter(FILTERS.find((f) => f.id === filter).match);
+  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const current = Math.min(page, pageCount);
+  const papers = filtered.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
+  const effects = useScrollEffects(`${filter}-${current}`);
+
+  const changeFilter = (id) => {
+    setFilter(id);
+    setPage(1);
+  };
+  const goTo = (p) => {
+    setPage(p);
+    listTop.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <PageShell title="Research" back="/#research" wide>
@@ -160,12 +179,12 @@ export default function Research() {
         </div>
       </motion.div>
 
-      <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter papers">
+      <div ref={listTop} className="mt-8 flex flex-wrap gap-2 scroll-mt-24" role="group" aria-label="Filter papers">
         {FILTERS.map((f) => (
           <button
             key={f.id}
             type="button"
-            onClick={() => setFilter(f.id)}
+            onClick={() => changeFilter(f.id)}
             aria-pressed={filter === f.id}
             className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
               filter === f.id ? "bg-blue-600 text-white shadow-md shadow-blue-600/25" : "border border-border bg-white text-muted hover:text-text"
@@ -181,6 +200,42 @@ export default function Research() {
           <Paper key={paper.key} paper={paper} />
         ))}
       </ul>
+
+      {pageCount > 1 && (
+        <nav className="mt-10 flex items-center justify-center gap-2" aria-label="Research pages">
+          <button
+            type="button"
+            onClick={() => goTo(current - 1)}
+            disabled={current === 1}
+            aria-label="Previous page"
+            className="grid h-10 w-10 place-items-center rounded-full border border-border bg-white text-muted transition-colors hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <FiChevronLeft size={18} />
+          </button>
+          {Array.from({ length: pageCount }, (_, i) => i + 1).map((p) => (
+            <button
+              key={p}
+              type="button"
+              onClick={() => goTo(p)}
+              aria-current={p === current ? "page" : undefined}
+              className={`h-10 min-w-10 rounded-full px-3 text-sm font-semibold transition-colors ${
+                p === current ? "bg-blue-600 text-white shadow-md shadow-blue-600/25" : "border border-border bg-white text-muted hover:text-text"
+              }`}
+            >
+              {p}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => goTo(current + 1)}
+            disabled={current === pageCount}
+            aria-label="Next page"
+            className="grid h-10 w-10 place-items-center rounded-full border border-border bg-white text-muted transition-colors hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <FiChevronRight size={18} />
+          </button>
+        </nav>
+      )}
 
       <h2 className="mt-14 text-xl font-bold">How I evaluate</h2>
       <div className="mt-4 grid gap-3 sm:grid-cols-3">

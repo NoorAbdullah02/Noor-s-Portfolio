@@ -4,7 +4,15 @@ import { Link } from "react-router-dom";
 import { FiArrowRight, FiChevronDown, FiExternalLink } from "react-icons/fi";
 import Section, { SectionHeading } from "./Section";
 import LeakageLab from "./LeakageLab";
-import { research, researchInterests, news, acceptedPapers, kindOf, isFirstAuthor, PRACTICES } from "../data/research";
+import { research, researchInterests, news, acceptedPapers, kindOf, authorRank, ordinal, PRACTICES } from "../data/research";
+
+// A small badge showing where Noor stands in the author list.
+function AuthorBadge({ paper }) {
+  const rank = authorRank(paper);
+  if (rank === 1) return <span className="ml-2 inline-block rounded-full bg-amber-50 px-2 py-0.5 normal-case tracking-normal text-amber-800">First author</span>;
+  if (rank > 1) return <span className="ml-2 inline-block rounded-full bg-sky-50 px-2 py-0.5 normal-case tracking-normal text-sky-700">{ordinal(rank)} author</span>;
+  return null;
+}
 
 // The home page shows the newest few; the research page lists them all.
 const HOME_COUNT = 4;
@@ -63,7 +71,7 @@ export default function ResearchSection() {
                   <span className="min-w-0 flex-1">
                     <span className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-primary">
                       {kindOf(paper)} · {paper.series} · {paper.cvType || paper.type}
-                      {isFirstAuthor(paper) && <span className="ml-2 inline-block rounded-full bg-amber-50 px-2 py-0.5 normal-case tracking-normal text-amber-800">First author</span>}
+                      <AuthorBadge paper={paper} />
                     </span>
                     <span className="mt-2 block text-base font-bold leading-snug text-text">{paper.title}</span>
                   </span>

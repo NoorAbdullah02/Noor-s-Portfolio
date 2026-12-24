@@ -8,6 +8,7 @@ import useScrollEffects from "../hooks/useScrollEffects";
 import ResearchContact from "../components/ResearchContact";
 import { profile } from "../data/portfolioData";
 import { research, series, acceptedPapers, isAccepted, isFirstAuthor, kindOf, KINDS, PRACTICES } from "../data/research";
+import LeakageLab from "../components/LeakageLab";
 import { toBibtex } from "../lib/bibtex";
 
 const linkClass = "inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3.5 py-2 text-xs font-semibold text-text transition-colors hover:border-primary hover:text-primary";
@@ -193,6 +194,8 @@ export default function Research() {
           </div>
         ))}
       </div>
+
+      <LeakageLab />
 
       <ResearchContact />
     </PageShell>

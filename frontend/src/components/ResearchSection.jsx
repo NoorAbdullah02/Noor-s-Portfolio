@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { FiArrowRight, FiExternalLink } from "react-icons/fi";
 import Section, { SectionHeading } from "./Section";
+import LeakageLab from "./LeakageLab";
 import { research, researchInterests, news, acceptedPapers, kindOf, isFirstAuthor, PRACTICES } from "../data/research";
 
 // The home page shows the newest few; the research page lists them all.
@@ -88,6 +89,8 @@ export default function ResearchSection() {
           </li>
         ))}
       </ol>
+
+      <LeakageLab />
 
       <div className="mt-12 flex justify-center">
         <Link to="/research" className="inline-flex items-center gap-2.5 rounded-full bg-text px-6 py-3 text-sm font-semibold text-white shadow-sm">

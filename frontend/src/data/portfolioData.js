@@ -94,12 +94,13 @@ export const education = [
   },
 ];
 
-// No real work experience yet — hidden from the site and CV until there is some.
-// Paste these back into the array below when ready:
-// { title: "IT Support & Development", place: "Imran IT, Kanaikhali, Natore", time: "2026 — Present" },
-// { title: "IT Intern", place: "ABC IT, Mirpur, Natore", time: "2 Months Experience" },
-// { title: "Technical Assistant", place: "Cantonment, Bonpara", time: "1 Month Experience" },
-export const experience = [];
+export const experience = [
+  {
+    title: "Industrial Attachment Trainee",
+    place: "Brain Station 23 PLC., Dhaka",
+    time: "22 June 2026 — 17 July 2026",
+  },
+];
 
 // BAUET ICT Club roles, newest first. `time` is the club term; posters are in /images/club.
 export const leadership = [

@@ -112,6 +112,13 @@ export const leadership = [
   { title: "CPC Executive", time: "Summer 2024", slug: "cpc-executive" },
 ].map((r) => ({ ...r, image: `/images/club/${r.slug}.webp`, thumb: `/images/club/${r.slug}-thumb.webp` }));
 
+// One line for the CVs: the club, then every role with its term.
+export const leadershipCv = {
+  org: "BAUET ICT Club",
+  roles:
+    "Vice President, Technical (Summer 2026) and Administrative (Winter 2025); Chief Executive of Media & Publications (Summer 2025); Assistant General Secretary (Winter 2024); IT Secretary and Webmaster, CPC Executive, Executive (Communication) (Summer 2024)",
+};
+
 export const achievements = [
   {
     title: "ICPC Dhaka Regional Contest",

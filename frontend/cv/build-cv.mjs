@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from "url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const data = await import(pathToFileURL(path.join(here, "../src/data/portfolioData.js")).href);
-const { profile, education, experience, research, achievements, featuredProjects, skills, cv } = data;
+const { profile, education, experience, research, achievements, featuredProjects, skills, cv, leadershipCv } = data;
 
 const htmlFile = path.join(here, "cv.html");
 const pdfFile = path.join(here, "../public/Sheikh-Noor-Abdullah-CV.pdf");
@@ -95,6 +95,7 @@ const html = `<!doctype html>
       <div>${esc(p.summary)}</div>
     </div>`).join(""))}
   ${section("Technical Skills", [skillRow("Languages", languages), skillRow("Frameworks and Tools", tools), skillRow("Areas", fields)].join(""))}
+  ${section("Leadership", `<div><b>${esc(leadershipCv.org)}</b>: ${esc(leadershipCv.roles)}.</div>`)}
   ${section("Achievements", `<ul>${cvAchievements.map((a) => `
     <li><b>${esc(a.title)}</b>${a.detail ? `, ${esc(a.detail)}` : ""}</li>`).join("")}
   </ul>`)}

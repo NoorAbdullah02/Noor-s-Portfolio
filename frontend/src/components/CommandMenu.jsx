@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { FiSearch, FiArrowRight, FiFileText, FiDownload, FiMessageCircle, FiMail, FiGithub, FiLinkedin, FiCode } from "react-icons/fi";
+import { FiSearch, FiArrowRight, FiFileText, FiDownload, FiMessageCircle, FiMail, FiGithub, FiLinkedin, FiCode, FiAward } from "react-icons/fi";
 import { profile, featuredProjects } from "../data/portfolioData";
 import { scrollToSection } from "../lib/scrollToSection";
 import { openCvPreview } from "../lib/cvPreview";
@@ -17,6 +17,7 @@ const commands = [
     section: id,
   })),
   { label: "All research papers", Icon: FiCode, path: "/research" },
+  { label: "Certificates", Icon: FiAward, path: "/certificates" },
   ...Object.entries(caseStudies).map(([slug, study]) => ({
     label: `Case study: ${study.project}`,
     Icon: FiCode,

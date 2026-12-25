@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { FiBookOpen, FiBriefcase, FiCpu, FiCode, FiAward, FiFileText, FiCompass, FiLayers, FiZap, FiUsers } from "react-icons/fi";
 import Section, { SectionHeading } from "./Section";
-import CertificateGallery from "./CertificateGallery";
 import { education, experience, achievements } from "../data/portfolioData";
 import { trackSpotlight } from "../lib/spotlight";
 import useScrollEffects from "../hooks/useScrollEffects";
@@ -140,8 +139,6 @@ export default function Timeline() {
           </div>
         </div>
       )}
-
-      <CertificateGallery />
     </Section>
   );
 }

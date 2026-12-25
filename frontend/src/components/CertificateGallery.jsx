@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { FiChevronDown, FiChevronLeft, FiChevronRight, FiExternalLink, FiMaximize2, FiX } from "react-icons/fi";
-import { SectionHeading } from "./Section";
+import { FiChevronLeft, FiChevronRight, FiExternalLink, FiMaximize2, FiX } from "react-icons/fi";
 import { certificates, certificateKinds } from "../data/certificates";
 
 const EASE = [0.22, 1, 0.36, 1];
-// Until "Show all" is pressed, only this many cards are shown.
-const PREVIEW = 6;
+// Once there are more certificates than this, the list breaks into pages.
+const PAGE_SIZE = 12;
 
 const KIND_TONE = {
   Award: "bg-amber-50 text-amber-800",
@@ -143,31 +142,36 @@ function Lightbox({ list, index, onClose, onMove }) {
 
 export default function CertificateGallery() {
   const [kind, setKind] = useState("All");
-  const [showAll, setShowAll] = useState(false);
+  const [page, setPage] = useState(1);
+  const listTop = useRef(null);
   const [openIndex, setOpenIndex] = useState(null);
   // The card that opened the dialog gets focus back when it closes.
   const opener = useRef(null);
 
   const filtered = kind === "All" ? certificates : certificates.filter((c) => c.kind === kind);
-  const visible = showAll ? filtered : filtered.slice(0, PREVIEW);
-  const hidden = filtered.length - visible.length;
+  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const current = Math.min(page, pageCount);
+  const visible = filtered.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
 
   const close = useCallback(() => {
     setOpenIndex(null);
     opener.current?.focus();
   }, []);
-  const move = useCallback((step) => setOpenIndex((i) => (i === null ? i : (i + step + filtered.length) % filtered.length)), [filtered.length]);
+  const total = filtered.length;
+  const move = useCallback((step) => setOpenIndex((i) => (i === null ? i : (i + step + total) % total)), [total]);
 
   const changeKind = (next) => {
     setKind(next);
-    setShowAll(false);
+    setPage(1);
+  };
+  const goTo = (p) => {
+    setPage(p);
+    listTop.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
-    <div className="mt-20" id="certificates">
-      <SectionHeading eyebrow="Certificates" title="Recognition on paper" subtitle={`${certificates.length} certificates from competitions, conferences and workshops`} />
-
-      <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter certificates">
+    <div id="certificates">
+      <div ref={listTop} className="mb-6 flex scroll-mt-24 flex-wrap gap-2" role="group" aria-label="Filter certificates">
         {["All", ...certificateKinds].map((k) => (
           <button
             key={k}
@@ -225,18 +229,40 @@ export default function CertificateGallery() {
           ))}
       </ul>
 
-      {filtered.length > PREVIEW && (
-        <div className="mt-8 flex justify-center">
+      {pageCount > 1 && (
+        <nav className="mt-10 flex items-center justify-center gap-2" aria-label="Certificate pages">
           <button
             type="button"
-            onClick={() => setShowAll((v) => !v)}
-            aria-expanded={showAll}
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-6 py-3 text-sm font-semibold text-text shadow-sm transition-colors hover:border-primary hover:text-primary"
+            onClick={() => goTo(current - 1)}
+            disabled={current === 1}
+            aria-label="Previous page"
+            className="grid h-10 w-10 place-items-center rounded-full border border-border bg-white text-muted transition-colors hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
           >
-            {showAll ? "Show fewer" : `Show ${hidden} more`}
-            <FiChevronDown size={16} className={`transition-transform duration-300 ${showAll ? "rotate-180" : ""}`} />
+            <FiChevronLeft size={18} />
           </button>
-        </div>
+          {Array.from({ length: pageCount }, (_, i) => i + 1).map((n) => (
+            <button
+              key={n}
+              type="button"
+              onClick={() => goTo(n)}
+              aria-current={n === current ? "page" : undefined}
+              className={`h-10 min-w-10 rounded-full px-3 text-sm font-semibold transition-colors ${
+                n === current ? "bg-blue-600 text-white shadow-md shadow-blue-600/25" : "border border-border bg-white text-muted hover:text-text"
+              }`}
+            >
+              {n}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => goTo(current + 1)}
+            disabled={current === pageCount}
+            aria-label="Next page"
+            className="grid h-10 w-10 place-items-center rounded-full border border-border bg-white text-muted transition-colors hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <FiChevronRight size={18} />
+          </button>
+        </nav>
       )}
 
       <AnimatePresence>{openIndex !== null && filtered[openIndex] && <Lightbox list={filtered} index={openIndex} onClose={close} onMove={move} />}</AnimatePresence>

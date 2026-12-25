@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { FiGithub, FiLinkedin, FiFacebook, FiTwitter, FiArrowUp, FiArrowRight, FiMail, FiFileText } from "react-icons/fi";
 import { profile } from "../data/portfolioData";
 import { openCvPreview } from "../lib/cvPreview";
@@ -85,6 +86,9 @@ export default function Footer() {
                   <button onClick={() => scrollTo(l.id)} className="text-sm text-white/65 transition-colors hover:text-white">{l.label}</button>
                 </li>
               ))}
+              <li>
+                <Link to="/certificates" className="text-sm text-white/65 transition-colors hover:text-white">Certificates</Link>
+              </li>
             </ul>
           </div>
 

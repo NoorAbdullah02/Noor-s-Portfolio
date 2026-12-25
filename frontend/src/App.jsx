@@ -6,6 +6,7 @@ const Admin = lazy(() => import("./pages/Admin"));
 const CvPage = lazy(() => import("./pages/CvPage"));
 const CaseStudy = lazy(() => import("./pages/CaseStudy"));
 const Research = lazy(() => import("./pages/Research"));
+const Certificates = lazy(() => import("./pages/Certificates"));
 
 export default function App() {
   return (
@@ -33,6 +34,14 @@ export default function App() {
           element={
             <Suspense fallback={null}>
               <Research />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/certificates"
+          element={
+            <Suspense fallback={null}>
+              <Certificates />
             </Suspense>
           }
         />

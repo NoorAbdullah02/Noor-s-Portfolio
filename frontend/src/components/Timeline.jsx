@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
-import { FiBookOpen, FiBriefcase, FiCpu, FiCode, FiAward, FiFileText, FiCompass, FiLayers, FiZap, FiUsers } from "react-icons/fi";
+import { FiBookOpen, FiBriefcase, FiCpu, FiCode, FiAward, FiFileText, FiCompass, FiLayers, FiZap, FiUsers, FiExternalLink } from "react-icons/fi";
 import Section, { SectionHeading } from "./Section";
-import { education, experience, achievements } from "../data/portfolioData";
+import { education, experience, achievements, leadership } from "../data/portfolioData";
 import { trackSpotlight } from "../lib/spotlight";
 import useScrollEffects from "../hooks/useScrollEffects";
 
@@ -106,6 +106,60 @@ function AchievementCard({ a, index, className = "" }) {
   );
 }
 
+function Leadership() {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.65, ease: EASE }}
+      className="rounded-3xl border border-border bg-white/80 p-6 shadow-sm sm:p-8"
+    >
+      <div className="mb-6 flex items-center gap-3">
+        <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-text text-white">
+          <FiUsers size={17} />
+        </span>
+        <div>
+          <h3 className="text-lg font-semibold leading-tight text-text">BAUET ICT Club</h3>
+          <p className="text-sm text-muted">{leadership.length} roles, Summer 2024 to Summer 2026</p>
+        </div>
+      </div>
+      <ol className="grid gap-3 sm:grid-cols-2">
+        {leadership.map((r, i) => (
+          <motion.li
+            key={r.slug}
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.45, delay: (i % 2) * 0.06, ease: EASE }}
+            className={i === leadership.length - 1 && leadership.length % 2 ? "sm:col-span-2" : ""}
+          >
+            <a
+              href={r.image}
+              target="_blank"
+              rel="noreferrer"
+              className="group flex items-center gap-4 rounded-2xl border border-border bg-white p-3 transition-[box-shadow,transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10"
+            >
+              <img
+                src={r.thumb}
+                alt={`${r.title} poster`}
+                loading="lazy"
+                decoding="async"
+                className="h-16 w-16 flex-none rounded-xl object-cover"
+              />
+              <div className="min-w-0 flex-1">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-primary">{r.time}</span>
+                <h4 className="mt-0.5 text-sm font-semibold leading-snug text-text">{r.title}</h4>
+              </div>
+              <FiExternalLink size={14} className="flex-none text-muted opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
+            </a>
+          </motion.li>
+        ))}
+      </ol>
+    </motion.div>
+  );
+}
+
 export default function Timeline() {
   const featured = achievements.find((a) => a.image);
   const rest = achievements.filter((a) => a !== featured);
@@ -127,6 +181,13 @@ export default function Timeline() {
         <TimelineList icon={FiBookOpen} title={hasExperience ? "Education" : null} items={education} />
         {hasExperience && <TimelineList icon={FiBriefcase} title="Experience" items={experience} delay={0.1} />}
       </div>
+
+      {leadership.length > 0 && (
+        <div className="mt-20">
+          <SectionHeading eyebrow="Leadership" title="Club roles" subtitle="Roles I have held at the BAUET ICT Club" />
+          <Leadership />
+        </div>
+      )}
 
       {achievements.length > 0 && (
         <div className="mt-20">

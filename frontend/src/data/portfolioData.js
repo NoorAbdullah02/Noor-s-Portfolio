@@ -101,6 +101,17 @@ export const education = [
 // { title: "Technical Assistant", place: "Cantonment, Bonpara", time: "1 Month Experience" },
 export const experience = [];
 
+// BAUET ICT Club roles, newest first. `time` is the club term; posters are in /images/club.
+export const leadership = [
+  { title: "Vice President — Technical", time: "Summer 2026", slug: "vice-president-technical" },
+  { title: "Vice President — Administrative", time: "Winter 2025", slug: "vice-president-administrative" },
+  { title: "Chief Executive of Media & Publications", time: "Summer 2025", slug: "chief-executive-media-publications" },
+  { title: "Assistant General Secretary", time: "Winter 2024", slug: "assistant-general-secretary" },
+  { title: "IT Secretary — Webmaster", time: "Summer 2024", slug: "it-secretary-webmaster" },
+  { title: "Executive (Communication), CPC Wing", time: "Summer 2024", slug: "executive-communication" },
+  { title: "CPC Executive", time: "Summer 2024", slug: "cpc-executive" },
+].map((r) => ({ ...r, image: `/images/club/${r.slug}.webp`, thumb: `/images/club/${r.slug}-thumb.webp` }));
+
 export const achievements = [
   {
     title: "ICPC Dhaka Regional Contest",

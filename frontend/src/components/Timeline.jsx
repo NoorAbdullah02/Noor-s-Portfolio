@@ -1,12 +1,13 @@
 import { motion } from "framer-motion";
-import { FiBookOpen, FiBriefcase, FiCpu, FiCode, FiAward, FiFileText, FiCompass } from "react-icons/fi";
+import { FiBookOpen, FiBriefcase, FiCpu, FiCode, FiAward, FiFileText, FiCompass, FiLayers, FiZap, FiUsers } from "react-icons/fi";
 import Section, { SectionHeading } from "./Section";
+import CertificateGallery from "./CertificateGallery";
 import { education, experience, achievements } from "../data/portfolioData";
 import { trackSpotlight } from "../lib/spotlight";
 import useScrollEffects from "../hooks/useScrollEffects";
 
 const EASE = [0.22, 1, 0.36, 1];
-const ACHIEVEMENT_ICONS = { paper: FiFileText, robot: FiCpu, code: FiCode, quiz: FiAward, leader: FiCompass };
+const ACHIEVEMENT_ICONS = { paper: FiFileText, robot: FiCpu, code: FiCode, quiz: FiAward, leader: FiCompass, project: FiLayers, idea: FiZap, volunteer: FiUsers };
 
 function TimelineList({ icon: Icon, title, items, delay = 0 }) {
   const effects = useScrollEffects();
@@ -139,6 +140,8 @@ export default function Timeline() {
           </div>
         </div>
       )}
+
+      <CertificateGallery />
     </Section>
   );
 }

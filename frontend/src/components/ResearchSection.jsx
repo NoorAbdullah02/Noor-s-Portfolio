@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { FiArrowRight, FiChevronDown, FiExternalLink } from "react-icons/fi";
+import { FiArrowRight, FiAward, FiChevronDown, FiExternalLink } from "react-icons/fi";
 import Section, { SectionHeading } from "./Section";
 import LeakageLab from "./LeakageLab";
 import { research, researchInterests, news, acceptedPapers, kindOf, authorRank, ordinal, PRACTICES } from "../data/research";
@@ -98,7 +98,7 @@ export default function ResearchSection() {
                     <div className="grid gap-4 px-5 pb-5 sm:px-6 sm:pb-6 md:grid-cols-[1fr_11rem] md:items-center md:gap-8">
                       <div className="min-w-0">
                         <p className="text-sm leading-relaxed text-muted">{paper.summary}</p>
-                        {(paper.caseStudy || paper.demo) && (
+                        {(paper.caseStudy || paper.demo || paper.certificate) && (
                           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
                             {paper.caseStudy && (
                               <Link to={`/projects/${paper.caseStudy}`} className="-my-1.5 inline-flex items-center gap-1.5 py-1.5 text-primary hover:underline">
@@ -108,6 +108,11 @@ export default function ResearchSection() {
                             {paper.demo && (
                               <a href={paper.demo} target="_blank" rel="noreferrer" className="-my-1.5 inline-flex items-center gap-1.5 py-1.5 text-muted hover:text-primary">
                                 <FiExternalLink size={14} /> Demo
+                              </a>
+                            )}
+                            {paper.certificate && (
+                              <a href={paper.certificate} target="_blank" rel="noreferrer" className="-my-1.5 inline-flex items-center gap-1.5 py-1.5 text-muted hover:text-primary">
+                                <FiAward size={14} /> Certificate
                               </a>
                             )}
                           </div>

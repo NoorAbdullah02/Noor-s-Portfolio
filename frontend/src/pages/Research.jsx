@@ -105,6 +105,11 @@ function Paper({ paper }) {
               <FiGithub size={13} /> Code
             </a>
           )}
+          {paper.certificate && (
+            <a href={paper.certificate} target="_blank" rel="noreferrer" className={linkClass}>
+              <FiAward size={13} /> Certificate
+            </a>
+          )}
           <button type="button" onClick={copy} className={linkClass} aria-live="polite">
             {copied ? <FiCheck size={13} /> : <FiCopy size={13} />}
             {copied === null ? "Copy BibTeX" : copied ? "Copied" : "Copy failed"}

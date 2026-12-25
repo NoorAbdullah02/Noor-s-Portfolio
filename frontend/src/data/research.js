@@ -19,10 +19,11 @@ const papers = [
     caseStudy: "breastmnist-ensemble",
     code: "https://github.com/NoorAbdullah02/BrestMinist",
     demo: "https://breastmnist-csde2026.vercel.app",
+    certificate: "/certificates/ieee-csde-2026-breastmnist.pdf",
     title: "Ensemble Deep Learning with Test-Time Augmentation for Breast Ultrasound Classification on BreastMNIST",
     venue: "IEEE CSDE 2026",
     type: "Full Research Paper",
-    status: "Accepted (September 3, 2026)",
+    status: "Presented (November 2026)",
     authors: "Sheikh Noor Abdullah, Farah Ulfat Urmi, Mysha Ibnat Mourin, Mehejabin Tabassum Lamia, Md. Rashed Nizam, A.B.M. Kabir Hossain",
   },
   {
@@ -33,10 +34,11 @@ const papers = [
     acceptedOn: "2026-09-01",
     summary: "Explainable ensemble machine learning for predicting mortality among critically ill ICU patients.",
     booktitle: "IEEE Asia-Pacific Conference on Computer Science and Data Engineering (CSDE 2026)",
+    certificate: "/certificates/ieee-csde-2026-icu-mortality.pdf",
     title: "An Explainable Ensemble Machine-Learning Framework for Predicting ICU Mortality in Critically Ill Patients",
     venue: "IEEE CSDE 2026",
     type: "Full Research Paper",
-    status: "Accepted (September 1, 2026)",
+    status: "Presented (November 2026)",
     authors: "Arnika Tabassum, Sheikh Noor Abdullah, Mst Rabeya Khatun Rikta, Md. Arafat Hossain, A.B.M. Kabir Hossain, Mursheda Nusrat Della",
   },
   {
@@ -54,10 +56,11 @@ const papers = [
     code: "https://github.com/NoorAbdullah02/MINI_DDSM",
     demo: "https://mini-ddsm.vercel.app",
     booktitle: "IEEE Asia-Pacific Conference on Computer Science and Data Engineering (CSDE 2026)",
+    certificate: "/certificates/ieee-csde-2026-mini-ddsm.pdf",
     title: "Multi-Backbone Ensemble Learning for Robust Breast Cancer Classification on the Mini-DDSM Mammography Dataset",
     venue: "IEEE CSDE 2026",
     type: "Full Research Paper",
-    status: "Accepted (August 15, 2026)",
+    status: "Presented (November 2026)",
     authors: "Sheikh Noor Abdullah, Nafis Shahriar, Mehejabin Tabassum Lamia, Mysha Ibnat Mourin, Farah Ulfat Urmi, A.B.M. Kabir Hossain",
   },
   {
@@ -112,7 +115,8 @@ const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eig
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export const countWord = (n) => WORDS[n] ?? String(n);
-export const isAccepted = (paper) => /^(accepted|published)/i.test(paper.status);
+// Accepted, presented at the conference, or published — all count as confirmed work.
+export const isAccepted = (paper) => /^(accepted|presented|published)/i.test(paper.status);
 export const acceptedPapers = research.filter(isAccepted);
 export const isFirstAuthor = (paper) => paper.authors.startsWith("Sheikh Noor Abdullah");
 

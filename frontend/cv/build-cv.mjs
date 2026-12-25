@@ -53,7 +53,7 @@ const section = (title, body) => `
 const journals = research.filter((r) => r.journal);
 const conferences = research.filter((r) => !r.journal);
 const publicationList = (list) => `<ol>${list.map((r) => `
-    <li><b>${esc(r.title)}.</b> ${r.authors && !/et al\.?$/.test(r.authors) ? `${boldName(r.authors)}. ` : ""}<i>${esc(r.cvVenue || r.journal || r.venue)}</i>, ${esc(r.cvType || r.type)} (${/accept/i.test(r.status) ? "accepted" : esc(r.status)}).${[link(r.code, "Code"), link(r.demo, "Demo")].filter(Boolean).map((l) => ` ${l}`).join(" |")}</li>`).join("")}
+    <li><b>${esc(r.title)}.</b> ${r.authors && !/et al\.?$/.test(r.authors) ? `${boldName(r.authors)}. ` : ""}<i>${esc(r.cvVenue || r.journal || r.venue)}</i>, ${esc(r.cvType || r.type)} (${esc(r.status.replace(/\s*\(.*\)$/, "").toLowerCase())}).${[link(r.code, "Code"), link(r.demo, "Demo")].filter(Boolean).map((l) => ` ${l}`).join(" |")}</li>`).join("")}
   </ol>`;
 const isPoster = (r) => /poster/i.test(r.cvType || r.type);
 const groups = [

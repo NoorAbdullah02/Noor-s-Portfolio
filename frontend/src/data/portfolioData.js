@@ -152,6 +152,30 @@ export const achievements = [
     color: ["#cd7f32", "#a0522d"],
     cv: "IT Job Quiz Competition 1 — 3rd place, BAUET ICT Club",
   },
+  {
+    title: "ProCon-2026 Project Competition",
+    description:
+      "Took part in the Project Competition at the International Professional Activities Congress (ProCon-2026), held with the 5th IEEE SPICSCON 2026 at BAUET, 13–14 August 2026.",
+    image: null,
+    icon: "project",
+    color: ["#10b981", "#0ea5e9"],
+  },
+  {
+    title: "Hult Prize OnCampus 2026",
+    description:
+      "Participated in the OnCampus Round of the Hult Prize local competition at BAUET on 22 February 2026, a global student competition for social-impact ideas.",
+    image: null,
+    icon: "idea",
+    color: ["#ec4899", "#f59e0b"],
+  },
+  {
+    title: "Volunteer, IEEE SPICSCON 2026",
+    description:
+      "Volunteered at the 5th IEEE International Conference on Signal Processing, Information, Communication and Systems (SPICSCON 2026), hosted by the IEEE BAUET Student Branch.",
+    image: null,
+    icon: "volunteer",
+    color: ["#0ea5e9", "#2563eb"],
+  },
 ];
 
 export const featuredProjects = [
